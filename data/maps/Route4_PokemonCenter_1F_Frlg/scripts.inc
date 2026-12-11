@@ -59,7 +59,7 @@ Route4_PokemonCenter_1F_EventScript_BuyMagikarpParty::
 	call Common_EventScript_GetGiftMonPartySlot
 	fadescreen FADE_TO_BLACK
 	hidemoneybox
-	special ChangePokemonNickname
+	call Common_EventScript_NameReceivedPartyMon
 	goto Route4_PokemonCenter_1F_EventScript_BoughtMagikarp
 	end
 
@@ -69,7 +69,7 @@ Route4_PokemonCenter_1F_EventScript_BuyMagikarpPC::
 	goto_if_eq VAR_RESULT, NO, Route4_PokemonCenter_1F_EventScript_TransferMagikarpCloseMoneyBox
 	fadescreen FADE_TO_BLACK
 	hidemoneybox
-	special ChangePokemonNickname
+	call Common_EventScript_NameReceivedBoxMon
 	lock
 	faceplayer
 	goto Route4_PokemonCenter_1F_EventScript_TransferMagikarp
@@ -199,4 +199,3 @@ Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC::
 
 Route4_PokemonCenter_1F_Text_ItsANewspaper::
 	.string "It's a newspaper.$"
-
