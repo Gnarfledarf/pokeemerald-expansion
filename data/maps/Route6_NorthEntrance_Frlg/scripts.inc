@@ -2,6 +2,7 @@ Route6_NorthEntrance_Frlg_MapScripts::
 	.byte 0
 
 Route6_NorthEntrance_EventScript_Guard::
+	setspeaker SP_NAME_GUARD
 	msgbox Route6_NorthEntrance_Text_HiHowsItGoing, MSGBOX_NPC
 	end
 
@@ -25,6 +26,7 @@ Route6_NorthEntrance_EventScript_GuardTriggerRight::
 
 Route6_NorthEntrance_EventScript_GuardTrigger::
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_GUARD
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	goto_if_set FLAG_GOT_TEA, Route6_NorthEntrance_EventScript_GiveTea

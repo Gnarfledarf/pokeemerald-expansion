@@ -2,10 +2,12 @@ CeladonCity_DepartmentStore_5F_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_DepartmentStore_5F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox CeladonCity_DepartmentStore_5F_Text_ExplainStatEnhancers, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_5F_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox CeladonCity_DepartmentStore_5F_Text_HereForStatEnhancers, MSGBOX_NPC
 	end
 
@@ -16,6 +18,7 @@ CeladonCity_DepartmentStore_5F_EventScript_FloorSign::
 CeladonCity_DepartmentStore_5F_EventScript_ClerkXItems::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_5F_XItems
@@ -39,6 +42,7 @@ CeladonCity_DepartmentStore_5F_XItems::
 CeladonCity_DepartmentStore_5F_EventScript_ClerkVitamins::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_5F_Vitamins

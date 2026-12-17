@@ -4,6 +4,7 @@ LavenderTown_House1_Frlg_MapScripts::
 LavenderTown_House1_EventScript_CooltrainerF::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ACE_TRAINER
 	goto_if_set FLAG_RESCUED_MR_FUJI, LavenderTown_House1_EventScript_CooltrainerFGhostGone
 	msgbox LavenderTown_House1_Text_RocketsKilledCubonesMother
 	release

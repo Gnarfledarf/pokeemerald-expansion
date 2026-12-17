@@ -17,6 +17,7 @@ FiveIsland_ResortGorgeous_OnFrame::
 
 FiveIsland_ResortGorgeous_EventScript_SelphyReturnHomeScene::
 	lockall
+	setspeaker SP_NAME_SELPHY
 	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow
 	closemessage
@@ -130,7 +131,7 @@ FiveIsland_ResortGorgeous_Text_TobyPostBattle::
 	.string "How nonsensical.$"
 
 FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow::
-	.string "Selphy: Thank you.\p"
+	.string "Thank you.\p"
 	.string "You may go now.$"
 
 FiveIsland_ResortGorgeous_Text_SelphysHouse::

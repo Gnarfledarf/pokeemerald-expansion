@@ -9,6 +9,7 @@ TwoIsland_House_Frlg_MapScripts::
 TwoIsland_House_EventScript_MoveManiac::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MOVE_MANIAC
 	clearflag HAS_BIG_MUSHROOM
 	clearflag HAS_TINY_MUSHROOMS
 	clearflag HAS_BOTH_MUSHROOMS
@@ -65,16 +66,20 @@ TwoIsland_House_EventScript_ChooseMoveToTeach::
 
 TwoIsland_House_EventScript_GiveBigMushroom::
 	removeitem ITEM_BIG_MUSHROOM
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox TwoIsland_House_Text_HandedOverOneBigMushroom
+	setspeaker SP_NAME_MOVE_MANIAC
 	call EventScript_RestorePrevTextColor
 	goto TwoIsland_House_EventScript_EndTutorMove
 	end
 
 TwoIsland_House_EventScript_GiveTinyMushrooms::
 	removeitem ITEM_TINY_MUSHROOM, 2
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox TwoIsland_House_Text_HandedOverTwoTinyMushrooms
+	setspeaker SP_NAME_MOVE_MANIAC
 	call EventScript_RestorePrevTextColor
 	goto TwoIsland_House_EventScript_EndTutorMove
 	end

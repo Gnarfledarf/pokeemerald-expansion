@@ -4,6 +4,7 @@ Route22_NorthEntrance_Frlg_MapScripts::
 Route22_NorthEntrance_EventScript_BoulderBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 1
 	bufferstdstring STR_VAR_1, STDSTRING_BOULDER_BADGE
 	goto Route22_NorthEntrance_EventScript_BadgeGuard
@@ -11,6 +12,7 @@ Route22_NorthEntrance_EventScript_BoulderBadgeGuard::
 
 Route22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 1
 	setvar VAR_0x8009, 1
 	bufferstdstring STR_VAR_1, STDSTRING_BOULDER_BADGE
@@ -20,6 +22,7 @@ Route22_NorthEntrance_EventScript_BoulderBadgeGuardTrigger::
 Route22_NorthEntrance_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_set FLAG_GOT_TM121, Route22_NorthEntrance_EventScript_ExplainTM121
 	msgbox Route22_NorthEntrance_Text_CanIConfide, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route22_NorthEntrance_EventScript_Confide

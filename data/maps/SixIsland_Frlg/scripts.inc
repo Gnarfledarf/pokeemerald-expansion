@@ -7,10 +7,12 @@ SixIsland_OnTransition::
 	end
 
 SixIsland_EventScript_Hiker::
+	setspeaker SP_NAME_HIKER
 	msgbox SixIsland_Text_ThatWayToWaterPathRuinValley, MSGBOX_NPC
 	end
 
 SixIsland_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox SixIsland_Text_SkyAtNightIsFantastic, MSGBOX_NPC
 	end
 

@@ -26,6 +26,7 @@ ThreeIsland_EventScript_Biker::
 
 ThreeIsland_EventScript_AntiBiker1::
 	lock
+	setspeaker SP_NAME_MAN
 	goto_if_set FLAG_GOT_FULL_RESTORE_FROM_THREE_ISLAND_DEFENDER, ThreeIsland_EventScript_AntiBiker1GotFullRestore
 	goto_if_eq VAR_MAP_SCENE_THREE_ISLAND, 4, ThreeIsland_EventScript_GiveFullRestore
 	setvar VAR_TEMP_1, 0
@@ -46,9 +47,11 @@ ThreeIsland_EventScript_GiveFullRestore::
 	msgbox ThreeIsland_Text_ThankYouOhYourMonGotHurt
 	checkitemspace ITEM_FULL_RESTORE
 	goto_if_eq VAR_RESULT, FALSE, ThreeIsland_EventScript_NoRoomForFullRestore
+	setspeaker SP_NAME_NONE
 	msgreceiveditem ThreeIsland_Text_GivenFullRestore, ITEM_FULL_RESTORE
 	additem ITEM_FULL_RESTORE
 	setflag FLAG_GOT_FULL_RESTORE_FROM_THREE_ISLAND_DEFENDER
+	setspeaker SP_NAME_MAN
 	msgbox ThreeIsland_Text_YouveGotImpressiveMons
 	release
 	end
@@ -63,24 +66,28 @@ ThreeIsland_EventScript_BikerArgumentScene::
 	call_if_eq VAR_TEMP_1, 2, ThreeIsland_EventScript_PlayerFaceLeft
 	applymovement LOCALID_THREE_ISLAND_ANTIBIKER1, ThreeIsland_Movement_SpeakRight
 	waitmovement 0
+	setspeaker SP_NAME_MAN
 	msgbox ThreeIsland_Text_GoBackToKanto
 	call_if_eq VAR_TEMP_1, 0, ThreeIsland_EventScript_PlayerFaceRight
 	call_if_eq VAR_TEMP_1, 1, ThreeIsland_EventScript_PlayerFaceRight
 	call_if_eq VAR_TEMP_1, 2, ThreeIsland_EventScript_PlayerFaceBiker
 	applymovement LOCALID_THREE_ISLAND_BIKER1, ThreeIsland_Movement_SpeakLeft
 	waitmovement 0
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_BossIsOnHisWay
 	call_if_eq VAR_TEMP_1, 0, ThreeIsland_EventScript_PlayerFaceUp
 	call_if_eq VAR_TEMP_1, 1, ThreeIsland_EventScript_PlayerFaceUp
 	call_if_eq VAR_TEMP_1, 2, ThreeIsland_EventScript_PlayerFaceAntiBiker
 	applymovement LOCALID_THREE_ISLAND_ANTIBIKER2, ThreeIsland_Movement_SpeakRight
 	waitmovement 0
+	setspeaker SP_NAME_MAN
 	msgbox ThreeIsland_Text_GetOffIslandNow
 	call_if_eq VAR_TEMP_1, 0, ThreeIsland_EventScript_PlayerFaceRight
 	call_if_eq VAR_TEMP_1, 1, ThreeIsland_EventScript_PlayerFaceRight
 	call_if_eq VAR_TEMP_1, 2, ThreeIsland_EventScript_PlayerFaceBiker
 	applymovement LOCALID_THREE_ISLAND_BIKER3, ThreeIsland_Movement_SpeakLeft
 	waitmovement 0
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_WhosGonnaMakeMe
 	return
 
@@ -128,27 +135,33 @@ ThreeIsland_EventScript_AntiBiker2::
 ThreeIsland_EventScript_AntiBiker2BikersGone::
 	applymovement LOCALID_THREE_ISLAND_ANTIBIKER2, Common_Movement_FacePlayer
 	waitmovement 0
+	setspeaker SP_NAME_MAN
 	msgbox ThreeIsland_Text_LostelleWentOffTowardsBondBridge
 	release
 	end
 
 ThreeIsland_EventScript_BikerBossIntroTrigger::
 	lockall
+	setspeaker SP_NAME_MAN
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_THREE_ISLAND_ANTIBIKER1, ThreeIsland_Movement_SpeakRight
 	waitmovement 0
 	msgbox ThreeIsland_Text_AreYouBossGoBackToKanto
 	applymovement LOCALID_PAXTON, ThreeIsland_Movement_SpeakLeft
 	waitmovement 0
+	setspeaker SP_NAME_PAXTON
 	msgbox ThreeIsland_Text_JustGotHerePal
 	applymovement LOCALID_THREE_ISLAND_ANTIBIKER1, ThreeIsland_Movement_SpeakRight
 	waitmovement 0
+	setspeaker SP_NAME_MAN
 	msgbox ThreeIsland_Text_FollowersRaisingHavoc
 	applymovement LOCALID_PAXTON, ThreeIsland_Movement_SpeakLeft
 	waitmovement 0
+	setspeaker SP_NAME_PAXTON
 	msgbox ThreeIsland_Text_OughtToBeThankingUs
 	applymovement LOCALID_THREE_ISLAND_ANTIBIKER1, ThreeIsland_Movement_SpeakRight
 	waitmovement 0
+	setspeaker SP_NAME_MAN
 	msgbox ThreeIsland_Text_YouCowardsToughInPack
 	setvar VAR_MAP_SCENE_THREE_ISLAND, 3
 	releaseall
@@ -193,6 +206,7 @@ ThreeIsland_EventScript_BattleBikersTriggerRight::
 	end
 
 ThreeIsland_EventScript_BattleBikersScene::
+	setspeaker SP_NAME_GOON
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_THREE_ISLAND_BIKER1, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -206,26 +220,31 @@ ThreeIsland_EventScript_BattleBikersScene::
 	playbgm MUS_RG_ENCOUNTER_BOY, 0
 	msgbox ThreeIsland_Text_WannaMakeSomethingOfYourStaring, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, ThreeIsland_EventScript_LeaveBikersAlone
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_Biker1Intro
 	setvar VAR_LAST_TALKED, LOCALID_THREE_ISLAND_BIKER1
 	trainerbattle_no_intro TRAINER_BIKER_GOON, ThreeIsland_Text_Biker1Defeat
 	applymovement LOCALID_THREE_ISLAND_BIKER1, ThreeIsland_Movement_BikerSpeak
 	waitmovement 0
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_Biker1PostBattle
 	closemessage
 	applymovement LOCALID_THREE_ISLAND_BIKER2, ThreeIsland_Movement_BikerApproach
 	waitmovement 0
 	playbgm MUS_RG_ENCOUNTER_BOY, 0
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_Biker2Intro
 	setvar VAR_LAST_TALKED, LOCALID_THREE_ISLAND_BIKER2
 	trainerbattle_no_intro TRAINER_BIKER_GOON_2, ThreeIsland_Text_Biker2Defeat
 	applymovement LOCALID_THREE_ISLAND_BIKER2, ThreeIsland_Movement_BikerSpeak
 	waitmovement 0
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_Biker2PostBattle
 	closemessage
 	applymovement LOCALID_THREE_ISLAND_BIKER3, ThreeIsland_Movement_BikerApproach
 	waitmovement 0
 	playbgm MUS_RG_ENCOUNTER_BOY, 0
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_Biker3Intro
 	setvar VAR_LAST_TALKED, LOCALID_THREE_ISLAND_BIKER3
 	trainerbattle_no_intro TRAINER_BIKER_GOON_3, ThreeIsland_Text_Biker3Defeat
@@ -234,6 +253,7 @@ ThreeIsland_EventScript_BattleBikersScene::
 	applymovement LOCALID_THREE_ISLAND_BIKER4, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_THREE_ISLAND_BIKER5, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_Biker3PostBattle
 	closemessage
 	delay 45
@@ -243,9 +263,11 @@ ThreeIsland_EventScript_BattleBikersScene::
 	call_if_eq VAR_TEMP_1, 3, ThreeIsland_EventScript_PaxtonApproachMidRight
 	call_if_eq VAR_TEMP_1, 4, ThreeIsland_EventScript_PaxtonApproachRight
 	playbgm MUS_RG_ENCOUNTER_BOY, 0
+	setspeaker SP_NAME_PAXTON
 	msgbox ThreeIsland_Text_PaxtonIntro
 	setvar VAR_LAST_TALKED, LOCALID_PAXTON
 	trainerbattle_no_intro TRAINER_CUE_BALL_PAXTON, ThreeIsland_Text_PaxtonDefeat
+	setspeaker SP_NAME_PAXTON
 	msgbox ThreeIsland_Text_PaxtonPostBattle
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -295,6 +317,7 @@ ThreeIsland_EventScript_PaxtonApproachRight::
 	return
 
 ThreeIsland_EventScript_LeaveBikersAlone::
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_ThatsSmart
 	closemessage
 	applymovement LOCALID_PLAYER, ThreeIsland_Movement_PlayerLeaveBikers
@@ -360,10 +383,12 @@ ThreeIsland_Movement_PaxtonApproachRight::
 	step_end
 
 ThreeIsland_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox ThreeIsland_Text_WouldntWantToSeeBikersHereAgain, MSGBOX_NPC
 	end
 
 ThreeIsland_EventScript_LittleBoy::
+	setspeaker SP_NAME_BOY
 	msgbox ThreeIsland_Text_WhenDodouEvolvesGoingToPlayGame, MSGBOX_NPC
 	end
 
@@ -382,6 +407,7 @@ ThreeIsland_EventScript_IslandSign::
 	end
 
 ThreeIsland_EventScript_Biker6::
+	setspeaker SP_NAME_GOON
 	msgbox ThreeIsland_Text_IslandBelongsToUs, MSGBOX_NPC
 	end
 

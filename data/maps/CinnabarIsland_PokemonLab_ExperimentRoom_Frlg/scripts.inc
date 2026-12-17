@@ -8,6 +8,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_Frlg_MapScripts::
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_Garett::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GARETT
 	setvar VAR_0x8008, INGAME_TRADE_SEEL
 	call EventScript_GetInGameTradeSpeciesInfo
 	goto_if_set FLAG_DID_SEELOR_TRADE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded
@@ -18,6 +19,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_Garett::
 	call EventScript_GetInGameTradeSpecies
 	goto_if_ne VAR_RESULT, VAR_0x8009, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_NotRequestedMon
 	call EventScript_DoInGameTrade
+	setspeaker SP_NAME_GARETT
 	msgbox Trade_Text_HeyThanks
 	setflag FLAG_DID_SEELOR_TRADE
 	release
@@ -42,6 +44,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded::
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientist::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 	setvar VAR_RESULT, FALSE
 	call_if_set FLAG_REVIVED_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
@@ -141,8 +144,11 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowHelixFossil::
 	bufferitemname STR_VAR_2, ITEM_HELIX_FOSSIL
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_YouHurryAndGiveMeThat
+	setspeaker SP_NAME_NONE
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_SCIENTIST
 	removeitem ITEM_HELIX_FOSSIL
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
 	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
@@ -155,8 +161,11 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowDomeFossil::
 	bufferitemname STR_VAR_2, ITEM_DOME_FOSSIL
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_YouHurryAndGiveMeThat
+	setspeaker SP_NAME_NONE
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_SCIENTIST
 	removeitem ITEM_DOME_FOSSIL
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
 	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
@@ -169,8 +178,11 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ShowOldAmber::
 	bufferitemname STR_VAR_2, ITEM_OLD_AMBER
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DeclineReviveFossil
+	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_YouHurryAndGiveMeThat
+	setspeaker SP_NAME_NONE
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_SCIENTIST
 	removeitem ITEM_OLD_AMBER
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk
 	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
@@ -198,6 +210,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveOmanyte::
 	setvar VAR_TEMP_1, SPECIES_OMANYTE
 	bufferspeciesname STR_VAR_1, SPECIES_OMANYTE
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+	setspeaker SP_NAME_NONE
 	givemon SPECIES_OMANYTE, 5
 	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
 	setflag FLAG_REVIVED_HELIX
@@ -209,6 +222,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveKabuto::
 	setvar VAR_TEMP_1, SPECIES_KABUTO
 	bufferspeciesname STR_VAR_1, SPECIES_KABUTO
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+	setspeaker SP_NAME_NONE
 	givemon SPECIES_KABUTO, 5
 	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
 	setflag FLAG_REVIVED_DOME
@@ -220,6 +234,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_GiveAerodactyl::
 	setvar VAR_TEMP_1, SPECIES_AERODACTYL
 	bufferspeciesname STR_VAR_1, SPECIES_AERODACTYL
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_FossilMonBackToLife
+	setspeaker SP_NAME_SCIENTIST
 	givemon SPECIES_AERODACTYL, 5
 	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
 	setflag FLAG_REVIVED_AMBER
@@ -264,6 +279,7 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_EndGiveMon::
 	end
 
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_YouComeAgain
 	release
 	end
@@ -346,11 +362,13 @@ CinnabarIsland_PokemonLab_ExperimentRoom_Text_ThatFossilIsOfMonMakeItLiveAgain::
 	.string "My Resurrection Machine will make\n"
 	.string "that Pokémon live again!$"
 
+CinnabarIsland_PokemonLab_ExperimentRoom_Text_YouHurryAndGiveMeThat::
+	.string "So!\n"
+	.string "You hurry and give me that!$"
+
 @ TODO: Resolve text dump error below?
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_HandedFossilToWeirdDoctor::
-	.string "So!\n"
-	.string "You hurry and give me that!\p"
-	.string "{FONT_NORMAL}{PLAYER} handed over the\n"
+	.string "{FONT_SHORT}{PLAYER} handed over the\n"
 	.string "{STR_VAR_2} to the weird doctor.$"
 
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_TakesTimeGoForWalk::

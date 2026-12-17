@@ -2,6 +2,7 @@ PokemonTower_2F_Frlg_MapScripts::
 	.byte 0
 
 PokemonTower_2F_EventScript_Channeler::
+	setspeaker SP_NAME_CHANNELER
 	msgbox PokemonTower_2F_Text_SilphScopeCouldUnmaskGhosts, MSGBOX_NPC
 	end
 
@@ -18,6 +19,7 @@ PokemonTower_2F_EventScript_RivalTriggerDown::
 	end
 
 PokemonTower_2F_EventScript_Rival::
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
 	call_if_eq VAR_TEMP_1, 0, PokemonTower_2F_EventScript_RivalFacePlayerRight
@@ -31,6 +33,7 @@ PokemonTower_2F_EventScript_Rival::
 	call_if_eq VAR_STARTER_MON, 2, PokemonTower_2F_EventScript_RivalSquirtle
 	call_if_eq VAR_STARTER_MON, 1, PokemonTower_2F_EventScript_RivalBulbasaur
 	call_if_eq VAR_STARTER_MON, 0, PokemonTower_2F_EventScript_RivalCharmander
+	setspeaker SP_NAME_RIVAL
 	msgbox PokemonTower_2F_Text_RivalPostBattle
 	closemessage
 	playbgm MUS_RG_RIVAL_EXIT, 0
@@ -101,7 +104,7 @@ PokemonTower_2F_Movement_RivalExitDown::
 	step_end
 
 PokemonTower_2F_Text_RivalIntro::
-	.string "{RIVAL}: Hey, {PLAYER}!\n"
+	.string "Hey, {PLAYER}!\n"
 	.string "What brings you here?\l"
 	.string "Is your Pokémon dead?\p"
 	.string "Hey! It's alive!\p"

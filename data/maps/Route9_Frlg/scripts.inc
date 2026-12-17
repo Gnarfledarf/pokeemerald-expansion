@@ -98,13 +98,13 @@ Route9_Text_AlanPostBattle::
 	.string "Us hearty guys always laugh!$"
 
 Route9_Text_ConnerIntro::
-	.string "Go, my super BUG Pokémon!$"
+	.string "Go, my super Bug Pokémon!$"
 
 Route9_Text_ConnerDefeat::
 	.string "My bugs…$"
 
 Route9_Text_ConnerPostBattle::
-	.string "If you don't like BUG Pokémon,\n"
+	.string "If you don't like Bug Pokémon,\n"
 	.string "you bug me!$"
 
 Route9_Text_RouteSign::

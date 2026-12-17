@@ -11,10 +11,12 @@ FiveIsland_EventScript_IslandSign::
 	end
 
 FiveIsland_EventScript_BugCatcher::
+	setspeaker SP_NAME_BUG_CATCHER
 	msgbox FiveIsland_Text_WeirdBuildingInMeadow, MSGBOX_NPC
 	end
 
 FiveIsland_EventScript_Fisher::
+	setspeaker SP_NAME_FISHERMAN
 	msgbox FiveIsland_Text_BeenGettingBusierAroundHere, MSGBOX_NPC
 	end
 

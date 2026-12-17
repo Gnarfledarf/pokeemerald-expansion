@@ -12,6 +12,7 @@ SixIsland_RuinValley_EventScript_OpenDottedHoleDoor::
 
 SixIsland_RuinValley_EventScript_Scientist::
 	lock
+	setspeaker SP_NAME_SCIENTIST
 	msgbox SixIsland_RuinValley_Text_CantFigureOutHowToGetInside
 	applymovement LOCALID_RUIN_VALLEY_SCIENTIST, Common_Movement_FacePlayer
 	waitmovement 0

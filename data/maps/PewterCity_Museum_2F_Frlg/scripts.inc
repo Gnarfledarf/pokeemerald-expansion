@@ -2,22 +2,27 @@ PewterCity_Museum_2F_Frlg_MapScripts::
 	.byte 0
 
 PewterCity_Museum_2F_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox PewterCity_Museum_1F_Text_WhatsSpecialAboutMoonStone, MSGBOX_NPC
 	end
 
 PewterCity_Museum_2F_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox PewterCity_Museum_1F_Text_BoughtColorTVForMoonLanding, MSGBOX_NPC
 	end
 
 PewterCity_Museum_2F_EventScript_Scientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox PewterCity_Museum_1F_Text_RunningSpaceExhibitThisMonth, MSGBOX_NPC
 	end
 
 PewterCity_Museum_2F_EventScript_LittleGirl::
+	setspeaker SP_NAME_GIRL
 	msgbox PewterCity_Museum_1F_Text_AskedDaddyToCatchPikachu, MSGBOX_NPC
 	end
 
 PewterCity_Museum_2F_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox PewterCity_Museum_1F_Text_PikachuSoonIPromise, MSGBOX_NPC
 	end
 

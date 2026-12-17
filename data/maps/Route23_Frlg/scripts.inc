@@ -14,6 +14,7 @@ Route23_OnTransition::
 Route23_EventScript_CascadeBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 2
 	bufferstdstring STR_VAR_1, STDSTRING_CASCADE_BADGE
 	goto Route23_EventScript_BadgeGuard
@@ -22,6 +23,7 @@ Route23_EventScript_CascadeBadgeGuard::
 Route23_EventScript_ThunderBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 3
 	bufferstdstring STR_VAR_1, STDSTRING_THUNDER_BADGE
 	goto Route23_EventScript_BadgeGuard
@@ -30,6 +32,7 @@ Route23_EventScript_ThunderBadgeGuard::
 Route23_EventScript_RainbowBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 4
 	bufferstdstring STR_VAR_1, STDSTRING_RAINBOW_BADGE
 	goto Route23_EventScript_BadgeGuard
@@ -38,6 +41,7 @@ Route23_EventScript_RainbowBadgeGuard::
 Route23_EventScript_SoulBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 5
 	bufferstdstring STR_VAR_1, STDSTRING_SOUL_BADGE
 	goto Route23_EventScript_BadgeGuard
@@ -46,6 +50,7 @@ Route23_EventScript_SoulBadgeGuard::
 Route23_EventScript_MarshBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 6
 	bufferstdstring STR_VAR_1, STDSTRING_MARSH_BADGE
 	goto Route23_EventScript_BadgeGuard
@@ -54,6 +59,7 @@ Route23_EventScript_MarshBadgeGuard::
 Route23_EventScript_VolcanoBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 7
 	bufferstdstring STR_VAR_1, STDSTRING_VOLCANO_BADGE
 	goto Route23_EventScript_BadgeGuard
@@ -62,6 +68,7 @@ Route23_EventScript_VolcanoBadgeGuard::
 Route23_EventScript_EarthBadgeGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 8
 	bufferstdstring STR_VAR_1, STDSTRING_EARTH_BADGE
 	goto Route23_EventScript_BadgeGuard
@@ -69,6 +76,7 @@ Route23_EventScript_EarthBadgeGuard::
 
 Route23_EventScript_CascadeBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 2
 	setvar VAR_0x8009, LOCALID_CASCADE_BADGE_GUARD
 	bufferstdstring STR_VAR_1, STDSTRING_CASCADE_BADGE
@@ -77,6 +85,7 @@ Route23_EventScript_CascadeBadgeGuardTrigger::
 
 Route23_EventScript_ThunderBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 3
 	setvar VAR_0x8009, LOCALID_THUNDER_BADGE_GUARD
 	bufferstdstring STR_VAR_1, STDSTRING_THUNDER_BADGE
@@ -85,6 +94,7 @@ Route23_EventScript_ThunderBadgeGuardTrigger::
 
 Route23_EventScript_RainbowBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 4
 	setvar VAR_0x8009, LOCALID_RAINBOW_BADGE_GUARD
 	bufferstdstring STR_VAR_1, STDSTRING_RAINBOW_BADGE
@@ -93,6 +103,7 @@ Route23_EventScript_RainbowBadgeGuardTrigger::
 
 Route23_EventScript_SoulBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 5
 	setvar VAR_0x8009, LOCALID_SOUL_BADGE_GUARD
 	bufferstdstring STR_VAR_1, STDSTRING_SOUL_BADGE
@@ -101,6 +112,7 @@ Route23_EventScript_SoulBadgeGuardTrigger::
 
 Route23_EventScript_MarshBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 6
 	setvar VAR_0x8009, LOCALID_MARSH_BADGE_GUARD
 	bufferstdstring STR_VAR_1, STDSTRING_MARSH_BADGE
@@ -109,6 +121,7 @@ Route23_EventScript_MarshBadgeGuardTrigger::
 
 Route23_EventScript_VolcanoBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 7
 	setvar VAR_0x8009, LOCALID_VOLCANO_BADGE_GUARD
 	bufferstdstring STR_VAR_1, STDSTRING_VOLCANO_BADGE
@@ -117,6 +130,7 @@ Route23_EventScript_VolcanoBadgeGuardTrigger::
 
 Route23_EventScript_EarthBadgeGuardTrigger::
 	lockall
+	setspeaker SP_NAME_GUARD
 	setvar VAR_TEMP_1, 8
 	setvar VAR_0x8009, LOCALID_EARTH_BADGE_GUARD
 	bufferstdstring STR_VAR_1, STDSTRING_EARTH_BADGE

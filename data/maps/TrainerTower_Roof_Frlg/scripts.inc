@@ -6,5 +6,6 @@ TrainerTower_Roof_Frlg_MapScripts::
 @ Below script is unused, the identical version in the 1F script is used instead
 
 TrainerTower_Roof_EventScript_Owner::
+	setspeaker SP_NAME_TRAINER_TOWER_OWNER
 	call TrainerTower_EventScript_SpeakToOwner
 	end

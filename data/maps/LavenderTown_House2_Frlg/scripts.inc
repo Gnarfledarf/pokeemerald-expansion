@@ -4,12 +4,14 @@ LavenderTown_House2_Frlg_MapScripts::
 LavenderTown_House2_EventScript_NameRater::
 	lock
 	faceplayer
+	setspeaker SP_NAME_NAME_RATER
 	msgbox LavenderTown_House2_Text_WantMeToRateNicknames, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, LavenderTown_House2_EventScript_ChooseMon
 	goto_if_eq VAR_RESULT, NO, LavenderTown_House2_EventScript_DontRateNickname
 	end
 
 LavenderTown_House2_EventScript_ChooseMon::
+	setspeaker SP_NAME_NAME_RATER
 	msgbox LavenderTown_House2_Text_CritiqueWhichMonsNickname
 	special ChoosePartyMon
 	goto_if_lt VAR_0x8004, PARTY_SIZE, LavenderTown_House2_EventScript_CheckCanRateMon
@@ -17,11 +19,13 @@ LavenderTown_House2_EventScript_ChooseMon::
 	end
 
 LavenderTown_House2_EventScript_DontRateNickname::
+	setspeaker SP_NAME_NAME_RATER
 	msgbox LavenderTown_House2_Text_ISeeComeVisitAgain
 	release
 	end
 
 LavenderTown_House2_EventScript_CheckCanRateMon::
+	setspeaker SP_NAME_NAME_RATER
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, LavenderTown_House2_EventScript_CantNicknameEgg
 	special BufferMonNickname
@@ -56,6 +60,7 @@ LavenderTown_House2_EventScript_ChooseNewNickname::
 	end
 
 LavenderTown_House2_EventScript_ChoseNewNickname::
+	setspeaker SP_NAME_NAME_RATER
 	msgbox LavenderTown_House2_Text_FromNowOnShallBeKnownAsName
 	release
 	end

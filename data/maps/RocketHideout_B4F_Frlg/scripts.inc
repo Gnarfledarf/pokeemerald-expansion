@@ -18,12 +18,14 @@ RocketHideout_B4F_EventScript_CountGruntDefeated::
 RocketHideout_B4F_EventScript_Giovanni::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIOVANNI
 	famechecker FAMECHECKER_GIOVANNI, 0
 	message RocketHideout_B4F_Text_GiovanniIntro
 	waitmessage
 	playbgm MUS_RG_ENCOUNTER_ROCKET, 0
 	waitbuttonpress
 	trainerbattle_no_intro TRAINER_BOSS_GIOVANNI, RocketHideout_B4F_Text_GiovanniDefeat
+	setspeaker SP_NAME_GIOVANNI
 	msgbox RocketHideout_B4F_Text_GiovanniPostBattle
 	fadescreen FADE_TO_BLACK
 	closemessage
@@ -52,6 +54,7 @@ RocketHideout_B4F_EventScript_Grunt1::
 	end
 
 RocketHideout_B4F_EventScript_DefeatedGrunt1::
+	setspeaker SP_NAME_GRUNT
 	msgbox RocketHideout_B4F_Text_Grunt1PostBattle
 	addobject LOCALID_LIFT_KEY
 	clearflag FLAG_HIDE_LIFT_KEY

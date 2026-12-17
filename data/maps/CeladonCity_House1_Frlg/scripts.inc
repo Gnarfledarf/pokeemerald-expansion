@@ -2,14 +2,17 @@ CeladonCity_House1_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_House1_EventScript_RocketChief::
+	setspeaker SP_NAME_CHIEF
 	msgbox CeladonCity_House1_Text_SlotsReelInTheDough, MSGBOX_NPC
 	end
 
 CeladonCity_House1_EventScript_Rocket1::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeladonCity_House1_Text_ShippedMonsAsSlotPrizes, MSGBOX_NPC
 	end
 
 CeladonCity_House1_EventScript_Rocket2::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeladonCity_House1_Text_DontTouchGameCornerPoster, MSGBOX_NPC
 	end
 

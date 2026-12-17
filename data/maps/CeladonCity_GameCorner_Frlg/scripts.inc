@@ -15,17 +15,20 @@ CeladonCity_GameCorner_EventScript_HideRocketHideout::
 	return
 
 CeladonCity_GameCorner_EventScript_InfoClerk::
+	setspeaker SP_NAME_CLERK
 	msgbox CeladonCity_GameCorner_Text_CanExchangeCoinsNextDoor, MSGBOX_NPC
 	end
 
 CeladonCity_GameCorner_EventScript_CoinsClerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	showmoneybox 0, 0
 	showcoinsbox 1, 6
 	message CeladonCity_GameCorner_Text_WelcomeBuySomeCoins
 	waitmessage
 	multichoice 13, 0, MULTI_GAME_CORNER_COIN_PURCHASE_COUNTER, FALSE
+	setspeaker SP_NAME_CLERK
 	copyvar VAR_0x8009, VAR_RESULT
 	switch VAR_RESULT
 	case 0, CeladonCity_GameCorner_EventScript_BuyCoins
@@ -64,6 +67,7 @@ CeladonCity_GameCorner_EventScript_BoughtCoins::
 	updatemoneybox
 	updatecoinsbox 0, 5
 	playse SE_SHOP
+	setspeaker SP_NAME_CLERK
 	msgbox CeladonCity_GameCorner_Text_HereAreYourCoins
 	goto CeladonCity_GameCorner_EventScript_ClerkEnd
 	end
@@ -97,6 +101,7 @@ CeladonCity_GameCorner_EventScript_ClerkNotEnoughMoney::
 CeladonCity_GameCorner_EventScript_BaldingMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	msgbox CeladonCity_GameCorner_Text_RumoredTeamRocketRunsThisPlace
 	goto CeladonCity_GameCorner_EventScript_FaceSlotMachine
 	end
@@ -111,6 +116,7 @@ CeladonCity_GameCorner_EventScript_FaceSlotMachine::
 CeladonCity_GameCorner_EventScript_Woman1::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	msgbox CeladonCity_GameCorner_Text_ThinkMachinesHaveDifferentOdds
 	goto CeladonCity_GameCorner_EventScript_FaceSlotMachine
 	end
@@ -118,6 +124,7 @@ CeladonCity_GameCorner_EventScript_Woman1::
 CeladonCity_GameCorner_EventScript_Fisher::
 	lock
 	faceplayer
+	setspeaker SP_NAME_FISHERMAN
 	goto_if_set FLAG_GOT_10_COINS_FROM_GAMBLER, CeladonCity_GameCorner_EventScript_FisherAlreadyGotCoins
 	msgbox CeladonCity_GameCorner_Text_DoYouWantToPlay
 	goto_if_unset FLAG_GOT_COIN_CASE, CeladonCity_GameCorner_EventScript_GamblerNoCoinCase
@@ -151,6 +158,7 @@ CeladonCity_GameCorner_EventScript_FisherAlreadyGotCoins::
 CeladonCity_GameCorner_EventScript_GymGuy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GYM_GUIDE
 	goto_if_set FLAG_DEFEATED_ERIKA, CeladonCity_GameCorner_EventScript_GymGuyPostVictory
 	msgbox CeladonCity_GameCorner_Text_GymGuyAdvice
 	goto CeladonCity_GameCorner_EventScript_FaceSlotMachine
@@ -164,6 +172,7 @@ CeladonCity_GameCorner_EventScript_GymGuyPostVictory::
 CeladonCity_GameCorner_EventScript_Woman2::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	msgbox CeladonCity_GameCorner_Text_WinOrLoseItsOnlyLuck
 	goto CeladonCity_GameCorner_EventScript_FaceSlotMachine
 	end
@@ -171,6 +180,7 @@ CeladonCity_GameCorner_EventScript_Woman2::
 CeladonCity_GameCorner_EventScript_OldMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 	msgbox CeladonCity_GameCorner_Text_SoEasyToGetHooked
 	goto CeladonCity_GameCorner_EventScript_FaceSlotMachine
 	end
@@ -178,6 +188,7 @@ CeladonCity_GameCorner_EventScript_OldMan::
 CeladonCity_GameCorner_EventScript_Scientist::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 	goto_if_set FLAG_GOT_20_COINS_FROM_GAMBLER, CeladonCity_GameCorner_EventScript_ScientistAlreadyGotCoins
 	msgbox CeladonCity_GameCorner_Text_WantSomeCoins
 	goto_if_unset FLAG_GOT_COIN_CASE, CeladonCity_GameCorner_EventScript_GamblerNoCoinCase
@@ -205,6 +216,7 @@ CeladonCity_GameCorner_EventScript_ScientistAlreadyGotCoins::
 CeladonCity_GameCorner_EventScript_Gentleman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GENTLEMAN
 	goto_if_set FLAG_GOT_20_COINS_FROM_GAMBLER_2, CeladonCity_GameCorner_EventScript_GentlemanAlreadyGotCoins
 	msgbox CeladonCity_GameCorner_Text_HereAreSomeCoinsShoo
 	goto_if_unset FLAG_GOT_COIN_CASE, CeladonCity_GameCorner_EventScript_GamblerNoCoinCase
@@ -409,11 +421,13 @@ CeladonCity_GameCorner_EventScript_OpenRocketHideout::
 	return
 
 CeladonCity_GameCorner_EventScript_RocketGrunt::
+	setspeaker SP_NAME_TEAM_ROCKET
 	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_7, CeladonCity_GameCorner_Text_GruntIntro, CeladonCity_GameCorner_Text_GruntDefeat, CeladonCity_GameCorner_Text_DefeatedGrunt
 	msgbox CeladonCity_GameCorner_Text_GruntPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 CeladonCity_GameCorner_Text_DefeatedGrunt::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeladonCity_GameCorner_Text_GruntPostBattle
 	closemessage
 	call_if_eq VAR_FACING, DIR_WEST, CeladonCity_GameCorner_Text_GruntExitWest

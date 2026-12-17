@@ -2,16 +2,19 @@ CinnabarIsland_Mart_Frlg_MapScripts::
 	.byte 0
 
 CinnabarIsland_Mart_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox CinnabarIsland_Mart_Text_DontTheyHaveXAttack, MSGBOX_NPC
 	end
 
 CinnabarIsland_Mart_EventScript_Scientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox CinnabarIsland_Mart_Text_ExtraItemsNeverHurt, MSGBOX_NPC
 	end
 
 CinnabarIsland_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CinnabarIsland_Mart_Items

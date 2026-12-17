@@ -4,6 +4,7 @@ CeruleanCity_House5_Frlg_MapScripts::
 CeruleanCity_House5_EventScript_BerryPowderMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BERRY_POWDER_MAN
 	goto_if_set FLAG_GOT_POWDER_JAR, CeruleanCity_House5_EventScript_AskToExchangePowder
 	msgbox CeruleanCity_House1_Text_AnyInterestInBerries, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CeruleanCity_House5_EventScript_NoInterestInBerries

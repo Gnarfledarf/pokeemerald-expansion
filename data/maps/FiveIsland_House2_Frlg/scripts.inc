@@ -2,6 +2,7 @@ FiveIsland_House2_Frlg_MapScripts::
 	.byte 0
 
 FiveIsland_House2_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox FiveIsland_House2_Text_MeadowBelongedToFamily, MSGBOX_NPC
 	end
 

@@ -17,10 +17,12 @@ PewterCity_OnTransition::
 PewterCity_EventScript_GymGuide::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_Text_BrocksLookingForChallengersFollowMe
 	closemessage
 	playbgm MUS_FOLLOW_ME, 0
 	call_if_eq VAR_FACING, DIR_EAST, PewterCity_EventScript_WalkToGymEast
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_Text_GoTakeOnBrock
 	closemessage
 	applymovement LOCALID_PEWTER_GYM_GUIDE, PewterCity_Movement_GymGuideExit
@@ -301,12 +303,14 @@ PewterCity_EventScript_GymGuideTriggerRight::
 
 PewterCity_EventScript_GymGuideTrigger::
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_Text_BrocksLookingForChallengersFollowMe
 	closemessage
 	playbgm MUS_FOLLOW_ME, 0
 	call_if_eq VAR_TEMP_1, 0, PewterCity_EventScript_WalkToGymTop
 	call_if_eq VAR_TEMP_1, 1, PewterCity_EventScript_WalkToGymMid
 	call_if_eq VAR_TEMP_1, 2, PewterCity_EventScript_WalkToGymBottom
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_Text_GoTakeOnBrock
 	closemessage
 	applymovement LOCALID_PEWTER_GYM_GUIDE, PewterCity_Movement_GymGuideExit
@@ -446,12 +450,14 @@ PewterCity_Movement_GuideWalkToGymRight::
 	step_end
 
 PewterCity_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox PewterCity_Text_ClefairyCameFromMoon, MSGBOX_NPC
 	end
 
 PewterCity_EventScript_MuseumGuide::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	msgbox PewterCity_Text_DidYouCheckOutMuseum, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, PewterCity_EventScript_CheckedOutMuseum
 	msgbox PewterCity_Text_ReallyYouHaveToGo
@@ -462,6 +468,7 @@ PewterCity_EventScript_MuseumGuide::
 	call_if_eq VAR_FACING, DIR_SOUTH, PewterCity_EventScript_LeadToMuseumSouth
 	call_if_eq VAR_FACING, DIR_WEST, PewterCity_EventScript_LeadToMuseumWest
 	call_if_eq VAR_FACING, DIR_EAST, PewterCity_EventScript_LeadToMuseumEast
+	setspeaker SP_NAME_MAN
 	msgbox PewterCity_Text_ThisIsTheMuseum
 	closemessage
 	delay 10
@@ -498,6 +505,7 @@ PewterCity_EventScript_LeadToMuseumEast::
 	return
 
 PewterCity_EventScript_CheckedOutMuseum::
+	setspeaker SP_NAME_MAN
 	msgbox PewterCity_Text_WerentThoseFossilsAmazing
 	release
 	end
@@ -640,6 +648,7 @@ PewterCity_Movement_MuseumGuideExit::
 PewterCity_EventScript_FatMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	famechecker FAMECHECKER_BROCK, 2
 	msgbox PewterCity_Text_BrockOnlySeriousTrainerHere
 	release
@@ -648,6 +657,7 @@ PewterCity_EventScript_FatMan::
 PewterCity_EventScript_BugCatcher::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BUG_CATCHER
 	msgbox PewterCity_Text_DoYouKnowWhatImDoing, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, PewterCity_EventScript_KnowWhatTheyreDoing
 	msgbox PewterCity_Text_SprayingRepelToKeepWildMonsOut
@@ -685,6 +695,7 @@ PewterCity_EventScript_CitySign::
 @PewterCity_EventScript_RunningShoesAide::
 @	lock
 @	faceplayer
+@	setspeaker SP_NAME_AIDE
 @	setvar VAR_TEMP_1, 0
 @	call PewterCity_EventScript_AideGiveRunningShoes
 @	release

@@ -4,6 +4,7 @@ SSAnne_2F_Room1_Frlg_MapScripts::
 SSAnne_2F_Room1_EventScript_Gentleman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GENTLEMAN
 	message SSAnne_2F_Room1_Text_SleepingMonLookedLikeThis
 	waitmessage
 	setvar VAR_0x8004, SPECIES_SNORLAX

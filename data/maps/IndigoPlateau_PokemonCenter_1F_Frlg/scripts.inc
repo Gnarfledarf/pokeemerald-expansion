@@ -17,6 +17,7 @@ IndigoPlateau_PokemonCenter_1F_EventScript_CheckBlockDoor::
 IndigoPlateau_PokemonCenter_1F_EventScript_DoorGuard::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ACE_TRAINER
 	specialvar VAR_RESULT, IsNationalPokedexEnabled
 	goto_if_eq VAR_RESULT, TRUE, IndigoPlateau_PokemonCenter_1F_EventScript_CheckSeviiIslandComplete
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck
@@ -35,12 +36,14 @@ IndigoPlateau_PokemonCenter_1F_EventScript_SeviiIslandComplete::
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_GymGuy::
+	setspeaker SP_NAME_GYM_GUIDE
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_GymGuyAdvice, MSGBOX_NPC
 	end
 
 IndigoPlateau_PokemonCenter_1F_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart IndigoPlateau_PokemonCenter_1F_Items
@@ -87,7 +90,7 @@ IndigoPlateau_PokemonCenter_1F_Text_FaceEliteFourGoodLuck::
 IndigoPlateau_PokemonCenter_1F_Text_LoreleiIsAbsentClosedForTimeBeing::
 	.string "I am so sorry, but you've wasted\n"
 	.string "your time coming here.\p"
-	.string "LORELEI of the Elite Four is\n"
+	.string "Lorelei of the Elite Four is\n"
 	.string "absent, you see.\p"
 	.string "As a result, the Pokémon League is\n"
 	.string "closed for the time being.$"

@@ -2,6 +2,7 @@ SSAnne_B1F_Room5_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_B1F_Room5_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox SSAnne_B1F_Room5_Text_MachokeHasStrengthToMoveRocks, MSGBOX_NPC
 	end
 

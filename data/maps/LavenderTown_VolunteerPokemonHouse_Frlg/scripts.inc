@@ -4,12 +4,15 @@ LavenderTown_VolunteerPokemonHouse_Frlg_MapScripts::
 LavenderTown_VolunteerPokemonHouse_EventScript_MrFuji::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MR_FUJI
 	goto_if_set FLAG_GOT_POKE_FLUTE, LavenderTown_VolunteerPokemonHouse_EventScript_AlreadyHavePokeFlute
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis
 	checkitemspace ITEM_POKE_FLUTE
 	goto_if_eq VAR_RESULT, FALSE, LavenderTown_VolunteerPokemonHouse_EventScript_NoRoomForPokeFlute
 	setflag FLAG_GOT_POKE_FLUTE
+	setspeaker SP_NAME_NONE
 	giveitem_msg LavenderTown_VolunteerPokemonHouse_Text_ReceivedPokeFluteFromMrFuji, ITEM_POKE_FLUTE, 1, MUS_RG_OBTAIN_KEY_ITEM
+	setspeaker SP_NAME_MR_FUJI
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_ExplainPokeFlute
 	release
 	end
@@ -27,18 +30,21 @@ LavenderTown_VolunteerPokemonHouse_EventScript_NoRoomForPokeFlute::
 LavenderTown_VolunteerPokemonHouse_EventScript_LittleGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIRL
 	famechecker FAMECHECKER_MRFUJI, 0
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_MrFujiLooksAfterOrphanedMons
 	release
 	end
 
 LavenderTown_VolunteerPokemonHouse_EventScript_LittleBoy::
+	setspeaker SP_NAME_BOY
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_MonsNiceToHug, MSGBOX_NPC
 	end
 
 LavenderTown_VolunteerPokemonHouse_EventScript_Youngster::
 	lock
 	faceplayer
+	setspeaker SP_NAME_YOUNGSTER
 	goto_if_set FLAG_RESCUED_MR_FUJI, LavenderTown_VolunteerPokemonHouse_EventScript_YoungsterFujiBack
 	msgbox LavenderTown_VolunteerPokemonHouse_Text_WhereDidMrFujiGo
 	release
@@ -110,7 +116,7 @@ LavenderTown_VolunteerPokemonHouse_Text_Psyduck::
 	.string "Psyduck: Gwappa!$"
 
 LavenderTown_VolunteerPokemonHouse_Text_IdLikeYouToHaveThis::
-	.string "Mr. Fuji: {PLAYER}…\p"
+	.string "{PLAYER}…\p"
 	.string "Your Pokédex quest is one that\n"
 	.string "requires strong dedication.\p"
 	.string "Without deep love for Pokémon,\n"
@@ -132,7 +138,7 @@ LavenderTown_VolunteerPokemonHouse_Text_MustMakeRoomForThis::
 	.string "You must make room for this!$"
 
 LavenderTown_VolunteerPokemonHouse_Text_HasPokeFluteHelpedYou::
-	.string "Mr. Fuji: Has my Poké Flute\n"
+	.string "Has my Poké Flute\n"
 	.string "helped you?$"
 
 LavenderTown_VolunteerPokemonHouse_Text_GrandPrizeDrawingClipped::

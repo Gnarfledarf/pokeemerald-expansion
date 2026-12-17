@@ -6,18 +6,22 @@ CeladonCity_DepartmentStore_3F_EventScript_CounterTutor::
 	end
 
 CeladonCity_DepartmentStore_3F_EventScript_GBAKid1::
+	setspeaker SP_NAME_BOY
 	msgbox CeladonCity_DepartmentStore_3F_Text_OTStandsForOriginalTrainer, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_3F_EventScript_GBAKid2::
+	setspeaker SP_NAME_BOY
 	msgbox CeladonCity_DepartmentStore_3F_Text_BuddyTradingKangaskhanForHaunter, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_3F_EventScript_GBAKid3::
+	setspeaker SP_NAME_BOY
 	msgbox CeladonCity_DepartmentStore_3F_Text_HaunterEvolvedOnTrade, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_3F_EventScript_LittleGirl::
+	setspeaker SP_NAME_GIRL
 	msgbox CeladonCity_DepartmentStore_3F_Text_CanIdentifyTradeMonsByID, MSGBOX_NPC
 	end
 

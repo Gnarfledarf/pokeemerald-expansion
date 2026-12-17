@@ -46,6 +46,7 @@ CinnabarIsland_Gym_OnLoadOpenDoor6::
 	return
 
 CinnabarIsland_Gym_EventScript_Blaine::
+	setspeaker SP_NAME_BLAINE
 	famechecker FAMECHECKER_BLAINE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_BLAINE, CinnabarIsland_Gym_Text_BlaineIntro, CinnabarIsland_Gym_Text_BlaineDefeat, CinnabarIsland_Gym_EventScript_DefeatedBlaine, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM38_FROM_BLAINE, CinnabarIsland_Gym_EventScript_GiveTM38
@@ -54,6 +55,7 @@ CinnabarIsland_Gym_EventScript_Blaine::
 	end
 
 CinnabarIsland_Gym_EventScript_DefeatedBlaine::
+	setspeaker SP_NAME_BLAINE
 	famechecker FAMECHECKER_BLAINE, 1
 	setflag FLAG_DEFEATED_BLAINE
 	setflag FLAG_BADGE07_GET
@@ -69,8 +71,10 @@ CinnabarIsland_Gym_EventScript_GiveTM38::
 	msgbox CinnabarIsland_Gym_Text_ExplainVolcanoBadge
 	checkitemspace ITEM_TM38
 	goto_if_eq VAR_RESULT, FALSE, CinnabarIsland_Gym_EventScript_NoRoomForTM38
+	setspeaker SP_NAME_NONE
 	giveitem_msg CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine, ITEM_TM38
 	setflag FLAG_GOT_TM38_FROM_BLAINE
+	setspeaker SP_NAME_BLAINE
 	msgbox CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove
 	release
 	end
@@ -173,6 +177,7 @@ CinnabarIsland_Gym_EventScript_Quiz5CompleteTrainer::
 CinnabarIsland_Gym_EventScript_GymGuy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GYM_GUIDE
 	goto_if_set FLAG_DEFEATED_BLAINE, CinnabarIsland_Gym_EventScript_GymGuyPostVictory
 	msgbox CinnabarIsland_Gym_Text_GymGuyAdvice
 	release
@@ -843,7 +848,7 @@ CinnabarIsland_Gym_Text_GymGuyAdvice::
 	.string "Pokémon pro.\p"
 	.string "Douse his spirits with water!\p"
 	.string "You'd better take some\n"
-	.string "BURN HEALS, too.$"
+	.string "Burn Heals, too.$"
 
 CinnabarIsland_Gym_Text_GymGuyPostVictory::
 	.string "{PLAYER}!\n"
@@ -872,7 +877,7 @@ CinnabarIsland_Gym_Text_PokemonQuizRules::
 	.string "Here we go!$"
 
 CinnabarIsland_Gym_Text_QuizQuestion1::
-	.string "CATERPIE evolves into METAPOD?$"
+	.string "Caterpie evolves into Metapod?$"
 
 CinnabarIsland_Gym_Text_QuizQuestion2::
 	.string "There are nine certified Pokémon\n"

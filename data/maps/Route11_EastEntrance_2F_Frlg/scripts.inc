@@ -22,6 +22,7 @@ Route11_EastEntrance_2F_EventScript_RightBinoculars::
 Route11_EastEntrance_2F_EventScript_Turner::
 	lock
 	faceplayer
+	setspeaker SP_NAME_TURNER
 	setvar VAR_0x8008, INGAME_TRADE_NIDORINOA
 	call EventScript_GetInGameTradeSpeciesInfo
 	goto_if_set FLAG_DID_NINA_TRADE, Route11_EastEntrance_2F_EventScript_AlreadyTraded
@@ -32,23 +33,27 @@ Route11_EastEntrance_2F_EventScript_Turner::
 	call EventScript_GetInGameTradeSpecies
 	goto_if_ne VAR_RESULT, VAR_0x8009, Route11_EastEntrance_2F_EventScript_NotRequestedMon
 	call EventScript_DoInGameTrade
+	setspeaker SP_NAME_TURNER
 	msgbox Trade_Text_HeyThanks
 	setflag FLAG_DID_NINA_TRADE
 	release
 	end
 
 Route11_EastEntrance_2F_EventScript_DeclineTrade::
+	setspeaker SP_NAME_TURNER
 	msgbox Trade_Text_AwwOhWell
 	release
 	end
 
 Route11_EastEntrance_2F_EventScript_NotRequestedMon::
 	bufferspeciesname STR_VAR_1, VAR_0x8009
+	setspeaker SP_NAME_TURNER
 	msgbox Trade_Text_WhatThatsNoMon
 	release
 	end
 
 Route11_EastEntrance_2F_EventScript_AlreadyTraded::
+	setspeaker SP_NAME_TURNER
 	msgbox Trade_Text_IsntMyOldMonGreat
 	release
 	end
@@ -56,6 +61,7 @@ Route11_EastEntrance_2F_EventScript_AlreadyTraded::
 Route11_EastEntrance_2F_EventScript_Aide::
 	lock
 	faceplayer
+	setspeaker SP_NAME_AIDE
 	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_ITEMFINDER, Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder
 	msgbox Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30, MSGBOX_YESNO
@@ -68,13 +74,16 @@ Route11_EastEntrance_2F_EventScript_Aide::
 	msgbox Route11_EastEntrance_2F_Text_GreatHereYouGo
 	checkitemspace ITEM_ITEMFINDER
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
+	setspeaker SP_NAME_NONE
 	giveitem_msg Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_ITEMFINDER
 	setflag FLAG_GOT_ITEMFINDER
+	setspeaker SP_NAME_AIDE
 	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
 	release
 	end
 
 Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder::
+	setspeaker SP_NAME_AIDE
 	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
 	release
 	end

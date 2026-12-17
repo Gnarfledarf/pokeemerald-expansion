@@ -15,22 +15,26 @@ CeruleanCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 CeruleanCity_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox CeruleanCity_PokemonCenter_1F_Text_EveryoneCallsBillPokemaniac, MSGBOX_NPC
 	end
 
 CeruleanCity_PokemonCenter_1F_EventScript_Rocker::
+	setspeaker SP_NAME_ROCKER
 	msgbox CeruleanCity_PokemonCenter_1F_Text_BillDoesWhateverForRareMons, MSGBOX_NPC
 	end
 
 CeruleanCity_PokemonCenter_1F_EventScript_Youngster::
 	lock
 	faceplayer
+	setspeaker SP_NAME_YOUNGSTER
 	famechecker FAMECHECKER_BILL, 1
 	msgbox CeruleanCity_PokemonCenter_1F_Text_BillCollectsRareMons
 	release
 	end
 
 CeruleanCity_PokemonCenter_1F_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox CeruleanCity_PokemonCenter_1F_Text_TryTradingUpstairs, MSGBOX_NPC
 	end
 

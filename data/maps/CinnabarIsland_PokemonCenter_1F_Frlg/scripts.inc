@@ -15,20 +15,24 @@ CinnabarIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox CinnabarIsland_PokemonCenter_1F_Text_VisitUnionRoom, MSGBOX_NPC
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox CinnabarIsland_PokemonCenter_1F_Text_CinnabarGymLocked, MSGBOX_NPC
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox CinnabarIsland_PokemonCenter_1F_Text_EvolutionCanWaitForNewMoves, MSGBOX_NPC
 	end
 
 CinnabarIsland_PokemonCenter_1F_EventScript_Bill::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BILL
 	msgbox CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CinnabarIsland_PokemonCenter_1F_EventScript_NotReadyToSail
 	msgbox CinnabarIsland_PokemonCenter_1F_Text_LetsGo
@@ -167,7 +171,7 @@ CinnabarIsland_PokemonCenter_1F_Text_EvolutionCanWaitForNewMoves::
 	.string "have been learned.$"
 
 CinnabarIsland_PokemonCenter_1F_Text_ReadyToSailToOneIsland::
-	.string "Bill: Hey, you kept me waiting!\n"
+	.string "Hey, you kept me waiting!\n"
 	.string "Ready to set sail to One Island?$"
 
 CinnabarIsland_PokemonCenter_1F_Text_OhNotDoneYet::

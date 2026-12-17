@@ -5,6 +5,7 @@ SevenIsland_SevaultCanyon_House_Frlg_MapScripts::
 
 SevenIsland_SevaultCanyon_House_EventScript_ChanseyDanceMan::
 	lock
+	setspeaker SP_NAME_MAN
 	goto_if_set DID_CHANSEY_DANCE, SevenIsland_SevaultCanyon_House_EventScript_AlreadyDanced
 	playbgm MUS_SCHOOL, 0
 	applymovement LOCALID_CHANSEY_DANCE_MAN, SevenIsland_SevaultCanyon_House_Movement_ChanseyDance

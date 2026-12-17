@@ -2,10 +2,12 @@ VermilionCity_House3_Frlg_MapScripts::
 	.byte 0
 
 VermilionCity_House3_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox VermilionCity_House3_Text_PidgeyFlyLetterToSaffron, MSGBOX_NPC
 	end
 
 VermilionCity_House3_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox VermilionCity_House3_Text_SendMyPidgeyToUnionRoom, MSGBOX_NPC
 	end
 

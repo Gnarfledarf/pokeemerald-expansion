@@ -4,10 +4,12 @@ Route16_NorthEntrance_2F_Frlg_MapScripts::
 	.byte 0
 
 Route16_NorthEntrance_2F_EventScript_LittleBoy::
+	setspeaker SP_NAME_BOY
 	msgbox Route16_NorthEntrance_2F_Text_OnBikeRideWithGirlfriend, MSGBOX_NPC
 	end
 
 Route16_NorthEntrance_2F_EventScript_LittleGirl::
+	setspeaker SP_NAME_GIRL
 	msgbox Route16_NorthEntrance_2F_Text_RidingTogetherOnNewBikes, MSGBOX_NPC
 	end
 
@@ -22,6 +24,7 @@ Route16_NorthEntrance_2F_EventScript_RightBinoculars::
 Route16_NorthEntrance_2F_EventScript_Aide::
 	lock
 	faceplayer
+	setspeaker SP_NAME_AIDE
 	call Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_AMULET_COIN_FROM_OAKS_AIDE, Route16_NorthEntrance_2F_EventScript_AlreadyGotAmuletCoin
 	msgbox Route16_NorthEntrance_2F_Text_GiveAmuletCoinIfCaught40, MSGBOX_YESNO

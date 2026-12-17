@@ -4,6 +4,7 @@ SixIsland_WaterPath_House1_Frlg_MapScripts::
 SixIsland_WaterPath_House1_EventScript_Beauty::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BEAUTY
 	setvar VAR_0x8004, SPECIES_HERACROSS
 	specialvar VAR_RESULT, DoesPlayerPartyContainSpecies
 	goto_if_eq VAR_RESULT, FALSE, SixIsland_WaterPath_House1_EventScript_NoHeracrossInParty

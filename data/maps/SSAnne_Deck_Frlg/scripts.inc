@@ -2,14 +2,17 @@ SSAnne_Deck_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_Deck_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox SSAnne_Deck_Text_ShipDepartingSoon, MSGBOX_NPC
 	end
 
 SSAnne_Deck_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox SSAnne_Deck_Text_FeelSeasick, MSGBOX_NPC
 	end
 
 SSAnne_Deck_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox SSAnne_Deck_Text_ScrubbingDecksHardWork, MSGBOX_NPC
 	end
 

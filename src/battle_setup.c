@@ -1556,7 +1556,13 @@ void ShowTrainerIntroSpeech(void)
 const u8 *BattleSetup_GetScriptAddrAfterBattle(void)
 {
     if (sTrainerBattleEndScript != NULL)
+    {
+        if (OW_NAME_BOX_NPC_TRAINER)
+        {
+            gSpeakerName = GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA);
+        }
         return sTrainerBattleEndScript;
+    }
     else
         return EventScript_TestSignpostMsg;
 }

@@ -2,20 +2,24 @@ LavenderTown_Mart_Frlg_MapScripts::
 	.byte 0
 
 LavenderTown_Mart_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox LavenderTown_Mart_Text_SearchingForStatRaiseItems, MSGBOX_NPC
 	end
 
 LavenderTown_Mart_EventScript_Rocker::
+	setspeaker SP_NAME_ROCKER
 	msgbox LavenderTown_Mart_Text_DidYouBuyRevives, MSGBOX_NPC
 	end
 
 LavenderTown_Mart_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox LavenderTown_Mart_Text_TrainerDuosCanChallengeYou, MSGBOX_NPC
 	end
 
 LavenderTown_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart LavenderTown_Mart_Items

@@ -2,14 +2,17 @@ SafariZone_North_RestHouse_Frlg_MapScripts::
 	.byte 0
 
 SafariZone_North_RestHouse_EventScript_Fisher::
+	setspeaker SP_NAME_FISHERMAN
 	msgbox SafariZone_East_Text_PrizeInDeepestPartOfSafariZone, MSGBOX_NPC
 	end
 
 SafariZone_North_RestHouse_EventScript_Scientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox SafariZone_East_Text_KeepAnyItemFoundOnSafari, MSGBOX_NPC
 	end
 
 SafariZone_North_RestHouse_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox SafariZone_East_Text_MyEeveeEvolvedIntoFlareon, MSGBOX_NPC
 	end
 

@@ -38,6 +38,7 @@ FourIsland_PokemonCenter_1F_EventScript_PokemonJournal::
 Route4_EventScript_Boy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BOY
 	famechecker FAMECHECKER_BROCK, 3
 	msgbox Route4_Text_PeopleLikeAndRespectBrock
 	release
@@ -46,6 +47,7 @@ Route4_EventScript_Boy::
 MtMoon_1F_EventScript_BaldingMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	famechecker FAMECHECKER_BROCK, 4
 	msgbox MtMoon_1F_Text_BrockHelpsExcavateFossils
 	release
@@ -62,6 +64,7 @@ PewterCity_Museum_1F_EventScript_PokemonJournalBrock::
 Route20_EventScript_Camper::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CAMPER
 	famechecker FAMECHECKER_MISTY, 3
 	msgbox Route20_Text_MistyTrainsHere
 	release
@@ -70,6 +73,7 @@ Route20_EventScript_Camper::
 Route25_EventScript_Beauty::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BEAUTY
 	famechecker FAMECHECKER_MISTY, 4
 	msgbox Route25_Text_MistyHighHopesAboutThisPlace
 	release
@@ -113,6 +117,7 @@ FuchsiaCity_WardensHouse_EventScript_PokemonJournalKoga::
 SafariZone_North_RestHouse_EventScript_BaldingMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	famechecker FAMECHECKER_KOGA, 5
 	msgbox SafariZone_West_Text_KogaPatrolsSafariEverySoOften
 	release
@@ -146,6 +151,7 @@ FiveIsland_ResortGorgeous_House_EventScript_PokemonJournal::
 FourIsland_Mart_EventScript_OldMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 	famechecker FAMECHECKER_LORELEI, 2
 	msgbox FourIsland_Mart_Text_LoreleiGrewUpOnThisIsland
 	release
@@ -172,6 +178,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_PokemonJournalBruno::
 SevenIsland_SevaultCanyon_EventScript_BlackBelt::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BLACK_BELT
 	famechecker FAMECHECKER_BRUNO, 5
 	msgbox SevenIsland_SevaultCanyon_Text_BrunoTrainedWithBrawly
 	release
@@ -180,6 +187,7 @@ SevenIsland_SevaultCanyon_EventScript_BlackBelt::
 IndigoPlateau_PokemonCenter_1F_EventScript_BlackBelt::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BLACK_BELT
 	famechecker FAMECHECKER_AGATHA, 1
 	famechecker FAMECHECKER_AGATHA, 2
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_AgathaWhuppedUs
@@ -198,6 +206,7 @@ SevenIsland_PokemonCenter_1F_EventScript_PokemonJournal::
 SixIsland_Mart_EventScript_OldWoman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_WOMAN
 	famechecker FAMECHECKER_AGATHA, 5
 	msgbox SixIsland_Mart_Text_AgathaOldestEverEliteFourMember
 	release
@@ -214,6 +223,7 @@ EventScript_LanceUnused::
 SaffronCity_EventScript_BattleGirlUnused::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CRUSH_GIRL
 	famechecker FAMECHECKER_LANCE, 1
 	msgbox SaffronCity_Text_HowCanClubNotRecognizeLance
 	release
@@ -222,6 +232,7 @@ SaffronCity_EventScript_BattleGirlUnused::
 SaffronCity_EventScript_BattleGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CRUSH_GIRL
 	famechecker FAMECHECKER_LANCE, 2
 	msgbox SaffronCity_Text_HowCanClubNotRecognizeLance
 	release
@@ -230,6 +241,7 @@ SaffronCity_EventScript_BattleGirl::
 CeladonCity_DepartmentStore_2F_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_WOMAN
 	famechecker FAMECHECKER_LANCE, 3
 	msgbox CeladonCity_DepartmentStore_2F_Text_LanceComesToBuyCapes
 	release
@@ -247,6 +259,7 @@ IndigoPlateau_PokemonCenter_1F_EventScript_PokemonJournal::
 IndigoPlateau_PokemonCenter_1F_EventScript_CooltrainerM::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ACE_TRAINER
 	famechecker FAMECHECKER_LANCE, 5
 	msgbox IndigoPlateau_PokemonCenter_1F_Text_LancesCousinGymLeaderFarAway
 	release
@@ -255,6 +268,7 @@ IndigoPlateau_PokemonCenter_1F_EventScript_CooltrainerM::
 LavenderTown_PokemonCenter_1F_EventScript_BaldingMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	famechecker FAMECHECKER_MRFUJI, 3
 	msgbox LavenderTown_PokemonCenter_1F_Text_HearMrFujiNotFromAroundHere
 	release
@@ -272,6 +286,7 @@ CinnabarIsland_PokemonCenter_1F_EventScript_PokemonJournalMrFuji::
 SilphCo_5F_EventScript_Scientist::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 	famechecker FAMECHECKER_GIOVANNI, 1
 	msgbox SilphCo_5F_Text_RocketBossLookingForStrongMons
 	release
@@ -280,6 +295,7 @@ SilphCo_5F_EventScript_Scientist::
 SilphCo_8F_EventScript_Scientist::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 	famechecker FAMECHECKER_GIOVANNI, 2
 	msgbox SilphCo_8F_Text_ToRocketBossMonsAreTools
 	release

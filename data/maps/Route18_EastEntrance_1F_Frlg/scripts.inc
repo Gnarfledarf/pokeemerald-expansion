@@ -12,6 +12,7 @@ Route18_EastEntrance_1F_EventScript_DisableNeedBikeTrigger::
 	return
 
 Route18_EastEntrance_1F_EventScript_Guard::
+	setspeaker SP_NAME_GUARD
 	msgbox Route18_EastEntrance_1F_Text_CyclingRoadAllUphillFromHere, MSGBOX_NPC
 	end
 
@@ -46,6 +47,7 @@ Route18_EastEntrance_1F_EventScript_NeedBikeTriggerBottom::
 	end
 
 Route18_EastEntrance_1F_EventScript_NeedBikeTrigger::
+	setspeaker SP_NAME_GUARD
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox Route18_EastEntrance_1F_Text_ExcuseMe
 	closemessage

@@ -26,6 +26,7 @@ Route25_SeaCottage_EventScript_Bill::
 	goto_if_set FLAG_GOT_SS_TICKET, Route25_SeaCottage_EventScript_BillGoToSSAnne
 	goto_if_set FLAG_HELPED_BILL_IN_SEA_COTTAGE, Route25_SeaCottage_EventScript_BillGiveSSTicket
 	checkplayergender
+	setspeaker SP_NAME_CLEFAIRY
 	goto_if_eq VAR_RESULT, MALE, Route25_SeaCottage_EventScript_BillAskForHelpMale
 	goto_if_eq VAR_RESULT, FEMALE, Route25_SeaCottage_EventScript_BillAskForHelpFemale
 	end
@@ -87,17 +88,20 @@ Route25_SeaCottage_EventScript_BillWalkToTeleporter::
 	return
 
 Route25_SeaCottage_EventScript_BillGoToSSAnne::
+	setspeaker SP_NAME_BILL
 	msgbox Route25_SeaCottage_Text_SSAnnePartyYouGoInstead
 	release
 	end
 
 Route25_SeaCottage_EventScript_BillGiveSSTicket::
+	setspeaker SP_NAME_BILL
 	famechecker FAMECHECKER_BILL, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, Route25_SeaCottage_EventScript_BillThanksMale
 	call_if_eq VAR_RESULT, FEMALE, Route25_SeaCottage_EventScript_BillThanksFemale
 	checkitemspace ITEM_SS_TICKET
 	goto_if_eq VAR_RESULT, FALSE, Route25_SeaCottage_EventScript_NoRoomForSSTicket
+	setspeaker SP_NAME_NONE
 	giveitem_msg Route25_SeaCottage_Text_ReceivedSSTicketFromBill, ITEM_SS_TICKET, 1, MUS_RG_OBTAIN_KEY_ITEM
 	setflag FLAG_GOT_SS_TICKET_DUP
 	setflag FLAG_HIDE_NUGGET_BRIDGE_ROCKET
@@ -120,6 +124,7 @@ Route25_SeaCottage_EventScript_NoRoomForSSTicket::
 	end
 
 Route25_SeaCottage_EventScript_BillGoLookAtPC::
+	setspeaker SP_NAME_BILL
 	msgbox Route25_SeaCottage_Text_CheckOutRareMonsOnPC
 	release
 	end
@@ -348,7 +353,7 @@ Route25_SeaCottage_Text_NoPleaseBeautiful::
 	.string "All right!$"
 
 Route25_SeaCottage_Text_ThanksBudTakeThis::
-	.string "Bill: Yeehah!\n"
+	.string "Yeehah!\n"
 	.string "Thanks, bud! I owe you one!\p"
 	.string "So, did you come to see my\n"
 	.string "Pokémon collection?\p"
@@ -358,7 +363,7 @@ Route25_SeaCottage_Text_ThanksBudTakeThis::
 	.string "Oh, here, maybe this'll do.$"
 
 Route25_SeaCottage_Text_ThanksLadyTakeThis::
-	.string "Bill: Yeehah!\n"
+	.string "Yeehah!\n"
 	.string "Thanks, lady! I owe you one!\p"
 	.string "So, did you come to see my\n"
 	.string "Pokémon collection?\p"
@@ -385,7 +390,7 @@ Route25_SeaCottage_Text_SSAnnePartyYouGoInstead::
 	.string "Go on and have a good time.$"
 
 Route25_SeaCottage_Text_CheckOutRareMonsOnPC::
-	.string "Bill: Feel like checking out some\n"
+	.string "Feel like checking out some\n"
 	.string "of my rare Pokémon on my PC?\p"
 	.string "Go on, check out my PC.$"
 

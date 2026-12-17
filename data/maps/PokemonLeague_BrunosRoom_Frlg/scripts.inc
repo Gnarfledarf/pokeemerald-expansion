@@ -45,6 +45,7 @@ PokemonLeague_BrunosRoom_EventScript_EnterRoom::
 PokemonLeague_BrunosRoom_EventScript_Bruno::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BRUNO
 	famechecker FAMECHECKER_BRUNO, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	goto_if_set FLAG_DEFEATED_BRUNO, PokemonLeague_BrunosRoom_EventScript_PostBattle
 	famechecker FAMECHECKER_BRUNO, 0

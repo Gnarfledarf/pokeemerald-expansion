@@ -3,6 +3,7 @@
 MysteryEventClub_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIRL
 	goto_if_eq GAVE_PROFILE, TRUE, EventScript_AlreadyGaveProfile
 	goto_if_set FLAG_SYS_SET_TRAINER_CARD_PROFILE, EventScript_GivenProfileBefore
 	msgbox Text_IdLoveToHearYourProfile
@@ -26,6 +27,7 @@ EventScript_AskForProfile:
 	end
 
 EventScript_ProfileInfo:
+	setspeaker SP_NAME_GIRL
 	msgbox Text_ExplainProfile
 	goto EventScript_AskForProfile
 	end
@@ -47,6 +49,7 @@ EventScript_GaveProfile:
 	special ShowEasyChatProfile
 	waitmessage
 	delay 80
+	setspeaker SP_NAME_GIRL
 	msgbox Text_ProfileSaysSomethingAboutYou
 	release
 	end
@@ -62,6 +65,7 @@ EventScript_GivenProfileBefore:
 	end
 
 EventScript_AskForNewProfile:
+	setspeaker SP_NAME_GIRL
 	message Text_ChangeYourProfile
 	waitmessage
 	multichoice 18, 6, MULTI_YESNOINFO_2, FALSE
@@ -103,6 +107,7 @@ EventScript_GiveProfile:
 	call Common_ShowEasyChatScreen
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIRL
 	goto_if_eq VAR_0x8004, 0, EventScript_GaveSpecialProfile
 	goto_if_eq VAR_RESULT, FALSE, EventScript_CancelGiveProfile
 	goto_if_eq VAR_RESULT, TRUE, EventScript_GaveProfile

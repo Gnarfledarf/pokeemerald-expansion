@@ -2,6 +2,7 @@ ThreeIsland_House3_Frlg_MapScripts::
 	.byte 0
 
 ThreeIsland_House3_EventScript_Beauty::
+	setspeaker SP_NAME_BEAUTY
 	msgbox ThreeIsland_House3_Text_WantedToLiveSomewhereQuiet, MSGBOX_NPC
 	end
 

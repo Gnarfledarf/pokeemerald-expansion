@@ -20,6 +20,7 @@ SSAnne_2F_Corridor_EventScript_RivalTriggerRight::
 	end
 
 SSAnne_2F_Corridor_EventScript_RivalTrigger::
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	playse SE_EXIT
 	delay 5
@@ -37,6 +38,7 @@ SSAnne_2F_Corridor_EventScript_RivalTrigger::
 	call_if_eq VAR_STARTER_MON, 2, SSAnne_2F_Corridor_EventScript_RivalSquirtle
 	call_if_eq VAR_STARTER_MON, 1, SSAnne_2F_Corridor_EventScript_RivalBulbasaur
 	call_if_eq VAR_STARTER_MON, 0, SSAnne_2F_Corridor_EventScript_RivalCharmander
+	setspeaker SP_NAME_RIVAL
 	msgbox SSAnne_2F_Corridor_Text_RivalPostBattle
 	closemessage
 	delay 10
@@ -165,6 +167,7 @@ SSAnne_2F_Corridor_Movement_RivalExitRight::
 	step_end
 
 SSAnne_2F_Corridor_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox SSAnne_2F_Corridor_Text_ThisShipIsLuxuryLiner, MSGBOX_NPC
 	end
 
@@ -175,7 +178,7 @@ SSAnne_2F_Corridor_Text_ThisShipIsLuxuryLiner::
 	.string "invited Trainers.$"
 
 SSAnne_2F_Corridor_Text_RivalIntro::
-	.string "{RIVAL}: Bonjour!\n"
+	.string "Bonjour!\n"
 	.string "{PLAYER}!\p"
 	.string "Imagine seeing you here!\n"
 	.string "{PLAYER}, were you really invited?\p"
@@ -197,7 +200,7 @@ SSAnne_2F_Corridor_Text_RivalVictory::
 	.string "きたえた　ほうが　いいぜ！$"
 
 SSAnne_2F_Corridor_Text_RivalPostBattle::
-	.string "{RIVAL}: I heard there was a Cut\n"
+	.string "I heard there was a Cut\n"
 	.string "master on board.\p"
 	.string "But he was just a seasick old man!\p"
 	.string "Cut itself is really useful.\n"

@@ -12,10 +12,12 @@ SilphCo_9F_OnLoad::
 SilphCo_9F_EventScript_HealWoman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_9F_EventScript_HealWomanRocketsGone
 	msgbox SilphCo_9F_Text_YouShouldTakeQuickNap
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
+	setspeaker SP_NAME_WOMAN
 	msgbox SilphCo_9F_Text_DontGiveUp
 	release
 	end

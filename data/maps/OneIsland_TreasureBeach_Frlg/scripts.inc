@@ -2,6 +2,7 @@ OneIsland_TreasureBeach_Frlg_MapScripts::
 	.byte 0
 
 OneIsland_TreasureBeach_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox OneIsland_TreasureBeach_Text_GoodThingsWashUpOnBeach, MSGBOX_NPC
 	end
 

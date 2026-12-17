@@ -2,6 +2,7 @@ SixIsland_WaterPath_House2_Frlg_MapScripts::
 	.byte 0
 
 SixIsland_WaterPath_House2_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox SixIsland_WaterPath_House2_Text_MyNeighborMeasuredMe, MSGBOX_NPC
 	end
 

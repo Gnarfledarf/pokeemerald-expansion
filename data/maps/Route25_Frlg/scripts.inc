@@ -6,6 +6,7 @@ Route25_EventScript_SeaCottageSign::
 	end
 
 Route25_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox Route25_Text_AreYouHereAlone, MSGBOX_NPC
 	end
 

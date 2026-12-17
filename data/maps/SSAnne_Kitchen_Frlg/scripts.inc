@@ -2,20 +2,24 @@ SSAnne_Kitchen_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_Kitchen_EventScript_Chef1::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_BusyOutOfTheWay, MSGBOX_NPC
 	end
 
 SSAnne_Kitchen_EventScript_Chef2::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_SawOddBerryInTrash, MSGBOX_NPC
 	end
 
 SSAnne_Kitchen_EventScript_Chef3::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_SoBusyImDizzy, MSGBOX_NPC
 	end
 
 SSAnne_Kitchen_EventScript_Chef4::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_IAmLeChefMainCourseIs
 	random 3
 	copyvar VAR_0x8008, VAR_RESULT
@@ -26,26 +30,32 @@ SSAnne_Kitchen_EventScript_Chef4::
 	end
 
 SSAnne_Kitchen_EventScript_SalmonDuSalad::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_SalmonDuSalad
 	return
 
 SSAnne_Kitchen_EventScript_EelsAuBarbecue::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_EelsAuBarbecue
 	return
 
 SSAnne_Kitchen_EventScript_PrimeBeefsteak::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_PrimeBeefsteak
 	return
 
 SSAnne_Kitchen_EventScript_Chef5::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_PeelSpudsEveryDay, MSGBOX_NPC
 	end
 
 SSAnne_Kitchen_EventScript_Chef6::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_HearAboutSnorlaxItsAGlutton, MSGBOX_NPC
 	end
 
 SSAnne_Kitchen_EventScript_Chef7::
+	setspeaker SP_NAME_CHEF
 	msgbox SSAnne_Kitchen_Text_OnlyGetToPeelOnions, MSGBOX_NPC
 	end
 

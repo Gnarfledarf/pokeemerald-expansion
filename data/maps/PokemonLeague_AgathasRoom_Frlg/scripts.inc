@@ -45,6 +45,7 @@ PokemonLeague_AgathasRoom_EventScript_EnterRoom::
 PokemonLeague_AgathasRoom_EventScript_Agatha::
 	lock
 	faceplayer
+	setspeaker SP_NAME_AGATHA
 	famechecker FAMECHECKER_AGATHA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	goto_if_set FLAG_DEFEATED_AGATHA, PokemonLeague_AgathasRoom_EventScript_PostBattle
 	famechecker FAMECHECKER_AGATHA, 0
@@ -101,7 +102,7 @@ PokemonLeague_AgathasRoom_Text_Intro::
 	.string "He's wrong.\n"
 	.string "Pokémon are for battling!\p"
 	.string "{PLAYER}! I'll show you how a real\n"
-	.string "TRAINER battles!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
+	.string "Trainer battles!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 PokemonLeague_AgathasRoom_Text_RematchIntro::
 	.string "I am Agatha of the Elite Four.\p"
@@ -116,7 +117,7 @@ PokemonLeague_AgathasRoom_Text_RematchIntro::
 	.string "He's wrong.\n"
 	.string "Pokémon are for battling!\p"
 	.string "{PLAYER}! I'll show you how a real\n"
-	.string "TRAINER battles!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
+	.string "Trainer battles!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 PokemonLeague_AgathasRoom_Text_Defeat::
 	.string "Oh, my!\n"

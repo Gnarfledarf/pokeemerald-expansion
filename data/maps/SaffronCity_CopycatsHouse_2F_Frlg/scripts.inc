@@ -29,11 +29,17 @@ SaffronCity_CopycatsHouse_2F_EventScript_Copycat::
 	end
 
 SaffronCity_CopycatsHouse_2F_EventScript_MimicPlayerMale::
+	setspeaker SP_NAME_PLAYER
 	msgbox SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyMale
+	setspeaker SP_NAME_COPYCAT
+	msgbox SaffronCity_CopycatsHouse_2F_Text_QuitMimicking
 	return
 
 SaffronCity_CopycatsHouse_2F_EventScript_MimicPlayerFemale::
+	setspeaker SP_NAME_PLAYER
 	msgbox SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale
+	setspeaker SP_NAME_COPYCAT
+	msgbox SaffronCity_CopycatsHouse_2F_Text_QuitMimicking
 	return
 
 SaffronCity_CopycatsHouse_2F_EventScript_Computer::
@@ -45,23 +51,22 @@ SaffronCity_CopycatsHouse_2F_EventScript_Game::
 	end
 
 SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyMale::
-	.string "{PLAYER}: Hi!\n"
+	.string "Hi!\n"
 	.string "Do you like Pokémon?\p"
-	.string "{PLAYER}: Uh, no, I just asked you.\p"
-	.string "{PLAYER}: Huh?\n"
-	.string "You're strange!\p"
-	.string "Copycat: Hmm? Quit mimicking?\n"
-	.string "But, that's my favorite hobby!$"
+	.string "Uh, no, I just asked you.\p"
+	.string "Huh?\n"
+	.string "You're strange!$"
 
 SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale::
-	.string "{PLAYER}: Hi.\n"
+	.string "Hi.\n"
 	.string "You must like Pokémon.\p"
-	.string "{PLAYER}: No, not me.\n"
+	.string "No, not me.\n"
 	.string "I asked you.\p"
-	.string "{PLAYER}: Pardon?\n"
-	.string "You're weird!\l"
-	.string " \l"
-	.string "Copycat: Hmm? Quit mimicking?\l"
+	.string "Pardon?\n"
+	.string "You're weird!$"
+
+SaffronCity_CopycatsHouse_2F_Text_QuitMimicking::
+	.string "Hmm? Quit mimicking?\n"
 	.string "But that's my favorite hobby!$"
 
 Text_MimicTeach::
@@ -80,21 +85,23 @@ Text_MimicWhichMon::
 	.string "Who's going to learn it?$"
 
 Text_MimicTaughtMale::
-	.string "{PLAYER}: Hi!\n"
+	.string "Hi!\n"
 	.string "Thanks for earlier!\p"
-	.string "{PLAYER}: Pardon?\p"
-	.string "{PLAYER}: Is it that fun to mimic my\n"
+	.string "Pardon?\p"
+	.string "Is it that fun to mimic my\n"
 	.string "every move?\p"
-	.string "Copycat: You bet!\n"
+	.string "You bet!\n"
 	.string "It's a scream!$"
 
 Text_MimicTaughtFemale::
-	.string "{PLAYER}: Hi!\n"
+	.string "Hi!\n"
 	.string "Thanks for what you did for us.\p"
-	.string "{PLAYER}: Pardon?\p"
-	.string "{PLAYER}: Is it really that fun to\n"
-	.string "copy what I say and do?\p"
-	.string "Copycat: You bet!\n"
+	.string "Pardon?\p"
+	.string "Is it really that fun to\n"
+	.string "copy what I say and do?$"
+
+Text_MimicTaughtYouBet::
+	.string "You bet!\n"
 	.string "It's a scream!$"
 
 SaffronCity_CopycatsHouse_2F_Text_Doduo::

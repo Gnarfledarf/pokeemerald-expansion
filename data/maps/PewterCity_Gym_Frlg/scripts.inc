@@ -2,6 +2,7 @@ PewterCity_Gym_Frlg_MapScripts::
 	.byte 0
 
 PewterCity_Gym_EventScript_Brock::
+	setspeaker SP_NAME_BROCK
 	famechecker FAMECHECKER_BROCK, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_BROCK, PewterCity_Gym_Text_BrockIntro, PewterCity_Gym_Text_BrockDefeat, PewterCity_Gym_EventScript_DefeatedBrock, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM39_FROM_BROCK, PewterCity_Gym_EventScript_GiveTM39
@@ -10,6 +11,7 @@ PewterCity_Gym_EventScript_Brock::
 	end
 
 PewterCity_Gym_EventScript_DefeatedBrock::
+	setspeaker SP_NAME_BROCK
 	famechecker FAMECHECKER_BROCK, 1
 	setflag FLAG_DEFEATED_BROCK
 	setflag FLAG_BADGE01_GET
@@ -25,13 +27,16 @@ PewterCity_Gym_EventScript_GiveTM39::
 	msgbox PewterCity_Gym_Text_TakeThisWithYou
 	checkitemspace ITEM_TM39
 	goto_if_eq VAR_RESULT, FALSE, PewterCity_Gym_EventScript_NoRoomForTM39
+	setspeaker SP_NAME_NONE
 	giveitem_msg PewterCity_Gym_Text_ReceivedTM39FromBrock, ITEM_TM39
 	setflag FLAG_GOT_TM39_FROM_BROCK
+	setspeaker SP_NAME_BROCK
 	msgbox PewterCity_Gym_Text_ExplainTM39
 	release
 	end
 
 PewterCity_Gym_EventScript_NoRoomForTM39::
+	setspeaker SP_NAME_BROCK
 	msgbox PewterCity_Gym_Text_DontHaveRoomForThis
 	release
 	end
@@ -49,6 +54,7 @@ PewterCity_Gym_EventScript_Akina::
 PewterCity_Gym_EventScript_GymGuy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GYM_GUIDE
 	goto_if_set FLAG_DEFEATED_BROCK, PewterCity_Gym_EventScript_GymGuyPostVictory
 	msgbox PewterCity_Gym_Text_LetMeTakeYouToTheTop, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, PewterCity_Gym_EventScript_GymGuyTakeMeToTop

@@ -6,6 +6,7 @@ Route2_EastBuilding_Frlg_MapScripts::
 Route2_EastBuilding_EventScript_Aide::
 	lock
 	faceplayer
+	setspeaker SP_NAME_AIDE
 	call Route2_EastBuilding_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_HM05, Route2_EastBuilding_EventScript_AlreadyGotHM05
 	msgbox Route2_EastBuilding_Text_GiveHM05IfSeen10Mons, MSGBOX_YESNO
@@ -35,6 +36,7 @@ Route2_EastBuilding_EventScript_GetAideRequestInfo::
 	return
 
 Route2_EastBuilding_EventScript_Rocker::
+	setspeaker SP_NAME_ROCKER
 	msgbox Route2_EastBuilding_Text_CanGetThroughRockTunnel, MSGBOX_NPC
 	end
 

@@ -10,12 +10,14 @@ ThreeIsland_BerryForest_OnTransition::
 ThreeIsland_BerryForest_EventScript_Lostelle::
 	lock
 	faceplayer
+	setspeaker SP_NAME_LOSTELLE
 	msgbox ThreeIsland_BerryForest_Text_HelpScaryPokemon
 	playse SE_PIN
 	applymovement LOCALID_BERRY_FOREST_LOSTELLE, Common_Movement_ExclamationMark
 	waitmovement 0
 	applymovement LOCALID_BERRY_FOREST_LOSTELLE, ThreeIsland_BerryForest_Movement_LostelleLookAround
 	waitmovement 0
+	setspeaker SP_NAME_LOSTELLE
 	msgbox ThreeIsland_BerryForest_Text_HereItComesAgain
 	waitse
 	playmoncry SPECIES_HYPNO, CRY_MODE_ENCOUNTER
@@ -24,8 +26,11 @@ ThreeIsland_BerryForest_EventScript_Lostelle::
 	dowildbattle
 	applymovement LOCALID_BERRY_FOREST_LOSTELLE, Common_Movement_FacePlayer
 	waitmovement 0
+	setspeaker SP_NAME_LOSTELLE
 	msgbox ThreeIsland_BerryForest_Text_ThankYouHaveThis
+	setspeaker SP_NAME_NONE
 	giveitem ITEM_IAPAPA_BERRY
+	setspeaker SP_NAME_LOSTELLE
 	call_if_eq VAR_RESULT, FALSE, ThreeIsland_BerryForest_EventScript_NoRoomForBerry
 	special GetPlayerBigGuyGirlString
 	msgbox ThreeIsland_BerryForest_Text_LetsGoHome
@@ -60,7 +65,7 @@ ThreeIsland_BerryForest_EventScript_BewareSign::
 	end
 
 ThreeIsland_BerryForest_Text_HelpScaryPokemon::
-	.string "Lostelle: Whimper… Sniff…\n"
+	.string "Whimper… Sniff…\n"
 	.string "Oh! Please, help!\p"
 	.string "A scary Pokémon appeared there\n"
 	.string "a little while ago.\p"

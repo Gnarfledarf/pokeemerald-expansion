@@ -35,12 +35,14 @@ VermilionCity_EventScript_HideOaksAide::
 	return
 
 VermilionCity_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox VermilionCity_Text_GrimerMultipliesInSludge, MSGBOX_NPC
 	end
 
 VermilionCity_EventScript_OldMan1::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_OldMan1SSAnneLeft
 	msgbox VermilionCity_Text_DidYouSeeSSAnneInHarbor
 	release
@@ -54,6 +56,7 @@ VermilionCity_EventScript_OldMan1SSAnneLeft::
 VermilionCity_EventScript_FerrySailor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SAILOR
 	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_CheckSeagallopPresent
 	msgbox VermilionCity_Text_WelcomeToTheSSAnne
 	release
@@ -77,6 +80,7 @@ VermilionCity_EventScript_CheckSeagallopPresent::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
+	setspeaker SP_NAME_SAILOR
 	msgbox VermilionCity_Text_TheShipSetSail
 	release
 	end
@@ -87,6 +91,7 @@ VermilionCity_EventScript_ChooseSeagallopDestRainbowPass::
 	call VermilionCity_EventScript_CheckHasAuroraTicket
 	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_HasAuroraTicket
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
+	setspeaker SP_NAME_SAILOR
 	message VermilionCity_Text_BoardSeagallopRainbowPass
 	waitmessage
 	goto EventScript_SeviiDestinationsPage1
@@ -96,6 +101,7 @@ VermilionCity_EventScript_HasMysticTicket::
 	call VermilionCity_EventScript_CheckHasAuroraTicket
 	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_HasMysticAndAuroraTickets
 	call_if_unset FLAG_SHOWN_MYSTIC_TICKET, VermilionCity_EventScript_ShowMysticTicket
+	setspeaker SP_NAME_SAILOR
 	message VermilionCity_Text_BoardSeagallopFerry
 	waitmessage
 	multichoice 17, 6, MULTI_SEVII_NAVEL, FALSE
@@ -113,6 +119,7 @@ VermilionCity_EventScript_ShowMysticTicket::
 
 VermilionCity_EventScript_HasAuroraTicket::
 	call_if_unset FLAG_SHOWN_AURORA_TICKET, VermilionCity_EventScript_ShowAuroraTicket
+	setspeaker SP_NAME_SAILOR
 	message VermilionCity_Text_BoardSeagallopFerry
 	waitmessage
 	multichoice 13, 6, MULTI_SEVII_BIRTH, FALSE
@@ -125,12 +132,14 @@ VermilionCity_EventScript_HasAuroraTicket::
 
 VermilionCity_EventScript_ShowAuroraTicket::
 	setflag FLAG_SHOWN_AURORA_TICKET
+	setspeaker SP_NAME_SAILOR
 	msgbox VermilionCity_Text_OhAuroraTicketTakeYouToBirthIsland
 	return
 
 VermilionCity_EventScript_HasMysticAndAuroraTickets::
 	call_if_unset FLAG_SHOWN_MYSTIC_TICKET, VermilionCity_EventScript_ShowMysticTicket
 	call_if_unset FLAG_SHOWN_AURORA_TICKET, VermilionCity_EventScript_ShowAuroraTicket
+	setspeaker SP_NAME_SAILOR
 	message VermilionCity_Text_BoardSeagallopFerry
 	waitmessage
 	multichoice 13, 5, MULTI_SEVII_NAVEL_BIRTH, FALSE
@@ -157,6 +166,7 @@ EventScript_SailToBirthIsland::
 	end
 
 VermilionCity_EventScript_ChooseSeagallopDestTriPass::
+	setspeaker SP_NAME_SAILOR
 	message VermilionCity_Text_BoardSeagallopTriPass
 	waitmessage
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
@@ -191,6 +201,7 @@ VermilionCity_EventScript_ExitedTicketCheck::
 	end
 
 VermilionCity_EventScript_CheckTicket::
+	setspeaker SP_NAME_SAILOR
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_VERMILION_FERRY_SAILOR, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
@@ -198,13 +209,19 @@ VermilionCity_EventScript_CheckTicket::
 	goto_if_eq VAR_MAP_SCENE_VERMILION_CITY, 3, VermilionCity_EventScript_CheckSeagallopPresentTrigger
 	msgbox VermilionCity_Text_DoYouHaveATicket
 	goto_if_unset FLAG_GOT_SS_TICKET, VermilionCity_EventScript_DontHaveSSTicket
+	setspeaker SP_NAME_NONE
 	msgbox VermilionCity_Text_FlashedSSTicket
+	setspeaker SP_NAME_SAILOR
+	msgbox VermilionCity_Text_GreatWelcomeToTheSSAnne
 	setvar VAR_VERMILION_CITY_TICKET_CHECK_TRIGGER, 1
 	releaseall
 	end
 
 VermilionCity_EventScript_DontHaveSSTicket::
+	setspeaker SP_NAME_NONE
 	msgbox VermilionCity_Text_DontHaveNeededSSTicket
+	setspeaker SP_NAME_SAILOR
+	msgbox VermilionCity_Text_SorryYouNeedATicket
 	closemessage
 	goto VermilionCity_EventScript_WalkUpPier
 	end
@@ -213,24 +230,28 @@ VermilionCity_EventScript_CheckSeagallopPresentTrigger::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
+	setspeaker SP_NAME_SAILOR
 	msgbox VermilionCity_Text_TheShipSetSail
 	closemessage
 	goto VermilionCity_EventScript_WalkUpPier
 	end
 
 VermilionCity_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox VermilionCity_Text_SSAnneVisitsOnceAYear, MSGBOX_NPC
 	end
 
 VermilionCity_EventScript_OaksAide::
 	lock
 	faceplayer
+	setspeaker SP_NAME_AIDE
 	setflag FLAG_TALKED_TO_OAKS_AIDE_IN_VERMILION
 	msgbox VermilionCity_Text_Route2AideHasPackageForYou
 	release
 	end
 
 VermilionCity_EventScript_OldMan2::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox VermilionCity_Text_BuildingOnThisLand, MSGBOX_NPC
 	end
 
@@ -331,14 +352,18 @@ VermilionCity_Text_DoYouHaveATicket::
 	.string "Excuse me, do you have a ticket?$"
 
 VermilionCity_Text_FlashedSSTicket::
-	.string "{FONT_NORMAL}{PLAYER} flashed the S.S. Ticket!\p"
-	.string "{FONT_MALE}Great!\n"
+	.string "{PLAYER} flashed the S.S. Ticket!$"
+
+VermilionCity_Text_GreatWelcomeToTheSSAnne::
+	.string "Great!\n"
 	.string "Welcome to the S.S. Anne!$"
 
 VermilionCity_Text_DontHaveNeededSSTicket::
-	.string "{FONT_NORMAL}{PLAYER} doesn't have the needed\n"
-	.string "S.S. Ticket.\p"
-	.string "{FONT_MALE}Sorry!\p"
+	.string "{PLAYER} doesn't have the needed\n"
+	.string "S.S. Ticket.$"
+
+VermilionCity_Text_SorryYouNeedATicket::
+	.string "Sorry!\p"
 	.string "You need a ticket to get aboard.$"
 
 VermilionCity_Text_TheShipSetSail::

@@ -15,14 +15,17 @@ ViridianCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 ViridianCity_PokemonCenter_1F_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox ViridianCity_PokemonCenter_1F_Text_PokeCenterInEveryTown, MSGBOX_NPC
 	end
 
 ViridianCity_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox ViridianCity_PokemonCenter_1F_Text_FeelFreeToUsePC, MSGBOX_NPC
 	end
 
 ViridianCity_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox ViridianCity_PokemonCenter_1F_Text_PokeCentersHealMons, MSGBOX_NPC
 	end
 

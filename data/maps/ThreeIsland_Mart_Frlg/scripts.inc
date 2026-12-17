@@ -4,6 +4,7 @@ ThreeIsland_Mart_Frlg_MapScripts::
 ThreeIsland_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart ThreeIsland_Mart_Items
@@ -24,14 +25,17 @@ ThreeIsland_Mart_Items::
 	end
 
 ThreeIsland_Mart_EventScript_Picnicker::
+	setspeaker SP_NAME_PICNICKER
 	msgbox ThreeIsland_Mart_Text_TrueThatCeldadonDeptStoreBigger, MSGBOX_NPC
 	end
 
 ThreeIsland_Mart_EventScript_BugCatcher::
+	setspeaker SP_NAME_BUG_CATCHER
 	msgbox ThreeIsland_Mart_Text_PeopleHealWithBerriesFromForest, MSGBOX_NPC
 	end
 
 ThreeIsland_Mart_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox ThreeIsland_Mart_Text_BikersWereAboutToTrashMart, MSGBOX_NPC
 	end
 

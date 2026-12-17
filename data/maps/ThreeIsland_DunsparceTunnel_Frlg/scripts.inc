@@ -22,6 +22,7 @@ ThreeIsland_DunsparceTunnel_EventScript_MoveProspectorToWall::
 ThreeIsland_DunsparceTunnel_EventScript_Prospector::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_set FLAG_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL, ThreeIsland_DunsparceTunnel_EventScript_ProspectorAlreadyGaveNugget
 	specialvar VAR_RESULT, IsNationalPokedexEnabled
 	goto_if_eq VAR_RESULT, TRUE, ThreeIsland_DunsparceTunnel_EventScript_ProspectorStruckGold

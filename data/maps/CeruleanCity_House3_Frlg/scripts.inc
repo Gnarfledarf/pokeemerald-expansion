@@ -2,12 +2,14 @@ CeruleanCity_House3_Frlg_MapScripts::
 	.byte 0
 
 CeruleanCity_House3_EventScript_OldWoman::
+	setspeaker SP_NAME_OLD_WOMAN
 	msgbox CeruleanCity_House3_Text_PleaseTradeWithMyHusband, MSGBOX_NPC
 	end
 
 CeruleanCity_House3_EventScript_Dontae::
 	lock
 	faceplayer
+	setspeaker SP_NAME_DONTAE
 	setvar VAR_0x8008, INGAME_TRADE_JYNX
 	call EventScript_GetInGameTradeSpeciesInfo
 	goto_if_set FLAG_DID_ZYNX_TRADE, CeruleanCity_House3_EventScript_AlreadyTraded
@@ -24,17 +26,20 @@ CeruleanCity_House3_EventScript_Dontae::
 	end
 
 CeruleanCity_House3_EventScript_DeclineTrade::
+	setspeaker SP_NAME_DONTAE
 	msgbox Trade_Text_WellIfYouDontWantTo
 	release
 	end
 
 CeruleanCity_House3_EventScript_NotRequestedMon::
 	bufferspeciesname STR_VAR_1, VAR_0x8009
+	setspeaker SP_NAME_DONTAE
 	msgbox Trade_Text_ThisIsntMon
 	release
 	end
 
 CeruleanCity_House3_EventScript_AlreadyTraded::
+	setspeaker SP_NAME_DONTAE
 	msgbox Trade_Text_HasTradedMonGrownStronger
 	release
 	end

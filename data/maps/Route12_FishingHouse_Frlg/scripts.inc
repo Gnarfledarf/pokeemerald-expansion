@@ -4,6 +4,7 @@ Route12_FishingHouse_Frlg_MapScripts::
 Route12_FishingHouse_EventScript_FishingGuruBrother::
 	lock
 	faceplayer
+	setspeaker SP_NAME_FISHING_GURU_BROTHER
 	goto_if_set FLAG_GOT_SUPER_ROD, Route12_FishingHouse_EventScript_CheckMagikarpRecord
 	msgbox Route12_FishingHouse_Text_DoYouLikeToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, Route12_FishingHouse_EventScript_GiveSuperRod
@@ -15,9 +16,11 @@ Route12_FishingHouse_EventScript_GiveSuperRod::
 	checkitemspace ITEM_SUPER_ROD
 	goto_if_eq VAR_RESULT, FALSE, Route12_FishingHouse_EventScript_NoRoomForSuperRod
 	additem ITEM_SUPER_ROD
+	setspeaker SP_NAME_NONE
 	msgbox Route12_FishingHouse_Text_TakeThisAndFish
 	msgreceiveditem Route12_FishingHouse_Text_ReceivedSuperRod, ITEM_SUPER_ROD
 	setflag FLAG_GOT_SUPER_ROD
+	setspeaker SP_NAME_FISHING_GURU_BROTHER
 	msgbox Route12_FishingHouse_Text_IfYouCatchBigMagikarpShowMe
 	release
 	end
@@ -35,6 +38,7 @@ Route12_FishingHouse_EventScript_CheckMagikarpRecord::
 	msgbox Route12_FishingHouse_Text_OhMagikarpAllowMeToSee
 	special ChoosePartyMon
 	copyvar VAR_RESULT, VAR_0x8004
+	setspeaker SP_NAME_FISHING_GURU_BROTHER
 	goto_if_ge VAR_RESULT, PARTY_SIZE, Route12_FishingHouse_EventScript_CancelShowMon
 	special CompareMagikarpSize
 	goto_if_eq VAR_RESULT, 1, Route12_FishingHouse_EventScript_NotMagikarp

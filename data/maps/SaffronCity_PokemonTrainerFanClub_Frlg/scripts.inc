@@ -122,6 +122,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_SetMemberPosForFirstMeeting::
 SaffronCity_PokemonTrainerFanClub_EventScript_BattleGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CRUSH_GIRL
 	setvar VAR_0x8004, FANCLUB_MEMBER1
 	special Script_BufferFanClubTrainerName
 	goto_if_eq VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB, 0, SaffronCity_PokemonTrainerFanClub_EventScript_BattleGirlPlayerNotChampion
@@ -158,6 +159,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_BattleGirlPlayerNotChampion::
 SaffronCity_PokemonTrainerFanClub_EventScript_LittleGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIRL
 	setvar VAR_0x8004, FANCLUB_MEMBER4
 	special Script_BufferFanClubTrainerName
 	goto_if_eq VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB, 0, SaffronCity_PokemonTrainerFanClub_EventScript_LittleGirlPlayerNotChampion
@@ -194,6 +196,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_LittleGirlPlayerNotChampion::
 SaffronCity_PokemonTrainerFanClub_EventScript_Youngster::
 	lock
 	faceplayer
+	setspeaker SP_NAME_YOUNGSTER
 	setvar VAR_0x8004, FANCLUB_MEMBER2
 	special Script_BufferFanClubTrainerName
 	goto_if_eq VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB, 0, SaffronCity_PokemonTrainerFanClub_EventScript_YoungsterPlayerNotChampion
@@ -230,6 +233,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_YoungsterPlayerNotChampion::
 SaffronCity_PokemonTrainerFanClub_EventScript_Gentleman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GENTLEMAN
 	setvar VAR_0x8004, FANCLUB_MEMBER3
 	special Script_BufferFanClubTrainerName
 	goto_if_eq VAR_MAP_SCENE_SAFFRON_CITY_POKEMON_TRAINER_FAN_CLUB, 0, SaffronCity_PokemonTrainerFanClub_EventScript_GentlemanPlayerNotChampion
@@ -266,6 +270,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_GentlemanPlayerNotChampion::
 SaffronCity_PokemonTrainerFanClub_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	setvar VAR_0x8004, FANCLUB_MEMBER6
 	special Script_BufferFanClubTrainerName
 	specialvar VAR_RESULT, Script_IsFanClubMemberFanOfPlayer
@@ -296,6 +301,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_WomanOnlyNonFan::
 SaffronCity_PokemonTrainerFanClub_EventScript_Rocker::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ROCKER
 	setvar VAR_0x8004, FANCLUB_MEMBER5
 	special Script_BufferFanClubTrainerName
 	specialvar VAR_RESULT, Script_IsFanClubMemberFanOfPlayer
@@ -326,6 +332,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_RockerOnlyNonFan::
 SaffronCity_PokemonTrainerFanClub_EventScript_Beauty::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BEAUTY
 	setvar VAR_0x8004, FANCLUB_MEMBER7
 	special Script_BufferFanClubTrainerName
 	specialvar VAR_RESULT, Script_IsFanClubMemberFanOfPlayer
@@ -356,6 +363,7 @@ SaffronCity_PokemonTrainerFanClub_EventScript_BeautyOnlyNonFan::
 SaffronCity_PokemonTrainerFanClub_EventScript_BlackBelt::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BLACK_BELT
 	setvar VAR_0x8004, FANCLUB_MEMBER8
 	special Script_BufferFanClubTrainerName
 	specialvar VAR_RESULT, Script_IsFanClubMemberFanOfPlayer

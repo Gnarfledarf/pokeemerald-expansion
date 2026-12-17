@@ -3,19 +3,24 @@ SSAnne_CaptainsOffice_Frlg_MapScripts::
 
 SSAnne_CaptainsOffice_EventScript_Captain::
 	lock
+	setspeaker SP_NAME_CAPTAIN
 	goto_if_set FLAG_GOT_HM01, SSAnne_CaptainsOffice_EventScript_AlreadyGotCut
 	msgbox SSAnne_CaptainsOffice_Text_CaptainIFeelSeasick
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message SSAnne_CaptainsOffice_Text_RubbedCaptainsBack
 	waitmessage
 	playfanfare MUS_HEAL
 	waitfanfare
+	setspeaker SP_NAME_CAPTAIN
 	call EventScript_RestorePrevTextColor
 	delay 50
 	applymovement LOCALID_SS_ANNE_CAPTAIN, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut
+	setspeaker SP_NAME_NONE
 	giveitem_msg SSAnne_CaptainsOffice_Text_ObtainedHM01FromCaptain, ITEM_HM01, 1, MUS_RG_OBTAIN_KEY_ITEM
+	setspeaker SP_NAME_CAPTAIN
 	msgbox SSAnne_CaptainsOffice_Text_ExplainCut
 	setflag FLAG_GOT_HM01
 	setvar VAR_MAP_SCENE_VERMILION_CITY, 1
@@ -47,7 +52,7 @@ SSAnne_CaptainsOffice_EventScript_Book::
 	end
 
 SSAnne_CaptainsOffice_Text_CaptainIFeelSeasick::
-	.string "Captain: Ooargh…\n"
+	.string "Ooargh…\n"
 	.string "I feel hideous…\l"
 	.string "Urrp! Seasick…$"
 
@@ -58,7 +63,7 @@ SSAnne_CaptainsOffice_Text_RubbedCaptainsBack::
 	.string "Rub-rub…$"
 
 SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut::
-	.string "Captain: Whew! Thank you!\n"
+	.string "Whew! Thank you!\n"
 	.string "I'm feeling much better now.\p"
 	.string "You want to see my hidden Cut\n"
 	.string "technique?\p"
@@ -80,7 +85,7 @@ SSAnne_CaptainsOffice_Text_ExplainCut::
 	.string "around Vermilion City?$"
 
 SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon::
-	.string "Captain: …Whew!\p"
+	.string "…Whew!\p"
 	.string "Now that I'm not sick anymore,\n"
 	.string "I guess it's time.\p"
 	.string "The S.S. Anne will set sail soon!\p"

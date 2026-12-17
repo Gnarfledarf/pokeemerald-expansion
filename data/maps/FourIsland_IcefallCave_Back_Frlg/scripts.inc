@@ -12,10 +12,12 @@ FourIsland_IcefallCave_Back_EventScript_HideLorelei::
 
 FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene::
 	lockall
+	setspeaker SP_NAME_LORELEI
 	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox FourIsland_IcefallCave_Back_Text_LoreleiKeepHandsOffMons
 	applymovement LOCALID_ICEFALL_ROCKET1, FourIsland_IcefallCave_Back_Movement_WalkInPlaceDown
 	waitmovement 0
+	setspeaker SP_NAME_TEAM_ROCKET
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FourIsland_IcefallCave_Back_Text_ShutItLadyLeaveUsBe
 	closemessage
@@ -26,6 +28,7 @@ FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene::
 	waitmovement 0
 	applymovement LOCALID_ICEFALL_LORELEI, Common_Movement_Delay48
 	waitmovement 0
+	setspeaker SP_NAME_LORELEI
 	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox FourIsland_IcefallCave_Back_Text_LoreleiPlayerHelpMeKickPoachersOut
 	closemessage
@@ -42,16 +45,20 @@ FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene::
 	applymovement LOCALID_ICEFALL_ROCKET2, FourIsland_IcefallCave_Back_Movement_WalkInPlaceDown
 	waitmovement 0
 	playbgm MUS_RG_ENCOUNTER_ROCKET, 0
+	setspeaker SP_NAME_TEAM_ROCKET
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FourIsland_IcefallCave_Back_Text_GruntIntro
 	setvar VAR_LAST_TALKED, LOCALID_ICEFALL_ROCKET3
 	trainerbattle_no_intro TRAINER_TEAM_ROCKET_GRUNT_45, FourIsland_IcefallCave_Back_Text_GruntDefeat
 	applymovement LOCALID_ICEFALL_LORELEI, FourIsland_IcefallCave_Back_Movement_WalkInPlaceUp
 	waitmovement 0
+	setspeaker SP_NAME_LORELEI
 	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox FourIsland_IcefallCave_Back_Text_LoreleiWhereHaveYouTakenMons
+	setspeaker SP_NAME_TEAM_ROCKET
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FourIsland_IcefallCave_Back_Text_NotTellingYouThat
+	setspeaker SP_NAME_LORELEI
 	textcolor NPC_TEXT_COLOR_FEMALE
 	message FourIsland_IcefallCave_Back_Text_LoreleiWellDeepFreezeYou
 	waitmessage
@@ -61,6 +68,7 @@ FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene::
 	waitmoncry
 	applymovement LOCALID_ICEFALL_ROCKET1, FourIsland_IcefallCave_Back_Movement_Rocket1ReactToThreat
 	waitmovement 0
+	setspeaker SP_NAME_TEAM_ROCKET
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FourIsland_IcefallCave_Back_Text_OkayRocketWareHouseFiveIsland
 	closemessage
@@ -78,6 +86,7 @@ FourIsland_IcefallCave_Back_EventScript_LoreleiRocketsScene::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	setspeaker SP_NAME_LORELEI
 	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful
 	setflag FLAG_HIDE_RUIN_VALLEY_SCIENTIST
@@ -187,11 +196,13 @@ FourIsland_IcefallCave_Back_Movement_LoreleiWalkToPlayer::
 	step_end
 
 FourIsland_IcefallCave_Back_EventScript_Lorelei::
+	setspeaker SP_NAME_LORELEI
+	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox FourIsland_IcefallCave_Back_Text_ThankYouThisIsAwful, MSGBOX_NPC
 	end
 
 FourIsland_IcefallCave_Back_Text_LoreleiKeepHandsOffMons::
-	.string "Lorelei: Keep your filthy hands\n"
+	.string "Keep your filthy hands\n"
 	.string "off the Pokémon in the cave!\p"
 	.string "Do as I say, or you'll have me to\n"
 	.string "answer to!$"
@@ -203,7 +214,7 @@ FourIsland_IcefallCave_Back_Text_ShutItLadyLeaveUsBe::
 	.string "steamed up!$"
 
 FourIsland_IcefallCave_Back_Text_LoreleiPlayerHelpMeKickPoachersOut::
-	.string "Lorelei: {PLAYER}?!\n"
+	.string "{PLAYER}?!\n"
 	.string "What are you doing here?\p"
 	.string "No, we can catch up later.\n"
 	.string "Right now, I need your help.\p"
@@ -223,7 +234,7 @@ FourIsland_IcefallCave_Back_Text_GruntDefeat::
 	.string "We didn't plan on this!$"
 
 FourIsland_IcefallCave_Back_Text_LoreleiWhereHaveYouTakenMons::
-	.string "Lorelei: Humph.\n"
+	.string "Humph.\n"
 	.string "So despicably weak.\p"
 	.string "You!\n"
 	.string "Tell me!\p"
@@ -237,12 +248,12 @@ FourIsland_IcefallCave_Back_Text_NotTellingYouThat::
 	.string "I'm not telling you that!$"
 
 FourIsland_IcefallCave_Back_Text_LoreleiWellDeepFreezeYou::
-	.string "Lorelei: If you won't confess,\n"
+	.string "If you won't confess,\n"
 	.string "we'll deep-freeze you.\p"
 	.string "My Lapras is furious for what\n"
 	.string "you've done to its friends.\p"
 	.string "Go, Lapras!\n"
-	.string "ICE BEAM…$"
+	.string "Ice Beam…$"
 
 FourIsland_IcefallCave_Back_Text_OkayRocketWareHouseFiveIsland::
 	.string "Wawaah! Okay!\n"

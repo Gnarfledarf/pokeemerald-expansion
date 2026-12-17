@@ -15,30 +15,37 @@ VermilionCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox VermilionCity_PokemonCenter_1F_Text_PoisonedMonFaintedWhileWalking, MSGBOX_NPC
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Hiker::
+	setspeaker SP_NAME_HIKER
 	msgbox VermilionCity_PokemonCenter_1F_Text_TrainerMonsStrongerThanWild, MSGBOX_NPC
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox VermilionCity_PokemonCenter_1F_Text_AllMonWeakToSpecificTypes, MSGBOX_NPC
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_VSSeekerWoman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ACE_TRAINER
 	goto_if_set FLAG_GOT_VS_SEEKER, VermilionCity_PokemonCenter_1F_EventScript_ExplainVSSeeker
 	msgbox VermilionCity_PokemonCenter_1F_Text_UrgeToBattleSomeoneAgain
 	setflag FLAG_GOT_VS_SEEKER
+	setspeaker SP_NAME_NONE
 	giveitem ITEM_VS_SEEKER
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox VermilionCity_PokemonCenter_1F_Text_UseDeviceForRematches
 	release
 	end
 
 VermilionCity_PokemonCenter_1F_EventScript_ExplainVSSeeker::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox VermilionCity_PokemonCenter_1F_Text_ExplainVSSeeker
 	release
 	end

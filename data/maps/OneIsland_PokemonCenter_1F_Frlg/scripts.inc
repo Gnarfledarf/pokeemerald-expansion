@@ -55,6 +55,7 @@ OneIsland_PokemonCenter_1F_OnFrame::
 
 OneIsland_PokemonCenter_1F_EventScript_MeetCelioScene::
 	lockall
+	setspeaker SP_NAME_BILL
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_PLAYER, OneIsland_PokemonCenter_1F_Movement_PlayerWalkToCelio
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, OneIsland_PokemonCenter_1F_Movement_BillWalkToCelio
@@ -69,7 +70,9 @@ OneIsland_PokemonCenter_1F_EventScript_MeetCelioScene::
 	waitmovement 0
 	applymovement LOCALID_CELIO, Common_Movement_Delay48
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioCantBelieveYouCameOut
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_BillHowsYourResearchComing
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterDown
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
@@ -83,30 +86,41 @@ OneIsland_PokemonCenter_1F_EventScript_MeetCelioScene::
 	call_if_unset FLAG_SYS_GAME_CLEAR, OneIsland_PokemonCenter_1F_EventScript_IntroducePlayerNotChamp
 	applymovement LOCALID_CELIO, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioThatsReallyImpressive
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_BillBringMeUpToSpeed
 	applymovement LOCALID_CELIO, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioPCsCantLinkWithYours
 	closemessage
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_BillLetMeHelpYou
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_CanYouDeliverThisMeteoritePlayer
+	setspeaker SP_NAME_NONE
 	msgreceiveditem OneIsland_PokemonCenter_1F_Text_AcceptedMeteoriteFromBill, ITEM_METEORITE, 1, MUS_RG_OBTAIN_KEY_ITEM
 	additem ITEM_METEORITE
 	applymovement LOCALID_CELIO, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioPleaseTakeThis
+	setspeaker SP_NAME_NONE
 	giveitem_msg OneIsland_PokemonCenter_1F_Text_ObtainedTriPass, ITEM_TRI_PASS, 1, MUS_RG_OBTAIN_KEY_ITEM
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands
+	setspeaker SP_NAME_NONE
 	call_if_ge VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2, OneIsland_PokemonCenter_1F_EventScript_ReceiveTownMapPage
 	call_if_lt VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 2, OneIsland_PokemonCenter_1F_EventScript_ReceiveTownMap
 	setflag FLAG_SYS_SEVII_MAP_123
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_BillCatchYouLater
 	closemessage
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterUp
@@ -183,6 +197,7 @@ OneIsland_PokemonCenter_1F_EventScript_Nurse::
 
 OneIsland_PokemonCenter_1F_EventScript_Bill::
 	lock
+	setspeaker SP_NAME_BILL
 	goto_if_set FLAG_SEVII_DETOUR_FINISHED, OneIsland_PokemonCenter_1F_EventScript_BillGoTakeStroll
 	msgbox OneIsland_PokemonCenter_1F_Text_HmmHowAboutLikeThis
 	release
@@ -198,6 +213,7 @@ OneIsland_PokemonCenter_1F_EventScript_BillGoTakeStroll::
 OneIsland_PokemonCenter_1F_EventScript_Celio::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CELIO
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 7, OneIsland_PokemonCenter_1F_EventScript_CelioGiveBillFact
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 6, OneIsland_PokemonCenter_1F_EventScript_CelioJustGivenSapphire
 	goto_if_set FLAG_RECOVERED_SAPPHIRE, OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire
@@ -242,11 +258,13 @@ OneIsland_PokemonCenter_1F_EventScript_CelioJustGivenSapphire::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_OBTAIN_TMHM
 	message OneIsland_PokemonCenter_1F_Text_HandedSapphireToCelio
 	waitmessage
 	waitfanfare
+	setspeaker SP_NAME_CELIO
 	call EventScript_RestorePrevTextColor
 	removeitem ITEM_SAPPHIRE
 	msgbox OneIsland_PokemonCenter_1F_Text_ThankYouGiveMeTime
@@ -256,6 +274,7 @@ OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire::
 	playse SE_CLICK
 	call OneIsland_PokemonCenter_1F_EventScript_SetSapphireMetatile
 	special DrawWholeMapView
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_OkayThisIsGood
 	closemessage
 	delay 60
@@ -268,9 +287,11 @@ OneIsland_PokemonCenter_1F_EventScript_GiveCelioSapphire::
 	playse SE_PC_ON
 	call OneIsland_PokemonCenter_1F_EventScript_SetNetworkMachineOn
 	special DrawWholeMapView
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_LinkedUpWithLanette
 	applymovement LOCALID_CELIO, Common_Movement_FacePlayer
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_ManagedToLinkWithHoennThankYou
 	special SetPostgameFlags
 	setflag FLAG_IS_CHAMPION
@@ -287,12 +308,15 @@ OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_GiveCelioRuby::
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_OhThats
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_OBTAIN_TMHM
 	message OneIsland_PokemonCenter_1F_Text_HandedRubyToCelio
 	waitmessage
 	waitfanfare
+	setspeaker SP_NAME_CELIO
 	call EventScript_RestorePrevTextColor
 	closemessage
 	applymovement LOCALID_CELIO, OneIsland_PokemonCenter_1F_Movement_CelioPutGemInMachine
@@ -304,6 +328,7 @@ OneIsland_PokemonCenter_1F_EventScript_GiveCelioRuby::
 	applymovement LOCALID_CELIO, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox OneIsland_PokemonCenter_1F_Text_MayIAskOneMoreFavor, MSGBOX_YESNO
+	setspeaker SP_NAME_CELIO
 	goto_if_eq VAR_RESULT, NO, OneIsland_PokemonCenter_1F_EventScript_DeclineHelpCelio
 	goto OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass
 	end
@@ -321,6 +346,7 @@ OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass::
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5
 	additem ITEM_RAINBOW_PASS
 	setflag FLAG_SYS_SEVII_MAP_4567
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
 	message OneIsland_PokemonCenter_1F_Text_ReturnedTriPassForRainbowPass
@@ -330,6 +356,7 @@ OneIsland_PokemonCenter_1F_EventScript_GiveRainbowPass::
 	message OneIsland_PokemonCenter_1F_Text_ObtainedExtraMapPage
 	waitmessage
 	waitfanfare
+	setspeaker SP_NAME_CELIO
 	call EventScript_RestorePrevTextColor
 	goto OneIsland_PokemonCenter_1F_EventScript_ExplainRainbowPass
 	end
@@ -343,9 +370,11 @@ OneIsland_PokemonCenter_1F_EventScript_CelioRequestRuby::
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioCaughtMoreMonMaybeICanBeUseful
 	applymovement LOCALID_CELIO, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_YoullBeTradingFromTrainersFarAway
 	applymovement LOCALID_CELIO, Common_Movement_FacePlayer
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_NeedsSpecialGemstone
 	setvar VAR_MAP_SCENE_MT_EMBER_EXTERIOR, 1
 	setvar VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4
@@ -372,16 +401,19 @@ OneIsland_PokemonCenter_1F_Movement_CelioPutGemInMachine::
 	step_end
 
 OneIsland_PokemonCenter_1F_EventScript_LittleBoy::
+	setspeaker SP_NAME_BOY
 	msgbox OneIsland_PokemonCenter_1F_Text_CameFromPalletDontKnowIt, MSGBOX_NPC
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_Hiker::
+	setspeaker SP_NAME_HIKER
 	msgbox OneIsland_PokemonCenter_1F_Text_EnormousVolcanoOnIsland, MSGBOX_NPC
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_BattleGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CRUSH_GIRL
 	goto_if_set FLAG_IS_CHAMPION, OneIsland_PokemonCenter_1F_EventScript_BattleGirlHoennLinked
 	msgbox OneIsland_PokemonCenter_1F_Text_WishICouldTradeWithBoyfriend
 	release
@@ -435,6 +467,7 @@ OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandTriggerBottom::
 	end
 
 OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandScene::
+	setspeaker SP_NAME_BILL
 	textcolor NPC_TEXT_COLOR_MALE
 	playse SE_PIN
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_ExclamationMark
@@ -446,15 +479,19 @@ OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandScene::
 	call_if_eq VAR_TEMP_1, 3, OneIsland_PokemonCenter_1F_EventScript_PlayerWalkToBillMidBottom
 	call_if_eq VAR_TEMP_1, 4, OneIsland_PokemonCenter_1F_EventScript_PlayerWalkToBillBottom
 	delay 10
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_BillWeGotItDone
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioJobWentQuick
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	applymovement LOCALID_CELIO, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_BillYouveLearnedALot
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioOhReallyEhehe
 	closemessage
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterLeft
@@ -463,6 +500,7 @@ OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandScene::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
 	waitmovement 0
 	delay 15
+	setspeaker SP_NAME_BILL
 	msgbox OneIsland_PokemonCenter_1F_Text_BillWeShouldHeadBackToKanto
 	closemessage
 	applymovement LOCALID_ONE_ISLAND_POKEMON_CENTER_BILL, Common_Movement_WalkInPlaceFasterDown
@@ -472,6 +510,7 @@ OneIsland_PokemonCenter_1F_EventScript_LeaveOneIslandScene::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
+	setspeaker SP_NAME_CELIO
 	msgbox OneIsland_PokemonCenter_1F_Text_CelioPromiseIllShowYouAroundSometime
 	closemessage
 	delay 25
@@ -563,15 +602,15 @@ OneIsland_PokemonCenter_1F_Movement_BillExit::
 	step_end
 
 OneIsland_PokemonCenter_1F_Text_BillHeyThereCelio::
-	.string "Bill: Hey, there!\n"
+	.string "Hey, there!\n"
 	.string "Celio!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioCantBelieveYouCameOut::
-	.string "Celio: Bill!\n"
+	.string "Bill!\n"
 	.string "I can't believe you came out here.$"
 
 OneIsland_PokemonCenter_1F_Text_BillHowsYourResearchComing::
-	.string "Bill: Well, absolutely!\n"
+	.string "Well, absolutely!\n"
 	.string "How's your research coming along?\p"
 	.string "…Oh, wait a sec.$"
 
@@ -588,23 +627,23 @@ OneIsland_PokemonCenter_1F_Text_PlayerIsReigningPokemonChamp::
 	.string "reigning Pokémon Champ!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioThatsReallyImpressive::
-	.string "Celio: That's really impressive.\p"
+	.string "That's really impressive.\p"
 	.string "I hate to say it, but I have zero\n"
 	.string "aptitude for battling.\p"
 	.string "Anyways, I'm glad to meet you.$"
 
 OneIsland_PokemonCenter_1F_Text_BillBringMeUpToSpeed::
-	.string "Bill: So, bring me up to speed.\n"
+	.string "So, bring me up to speed.\n"
 	.string "How's your machine running?$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPCsCantLinkWithYours::
-	.string "Celio: It's running fine, but we're\n"
+	.string "It's running fine, but we're\n"
 	.string "too remote out here.\p"
 	.string "The PCs on this island just can't\n"
 	.string "link with your PC, Bill.$"
 
 OneIsland_PokemonCenter_1F_Text_BillLetMeHelpYou::
-	.string "Bill: Oh, yeah?\n"
+	.string "Oh, yeah?\n"
 	.string "Okay, let me take a look-see.\p"
 	.string "…Hang on here…\n"
 	.string "I think we can make it work.\l"
@@ -627,11 +666,11 @@ OneIsland_PokemonCenter_1F_Text_CanYouDeliverThisMeteoritePlayer::
 	.string "Meteorite to him?$"
 
 OneIsland_PokemonCenter_1F_Text_AcceptedMeteoriteFromBill::
-	.string "{PLAYER} accepted the METEORITE\n"
+	.string "{PLAYER} accepted the Meteorite\n"
 	.string "from Bill.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPleaseTakeThis::
-	.string "Celio: {PLAYER}, if you are going\n"
+	.string "{PLAYER}, if you are going\n"
 	.string "to Two Island, please take this.$"
 
 OneIsland_PokemonCenter_1F_Text_PassLetsYouTravelBetweenIslands::
@@ -650,7 +689,7 @@ OneIsland_PokemonCenter_1F_Text_ReceivedTownMap::
 	.string "a Town Map!$"
 
 OneIsland_PokemonCenter_1F_Text_BillCatchYouLater::
-	.string "Bill: I'll catch you later!\n"
+	.string "I'll catch you later!\n"
 	.string "Say hi to the guy for me!$"
 
 OneIsland_PokemonCenter_1F_Text_HmmHowAboutLikeThis::
@@ -677,44 +716,44 @@ OneIsland_PokemonCenter_1F_Text_UsualPCServicesUnavailable::
 	.string "available…$"
 
 OneIsland_PokemonCenter_1F_Text_BillOhHeyPlayer::
-	.string "Bill: Oh, hey!\n"
+	.string "Oh, hey!\n"
 	.string "{PLAYER}!$"
 
 OneIsland_PokemonCenter_1F_Text_BillWeGotItDone::
-	.string "Bill: What kept you so long?\n"
+	.string "What kept you so long?\n"
 	.string "Been out having a good time?\p"
 	.string "We got it done.\n"
 	.string "The PCs are up and running!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioJobWentQuick::
-	.string "Celio: The job went incredibly\n"
+	.string "The job went incredibly\n"
 	.string "quick.\p"
 	.string "Bill is one amazing guy…$"
 
 OneIsland_PokemonCenter_1F_Text_BillYouveLearnedALot::
-	.string "Bill: No, no! There was almost\n"
+	.string "No, no! There was almost\n"
 	.string "nothing left for me to do.\p"
 	.string "Celio, I have to hand it to you.\n"
 	.string "You've learned a lot.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioOhReallyEhehe::
-	.string "Celio: Oh, really?\n"
+	.string "Oh, really?\n"
 	.string "Ehehe…$"
 
 OneIsland_PokemonCenter_1F_Text_BillWeShouldHeadBackToKanto::
-	.string "Bill: Well, there you have it.\n"
+	.string "Well, there you have it.\n"
 	.string "I'm finished with the job.\l"
 	.string "We should head back to Kanto.\p"
 	.string "Celio, I'll be seeing you again.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioPromiseIllShowYouAroundSometime::
-	.string "Celio: {PLAYER}, I'm really sorry\n"
+	.string "{PLAYER}, I'm really sorry\n"
 	.string "that we sent you off alone today.\p"
 	.string "I promise, I will show you around\n"
 	.string "these islands sometime.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioImModifyingMyNetworkMachine::
-	.string "Celio: Hello!\n"
+	.string "Hello!\n"
 	.string "You look awfully busy as always.\p"
 	.string "How am I doing?\p"
 	.string "Well, I'm modifying my Network\n"
@@ -724,7 +763,7 @@ OneIsland_PokemonCenter_1F_Text_CelioImModifyingMyNetworkMachine::
 	.string "{PLAYER}.$"
 
 OneIsland_PokemonCenter_1F_Text_CelioCaughtMoreMonMaybeICanBeUseful::
-	.string "Celio: {PLAYER}, how have things\n"
+	.string "{PLAYER}, how have things\n"
 	.string "been for you?\p"
 	.string "Oh, is that right?\n"
 	.string "You've caught more Pokémon.\p"
@@ -809,7 +848,7 @@ OneIsland_PokemonCenter_1F_Text_HandedSapphireToCelio::
 	.string "to Celio.$"
 
 OneIsland_PokemonCenter_1F_Text_ThankYouGiveMeTime::
-	.string "Celio: So this is the gem that\n"
+	.string "So this is the gem that\n"
 	.string "forms a pair with the RUBY…\p"
 	.string "{PLAYER}, you've gone through a lot\n"
 	.string "to get this, didn't you?\p"
@@ -846,7 +885,7 @@ OneIsland_PokemonCenter_1F_Text_WishYouBestOfLuck::
 	.string "I wish you the best of luck!$"
 
 OneIsland_PokemonCenter_1F_Text_CelioHearingRumorsAboutYou::
-	.string "Celio: Hello!\p"
+	.string "Hello!\p"
 	.string "{PLAYER}, I've been hearing rumors\n"
 	.string "about you.$"
 

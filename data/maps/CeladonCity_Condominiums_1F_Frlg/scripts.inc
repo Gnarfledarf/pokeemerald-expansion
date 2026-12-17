@@ -4,13 +4,16 @@ CeladonCity_Condominiums_1F_Frlg_MapScripts::
 CeladonCity_Condominiums_1F_EventScript_TeaWoman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_WOMAN
 	goto_if_set FLAG_TALKED_TO_TEA_LADY_AFTER_HOF, CeladonCity_Condominiums_1F_EventScript_TeaWomanAfterTea
 	goto_if_set FLAG_SYS_GAME_CLEAR, CeladonCity_Condominiums_1F_EventScript_TeaWomanMentionDaisy
 	goto_if_set FLAG_GOT_TEA, CeladonCity_Condominiums_1F_EventScript_TeaWomanAfterTea
 	msgbox CeladonCity_Condominiums_1F_Text_TryThisDrinkInstead
 	setflag FLAG_GOT_TEA
+	setspeaker SP_NAME_NONE
 	giveitem ITEM_TEA
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
+	setspeaker SP_NAME_OLD_WOMAN
 	msgbox CeladonCity_Condominiums_1F_Text_NothingBeatsThirstLikeTea
 	release
 	end

@@ -2,10 +2,12 @@ SSAnne_1F_Corridor_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_1F_Corridor_EventScript_WorkerM::
+	setspeaker SP_NAME_MAN
 	msgbox SSAnne_1F_Corridor_Text_LeStrongSilentType, MSGBOX_NPC
 	end
 
 SSAnne_1F_Corridor_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox SSAnne_1F_Corridor_Text_PassengersAreRestless, MSGBOX_NPC
 	end
 

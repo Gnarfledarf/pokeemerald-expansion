@@ -2,6 +2,7 @@ DiglettsCave_SouthEntrance_Frlg_MapScripts::
 	.byte 0
 
 DiglettsCave_SouthEntrance_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox DiglettsCave_SouthEntrance_Text_DiglettDugThisTunnel, MSGBOX_NPC
 	end
 

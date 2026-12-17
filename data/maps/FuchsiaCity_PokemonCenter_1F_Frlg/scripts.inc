@@ -15,14 +15,17 @@ FuchsiaCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FuchsiaCity_PokemonCenter_1F_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox FuchsiaCity_PokemonCenter_1F_Text_CantBecomeGoodTrainerWithOneMon, MSGBOX_NPC
 	end
 
 FuchsiaCity_PokemonCenter_1F_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox FuchsiaCity_PokemonCenter_1F_Text_PokemonLeagueWestOfViridian, MSGBOX_NPC
 	end
 
 FuchsiaCity_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox FuchsiaCity_PokemonCenter_1F_Text_VisitSafariZoneForPokedex, MSGBOX_NPC
 	end
 

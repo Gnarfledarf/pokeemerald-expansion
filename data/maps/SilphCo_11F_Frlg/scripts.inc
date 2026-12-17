@@ -9,13 +9,16 @@ SilphCo_11F_OnLoad::
 SilphCo_11F_EventScript_President::
 	lock
 	faceplayer
+	setspeaker SP_NAME_PRESIDENT
 	goto_if_set FLAG_GOT_MASTER_BALL_FROM_SILPH, SilphCo_11F_EventScript_AlreadyGotMasterBall
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, SilphCo_11F_EventScript_PresidentThanksMale
 	call_if_eq VAR_RESULT, FEMALE, SilphCo_11F_EventScript_PresidentThanksFemale
 	checkitemspace ITEM_MASTER_BALL
 	goto_if_eq VAR_RESULT, FALSE, SilphCo_11F_EventScript_NoRoomForMasterBall
+	setspeaker SP_NAME_NONE
 	giveitem_msg SilphCo_11F_Text_ObtainedMasterBallFromPresident, ITEM_MASTER_BALL, 1, MUS_RG_OBTAIN_KEY_ITEM
+	setspeaker SP_NAME_PRESIDENT
 	msgbox SilphCo_11F_Text_ThatsOurSecretPrototype
 	setflag FLAG_GOT_MASTER_BALL_FROM_SILPH
 	release
@@ -40,6 +43,7 @@ SilphCo_11F_EventScript_AlreadyGotMasterBall::
 	end
 
 SilphCo_11F_EventScript_Secretary::
+	setspeaker SP_NAME_SECRETARY
 	msgbox SilphCo_11F_Text_ThanksForRescuingUs, MSGBOX_NPC
 	end
 
@@ -56,6 +60,7 @@ SilphCo_11F_EventScript_GiovanniTriggerRight::
 	end
 
 SilphCo_11F_EventScript_BattleGiovanni::
+	setspeaker SP_NAME_GIOVANNI
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_SILPH_CO_GIOVANNI, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -66,6 +71,7 @@ SilphCo_11F_EventScript_BattleGiovanni::
 	call_if_eq VAR_TEMP_1, 1, SilphCo_11F_EventScript_GiovanniApproachRight
 	setvar VAR_LAST_TALKED, LOCALID_SILPH_CO_GIOVANNI
 	trainerbattle_no_intro TRAINER_BOSS_GIOVANNI_2, SilphCo_11F_Text_GiovanniDefeat
+	setspeaker SP_NAME_GIOVANNI
 	msgbox SilphCo_11F_Text_GiovanniPostBattle
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -133,7 +139,7 @@ SilphCo_11F_EventScript_Grunt2::
 	end
 
 SilphCo_11F_Text_ThanksForSavingMeDearBoy::
-	.string "President: Oh, dear boy!\n"
+	.string "Oh, dear boy!\n"
 	.string "Thank you for saving Silph.\p"
 	.string "I will never forget you saved us in\n"
 	.string "our moment of peril.\p"
@@ -143,7 +149,7 @@ SilphCo_11F_Text_ThanksForSavingMeDearBoy::
 	.string "Here, maybe this will do.$"
 
 SilphCo_11F_Text_ThanksForSavingMeDearGirl::
-	.string "President: Oh, dear girl!\n"
+	.string "Oh, dear girl!\n"
 	.string "Thank you for saving Silph.\p"
 	.string "I will never forget you saved us in\n"
 	.string "our moment of peril.\p"
@@ -157,7 +163,7 @@ SilphCo_11F_Text_ObtainedMasterBallFromPresident::
 	.string "from the President!$"
 
 SilphCo_11F_Text_ThatsOurSecretPrototype::
-	.string "President: You can't buy that\n"
+	.string "You can't buy that\n"
 	.string "anywhere.\p"
 	.string "It's our secret prototype Master\n"
 	.string "Ball.\p"
@@ -170,7 +176,7 @@ SilphCo_11F_Text_YouHaveNoRoomForThis::
 	.string "You have no room for this.$"
 
 SilphCo_11F_Text_ThanksForRescuingUs::
-	.string "Secretary: Thank you for rescuing\n"
+	.string "Thank you for rescuing\n"
 	.string "all of us.\p"
 	.string "We, from the President down,\n"
 	.string "are indebted to you.$"

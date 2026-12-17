@@ -1,6 +1,7 @@
 Route5_PokemonDayCare_EventScript_DaycareMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_DAY_CARE_MAN
 	showmoneybox 0, 0
 	specialvar VAR_RESULT, IsThereMonInRoute5Daycare
 	goto_if_eq VAR_RESULT, TRUE, Route5_PokemonDayCare_EventScript_CheckOnMon

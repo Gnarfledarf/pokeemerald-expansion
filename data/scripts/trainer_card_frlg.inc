@@ -64,6 +64,7 @@ CeladonCity_GameCorner_EventScript_NotEnoughMoneyForPhoto::
 
 FourIsland_House2_EventScript_StickerMan::
 	lock
+	setspeaker SP_NAME_STICKER_MAN
 	specialvar VAR_0x8008, StickerManGetBragFlags
 	goto_if_unset FLAG_MET_STICKER_MAN, FourIsland_House2_EventScript_MeetStickerMan
 	goto_if_set FLAG_MET_STICKER_MAN, FourIsland_House2_EventScript_StickerManAskForBrag
@@ -79,6 +80,7 @@ FourIsland_House2_EventScript_MeetStickerMan::
 	waitmovement 0
 	applymovement LOCALID_STICKER_MAN, Common_Movement_Delay48
 	waitmovement 0
+	setspeaker SP_NAME_STICKER_MAN
 	goto_if_eq VAR_0x8008, 0, FourIsland_House2_EventScript_StickerManNothingToBrag
 	message FourIsland_House2_Text_GiveYouStickerIfYouBrag
 	waitmessage

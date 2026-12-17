@@ -12,30 +12,37 @@ SaffronCity_EventScript_MoveDoorGuardGrunt::
 	return
 
 SaffronCity_EventScript_RocketGrunt1::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_WhatDoYouWantGetLost, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_RocketGrunt2::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_BossTakeTownForTeamRocket, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_RocketGrunt3::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_DontGetDefiantOrIllHurtYou, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_RocketGrunt4::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_SaffronBelongsToTeamRocket, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_RocketGrunt5::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_CriminalLifeMakesMeFeelAlive, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_RocketGrunt6::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_WatchWhereYoureWalking, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_RocketGrunt7::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_WeCanExploitMonsAroundWorld, MSGBOX_NPC
 	end
 
@@ -44,29 +51,39 @@ SaffronCity_EventScript_DoorGuardGrunt::
 	goto_if_set FLAG_RESCUED_MR_FUJI, SaffronCity_EventScript_DoorGuardAsleep
 	applymovement LOCALID_SAFFRON_DOOR_GUARD_GRUNT, Common_Movement_FacePlayer
 	waitmovement 0
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SaffronCity_Text_ImASecurityGuard
 	release
 	end
 
 SaffronCity_EventScript_DoorGuardAsleep::
+	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_TEAM_ROCKET
+	playse SE_M_SNORE
+	msgbox SaffronCity_Text_Snore
 	textcolor NPC_TEXT_COLOR_NEUTRAL
+	setspeaker SP_NAME_NONE
 	msgbox SaffronCity_Text_HesTakingASnooze
 	release
 	end
 
 SaffronCity_EventScript_WorkerM::
+	setspeaker SP_NAME_MAN
 	msgbox SaffronCity_Text_YouBeatTeamRocket, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox SaffronCity_Text_SafeToGoOutAgain, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox SaffronCity_Text_PeopleComingBackToSaffron, MSGBOX_NPC
 	end
 
 SaffronCity_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox SaffronCity_Text_FlewHereOnPidgeot, MSGBOX_NPC
 	end
 
@@ -81,6 +98,7 @@ SaffronCity_EventScript_Pidgeot::
 	end
 
 SaffronCity_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox SaffronCity_Text_SawRocketBossEscaping, MSGBOX_NPC
 	end
 
@@ -182,9 +200,11 @@ SaffronCity_Text_ImASecurityGuard::
 	.string "I'm a security guard.\p"
 	.string "Suspicious kids I don't allow in!$"
 
-SaffronCity_Text_HesTakingASnooze::
+SaffronCity_Text_Snore::
 	.string "…\n"
-	.string "Snore…\p"
+	.string "Snore…$"
+
+SaffronCity_Text_HesTakingASnooze::
 	.string "Hah! He's taking a snooze!$"
 
 SaffronCity_Text_CitySign::

@@ -2,6 +2,7 @@ SSAnne_1F_Room2_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_1F_Room2_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox SSAnne_1F_Room2_Text_CruisingAroundWorld, MSGBOX_NPC
 	end
 

@@ -4,6 +4,7 @@ FourIsland_PokemonDayCare_Frlg_MapScripts::
 FourIsland_PokemonDayCare_EventScript_DaycareWoman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_DAY_CARE_LADY
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, FourIsland_PokemonDayCare_EggWaiting
 	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, FourIsland_PokemonDayCare_OneMonInDaycare
@@ -20,6 +21,7 @@ FourIsland_PokemonDayCare_GiveMonToRaise::
 	msgbox DayCare_Text_WhichMonShouldWeRaise
 	fadescreen FADE_TO_BLACK
 	special ChooseSendDaycareMon
+	setspeaker SP_NAME_DAY_CARE_LADY
 	goto_if_ge VAR_0x8004, PARTY_SIZE, FourIsland_PokemonDayCare_ComeAgain
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
 	goto_if_eq VAR_RESULT, 0, FourIsland_PokemonDayCare_OnlyOneAliveMonInParty

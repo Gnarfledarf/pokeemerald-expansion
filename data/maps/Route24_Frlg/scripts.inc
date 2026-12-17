@@ -4,6 +4,7 @@ Route24_Frlg_MapScripts::
 Route24_EventScript_Rocket::
 	lock
 	faceplayer
+	setspeaker SP_NAME_TEAM_ROCKET
 	goto_if_eq VAR_MAP_SCENE_ROUTE24, 1, Route24_EventScript_RocketPostBattle
 	msgbox Route24_Text_JustEarnedFabulousPrize
 	checkitemspace ITEM_NUGGET

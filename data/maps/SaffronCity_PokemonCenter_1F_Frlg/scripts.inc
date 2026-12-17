@@ -15,16 +15,19 @@ SaffronCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 SaffronCity_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox SaffronCity_PokemonCenter_1F_Text_SilphCoVictimOfFame, MSGBOX_NPC
 	end
 
 SaffronCity_PokemonCenter_1F_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox SaffronCity_PokemonCenter_1F_Text_GrowthRatesDifferBySpecies, MSGBOX_NPC
 	end
 
 SaffronCity_PokemonCenter_1F_EventScript_Youngster::
 	lock
 	faceplayer
+	setspeaker SP_NAME_YOUNGSTER
 	goto_if_eq VAR_MAP_SCENE_SILPH_CO_11F, 1, SaffronCity_PokemonCenter_1F_EventScript_YoungsterRocketsGone
 	msgbox SaffronCity_PokemonCenter_1F_Text_GreatIfEliteFourCameBeatRockets
 	release

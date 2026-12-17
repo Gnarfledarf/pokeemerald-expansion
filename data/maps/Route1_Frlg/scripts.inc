@@ -4,8 +4,10 @@ Route1_Frlg_MapScripts::
 Route1_EventScript_MartClerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	goto_if_set FLAG_GOT_POTION_ON_ROUTE_1, Route1_EventScript_AlreadyGotPotion
 	msgbox Route1_Text_WorkAtPokeMartTakeSample
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	checkitemspace ITEM_POTION
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
@@ -27,6 +29,7 @@ Route1_EventScript_AlreadyGotPotion::
 	end
 
 Route1_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox Route1_Text_CanJumpFromLedges, MSGBOX_NPC
 	end
 

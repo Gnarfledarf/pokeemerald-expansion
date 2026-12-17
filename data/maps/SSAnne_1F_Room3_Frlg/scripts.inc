@@ -2,10 +2,12 @@ SSAnne_1F_Room3_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_1F_Room3_EventScript_LittleGirl::
+	setspeaker SP_NAME_GIRL
 	msgbox SSAnne_1F_Room3_Text_AlwaysTravelWithWigglytuff, MSGBOX_NPC
 	end
 
 SSAnne_1F_Room3_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox SSAnne_1F_Room3_Text_CruiseIsElegantAndCozy, MSGBOX_NPC
 	end
 

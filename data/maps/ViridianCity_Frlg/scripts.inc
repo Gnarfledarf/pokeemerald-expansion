@@ -83,6 +83,7 @@ ViridianCity_EventScript_GymDoor::
 	end
 
 ViridianCity_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox ViridianCity_Text_CanCarryMonsAnywhere, MSGBOX_NPC
 	end
 
@@ -90,6 +91,7 @@ ViridianCity_EventScript_Boy::
 ViridianCity_EventScript_OldMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 	goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 1, ViridianCity_EventScript_OldManGymLeaderReturned
 	msgbox ViridianCity_Text_GymClosedWonderWhoLeaderIs
 	closemessage
@@ -106,6 +108,7 @@ ViridianCity_EventScript_OldManGymLeaderReturned::
 ViridianCity_EventScript_TutorialOldMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 	goto_if_set FLAG_BADGE01_GET, ViridianCity_EventScript_AskIfTeachyTVHelpful
 	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2, ViridianCity_EventScript_TutorialCompleted
 	goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1, ViridianCity_EventScript_TutorialStart
@@ -159,6 +162,7 @@ ViridianCity_EventScript_TutorialNotReady::
 ViridianCity_EventScript_Youngster::
 	lock
 	faceplayer
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox ViridianCity_Text_WantToKnowAboutCaterpillarMons, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, ViridianCity_EventScript_YoungsterExplainCaterpillars
 	goto_if_eq VAR_RESULT, NO, ViridianCity_EventScript_YoungsterDeclineExplanation
@@ -177,12 +181,14 @@ ViridianCity_EventScript_YoungsterDeclineExplanation::
 ViridianCity_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 0, ViridianCity_EventScript_WomanRoadBlocked
 	msgbox ViridianCity_Text_GoShoppingInPewterOccasionally
 	release
 	end
 
 ViridianCity_EventScript_WomanRoadBlocked::
+	setspeaker SP_NAME_WOMAN
 	msgbox ViridianCity_Text_GrandpaHasntHadCoffeeYet
 	closemessage
 	applymovement LOCALID_VIRIDIAN_WOMAN, Common_Movement_FaceOriginalDirection
@@ -196,6 +202,7 @@ ViridianCity_EventScript_DreamEaterTutor::
 
 ViridianCity_EventScript_RoadBlocked::
 	lockall
+	setspeaker SP_NAME_OLD_MAN
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox ViridianCity_Text_ThisIsPrivateProperty
 	closemessage
@@ -231,6 +238,7 @@ ViridianCity_EventScript_TutorialTriggerRight::
 	end
 
 ViridianCity_EventScript_DoTutorialBattle::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox ViridianCity_Text_ShowYouHowToCatchMons
 	closemessage
 @	goto_if_questlog EventScript_ReleaseEnd

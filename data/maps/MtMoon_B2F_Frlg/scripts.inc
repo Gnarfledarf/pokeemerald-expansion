@@ -22,6 +22,7 @@ MtMoon_B2F_EventScript_MiguelTrigger::
 MtMoon_B2F_EventScript_Miguel::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MIGUEL
 	goto_if_set FLAG_GOT_FOSSIL_FROM_MT_MOON, MtMoon_B2F_EventScript_MiguelFossilPicked
 	goto_if_defeated TRAINER_SUPER_NERD_MIGUEL, MtMoon_B2F_EventScript_MiguelGoPickFossil
 	call MtMoon_B2F_EventScript_BattleMiguel
@@ -29,6 +30,7 @@ MtMoon_B2F_EventScript_Miguel::
 	end
 
 MtMoon_B2F_EventScript_BattleMiguel::
+	setspeaker SP_NAME_MIGUEL
 	textcolor NPC_TEXT_COLOR_MALE
 	message MtMoon_B2F_Text_MiguelIntro
 	waitmessage
@@ -62,6 +64,7 @@ MtMoon_B2F_EventScript_DomeFossil::
 	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToHelixFossil
 	waitmovement 0
 	copyobjectxytoperm LOCALID_MIGUEL
+	setspeaker SP_NAME_MIGUEL
 	textcolor NPC_TEXT_COLOR_MALE
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
 	message MtMoon_B2F_Text_ThenThisFossilIsMine
@@ -92,6 +95,7 @@ MtMoon_B2F_EventScript_HelixFossil::
 	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToDomeFossil
 	waitmovement 0
 	copyobjectxytoperm LOCALID_MIGUEL
+	setspeaker SP_NAME_MIGUEL
 	textcolor NPC_TEXT_COLOR_MALE
 	playfanfare MUS_RG_OBTAIN_KEY_ITEM
 	message MtMoon_B2F_Text_ThenThisFossilIsMine
@@ -152,7 +156,7 @@ MtMoon_B2F_Text_ThenThisFossilIsMine::
 
 MtMoon_B2F_Text_LabOnCinnabarRegeneratesFossils::
 	.string "Far away, on Cinnabar Island,\n"
-	.string "there's a Pokémon LAB.\p"
+	.string "there's a Pokémon Lab.\p"
 	.string "They do research on regenerating\n"
 	.string "fossils.$"
 

@@ -17,6 +17,7 @@ PokemonLeague_HallOfFame_OnFrame::
 
 PokemonLeague_HallOfFame_EventScript_EnterRoom::
 	lockall
+	setspeaker SP_NAME_OAK
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_PLAYER, PokemonLeague_HallOfFame_Movement_EnterRoom
 	waitmovement 0
@@ -54,7 +55,7 @@ PokemonLeague_HallOfFame_Movement_EnterRoom::
 	step_end
 
 PokemonLeague_HallOfFame_Text_OakCongratulations::
-	.string "Oak: Er-hem!\n"
+	.string "Er-hem!\n"
 	.string "Congratulations, {PLAYER}!\p"
 	.string "This floor is the Pokémon Hall of\n"
 	.string "Fame.\p"

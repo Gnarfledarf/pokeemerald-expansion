@@ -2,6 +2,7 @@ UndergroundPath_WestEntrance_Frlg_MapScripts::
 	.byte 0
 
 UndergroundPath_WestEntrance_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox UndergroundPath_WestEntrance_Text_SleepyMonNearCeladon, MSGBOX_NPC
 	end
 

@@ -4,6 +4,7 @@ CeruleanCity_House2_Frlg_MapScripts::
 CeruleanCity_House2_EventScript_Hiker::
 	lock
 	faceplayer
+	setspeaker SP_NAME_HIKER
 	goto_if_set FLAG_GOT_TM28_FROM_ROCKET, CeruleanCity_House2_EventScript_HikerGotTM28
 	msgbox CeruleanCity_House2_Text_RocketsStoleTMForDig
 	release
@@ -15,6 +16,7 @@ CeruleanCity_House2_EventScript_HikerGotTM28::
 	end
 
 CeruleanCity_House2_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox CeruleanCity_House2_Text_TeamRocketTryingToDigIntoNoGood, MSGBOX_NPC
 	end
 

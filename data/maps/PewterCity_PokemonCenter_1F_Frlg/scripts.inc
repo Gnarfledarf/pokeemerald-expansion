@@ -15,6 +15,7 @@ PewterCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 PewterCity_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox PewterCity_PokemonCenter_1F_Text_TeamRocketMtMoonImOnPhone, MSGBOX_NPC
 	end
 
@@ -26,21 +27,24 @@ PewterCity_PokemonCenter_1F_EventScript_Jigglypuff::
 	message PewterCity_PokemonCenter_1F_Text_Jigglypuff
 	waitmessage
 	delay 455
-	playbgm MUS_POKE_CENTER, 1
+	playbgm MUS_RG_POKE_CENTER, 1
 	release
 	end
 
 PewterCity_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox PewterCity_PokemonCenter_1F_Text_WhenJiggylypuffSingsMonsGetDrowsy, MSGBOX_NPC
 	end
 
 PewterCity_PokemonCenter_1F_EventScript_GBAKid1::
 	lock
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_PokemonCenter_1F_Text_TradingMyClefairyForPikachu
 	release
 	end
 
 PewterCity_PokemonCenter_1F_EventScript_GBAKid2::
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_PokemonCenter_1F_Text_TradingPikachuWithKid, MSGBOX_NPC
 	end
 

@@ -11,6 +11,7 @@ CinnabarIsland_PokemonLab_Entrance_EventScript_ReadyFossil::
 	return
 
 CinnabarIsland_PokemonLab_Entrance_EventScript_Scientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox CinnabarIsland_PokemonLab_Entrance_Text_StudyMonsExtensively, MSGBOX_NPC
 	end
 

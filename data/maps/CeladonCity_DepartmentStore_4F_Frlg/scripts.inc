@@ -2,10 +2,12 @@ CeladonCity_DepartmentStore_4F_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_DepartmentStore_4F_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox CeladonCity_DepartmentStore_4F_Text_GettingPokeDollAsPresent, MSGBOX_NPC
 	end
 
 CeladonCity_DepartmentStore_4F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox CeladonCity_DepartmentStore_4F_Text_CanRunAwayWithPokeDoll, MSGBOX_NPC
 	end
 
@@ -16,6 +18,7 @@ CeladonCity_DepartmentStore_4F_EventScript_FloorSign::
 CeladonCity_DepartmentStore_4F_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_4F_Items

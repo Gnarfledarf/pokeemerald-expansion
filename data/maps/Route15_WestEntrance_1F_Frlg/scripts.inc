@@ -2,6 +2,7 @@ Route15_WestEntrance_1F_Frlg_MapScripts::
 	.byte 0
 
 Route15_WestEntrance_1F_EventScript_Guard::
+	setspeaker SP_NAME_GUARD
 	msgbox Route15_WestEntrance_1F_Text_OaksAideCameByHere, MSGBOX_NPC
 	end
 

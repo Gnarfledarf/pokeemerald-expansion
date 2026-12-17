@@ -7,10 +7,12 @@ ViridianForest_OnTransition::
 	end
 
 ViridianForest_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox ViridianForest_Text_FriendsItchingToBattle, MSGBOX_NPC
 	end
 
 ViridianForest_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox ViridianForest_Text_RanOutOfPokeBalls, MSGBOX_NPC
 	end
 
@@ -107,6 +109,7 @@ ViridianForest_EventScript_Charlie::
 
 ViridianForest_EventScript_Boy2::
 	faceplayer
+	setspeaker SP_NAME_BUG_CATCHER
 	goto_if_set FLAG_GOT_SILVER_POWDER_IN_VIRIDIAN_FOREST, ViridianForest_EventScript_Boy2_GotSilverPowder
 #ifdef FIRERED
 	check_if_species_caught SPECIES_BEEDRILL
@@ -134,6 +137,7 @@ ViridianForest_EventScript_Boy2_CaughtBeedrill::
 	waitfanfare
 	additem ITEM_SILVER_POWDER
 	msgbox ViridianForest_Text_SilverPowderAway
+	setspeaker SP_NAME_BUG_CATCHER
 	call EventScript_RestorePrevTextColor
 	setflag FLAG_GOT_SILVER_POWDER_IN_VIRIDIAN_FOREST
 	msgbox ViridianForest_Text_SilverPowder, MSGBOX_NPC
@@ -152,6 +156,7 @@ ViridianForest_EventScript_Boy2_CaughtButterfree::
 	waitfanfare
 	additem ITEM_SILVER_POWDER
 	msgbox ViridianForest_Text_SilverPowderAway
+	setspeaker SP_NAME_BUG_CATCHER
 	call EventScript_RestorePrevTextColor
 	setflag FLAG_GOT_SILVER_POWDER_IN_VIRIDIAN_FOREST
 	msgbox ViridianForest_Text_SilverPowder, MSGBOX_NPC

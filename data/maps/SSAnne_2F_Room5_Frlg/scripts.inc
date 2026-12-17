@@ -2,10 +2,12 @@ SSAnne_2F_Room5_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_2F_Room5_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox SSAnne_2F_Room5_Text_HaveYouGoneToSafariZone, MSGBOX_NPC
 	end
 
 SSAnne_2F_Room5_EventScript_LittleBoy::
+	setspeaker SP_NAME_BOY
 	msgbox SSAnne_2F_Room5_Text_WeThinkSafariZoneIsAwesome, MSGBOX_NPC
 	end
 

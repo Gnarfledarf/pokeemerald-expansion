@@ -7,6 +7,7 @@ VermilionCity_PokemonFanClub_Frlg_MapScripts::
 VermilionCity_PokemonFanClub_EventScript_Chairman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CHAIRMAN
 	goto_if_set FLAG_GOT_BIKE_VOUCHER, VermilionCity_PokemonFanClub_EventScript_AlreadyHeardStory
 	msgbox VermilionCity_PokemonFanClub_Text_DidYouComeToHearAboutMyMons, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, VermilionCity_PokemonFanClub_EventScript_ChairmanStory
@@ -24,12 +25,15 @@ VermilionCity_PokemonFanClub_EventScript_ChairmanStory::
 	checkitemspace ITEM_BIKE_VOUCHER
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_PokemonFanClub_EventScript_NoRoomForBikeVoucher
 	setflag FLAG_GOT_BIKE_VOUCHER
+	setspeaker SP_NAME_NONE
 	giveitem_msg VermilionCity_PokemonFanClub_Text_ReceivedBikeVoucherFromChairman, ITEM_BIKE_VOUCHER, 1, MUS_RG_OBTAIN_KEY_ITEM
+	setspeaker SP_NAME_CHAIRMAN
 	msgbox VermilionCity_PokemonFanClub_Text_ExplainBikeVoucher
 	release
 	end
 
 VermilionCity_PokemonFanClub_EventScript_NoRoomForBikeVoucher::
+	setspeaker SP_NAME_CHAIRMAN
 	msgbox VermilionCity_PokemonFanClub_Text_MakeRoomForThis
 	release
 	end
@@ -37,6 +41,7 @@ VermilionCity_PokemonFanClub_EventScript_NoRoomForBikeVoucher::
 VermilionCity_PokemonFanClub_EventScript_WorkerF::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_set FLAG_SYS_GAME_CLEAR, VermilionCity_PokemonFanClub_EventScript_WorkerFGameClear
 	msgbox VermilionCity_PokemonFanClub_Text_ChairmanVeryVocalAboutPokemon
 	release
@@ -51,6 +56,7 @@ VermilionCity_PokemonFanClub_EventScript_WorkerFGameClear::
 VermilionCity_PokemonFanClub_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_set SPOKE_TO_FAT_MAN_LAST, VermilionCity_PokemonFanClub_EventScript_WomanSpokeToFatMan
 	msgbox VermilionCity_PokemonFanClub_Text_AdoreMySeel
 	closemessage
@@ -72,6 +78,7 @@ VermilionCity_PokemonFanClub_EventScript_WomanSpokeToFatMan::
 VermilionCity_PokemonFanClub_EventScript_FatMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_set SPOKE_TO_WOMAN_LAST, VermilionCity_PokemonFanClub_EventScript_FatManSpokeToWoman
 	msgbox VermilionCity_PokemonFanClub_Text_AdmirePikachusTail
 	closemessage

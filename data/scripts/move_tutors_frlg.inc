@@ -1,6 +1,7 @@
 VictoryRoad_2F_EventScript_DoubleEdgeTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ACE_TRAINER
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_DOUBLE_EDGE, EventScript_DoubleEdgeTaught
 .endif
@@ -8,6 +9,7 @@ VictoryRoad_2F_EventScript_DoubleEdgeTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_DoubleEdgeDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_DoubleEdgeDeclined
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox Text_DoubleEdgeWhichMon
 	setvar VAR_0x8005, MOVE_DOUBLE_EDGE
 	call EventScript_ChooseMoveTutorMon
@@ -15,6 +17,7 @@ VictoryRoad_2F_EventScript_DoubleEdgeTutor::
 .if I_REUSABLE_TMS == FALSE
 	setflag FLAG_TUTOR_DOUBLE_EDGE
 .endif
+	setspeaker SP_NAME_ACE_TRAINER
 	goto EventScript_DoubleEdgeTaught
 	end
 
@@ -31,6 +34,7 @@ EventScript_DoubleEdgeTaught::
 RockTunnel_B1F_EventScript_RockSlideTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_YOUNGSTER
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_ROCK_SLIDE, EventScript_RockSlideTaught
 .endif
@@ -38,6 +42,7 @@ RockTunnel_B1F_EventScript_RockSlideTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_RockSlideDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_RockSlideDeclined
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox Text_RockSlideWhichMon
 	setvar VAR_0x8005, MOVE_ROCK_SLIDE
 	call EventScript_ChooseMoveTutorMon
@@ -49,11 +54,13 @@ RockTunnel_B1F_EventScript_RockSlideTutor::
 	end
 
 EventScript_RockSlideDeclined::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox Text_RockSlideDeclined
 	release
 	end
 
 EventScript_RockSlideTaught::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox Text_RockSlideTaught
 	release
 	end
@@ -61,6 +68,7 @@ EventScript_RockSlideTaught::
 MtEmber_Exterior_EventScript_ExplosionTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_HIKER
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_EXPLOSION, EventScript_ExplosionTaught
 .endif
@@ -68,6 +76,7 @@ MtEmber_Exterior_EventScript_ExplosionTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_ExplosionDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_ExplosionDeclined
+	setspeaker SP_NAME_HIKER
 	msgbox Text_ExplosionWhichMon
 	setvar VAR_0x8005, MOVE_EXPLOSION
 	call EventScript_ChooseMoveTutorMon
@@ -75,10 +84,12 @@ MtEmber_Exterior_EventScript_ExplosionTutor::
 .if I_REUSABLE_TMS == FALSE
 	setflag FLAG_TUTOR_EXPLOSION
 .endif
+	setspeaker SP_NAME_HIKER
 	goto EventScript_ExplosionTaught
 	end
 
 EventScript_ExplosionDeclined::
+	setspeaker SP_NAME_HIKER
 	msgbox Text_ExplosionDeclined
 	release
 	end
@@ -88,19 +99,23 @@ EventScript_ExplosionTaught::
 	release
 	end
 
+@ TODO: refactor Water Gun tutor script
 PewterCity_Museum_2F_EventScript_WaterGunTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CAMPER
 	goto_if_set FLAG_TUTOR_WATER_GUN, EventScript_WaterGunTutor_CheckPlayerHasFreshWater
 	move_tutor MOVE_WATER_GUN, Text_WaterGunTeach, Text_WaterGunWhichMon, EventScript_WaterGunDeclined, EventScript_WaterGunTaught, FLAG_TUTOR_WATER_GUN
 	end
 
 EventScript_WaterGunDeclined::
+	setspeaker SP_NAME_CAMPER
 	msgbox Text_WaterGunDeclined
 	release
 	end
 
 EventScript_WaterGunTaught::
+	setspeaker SP_NAME_CAMPER
 	msgbox Text_WaterGunTaught
 	release
 	end
@@ -114,11 +129,14 @@ EventScript_WaterGunTutor_CheckPlayerHasFreshWater::
 EventScript_WaterGunTutor_AskGiveWater::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CAMPER
 	msgbox Text_WaterGunTaught
 	msgbox PewterCity_Museum_1F_Text_WaterGunTutor_AskGiveFreshWater, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, WaterGunTutor_DontGiveWater
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_WaterGunTutor_GiveFreshWater
+	setspeaker SP_NAME_CAMPER
 	call EventScript_RestorePrevTextColor
 	goto EventScript_WaterGunTutor_TeachAgain
 
@@ -140,10 +158,12 @@ Route4_EventScript_MegaPunchTutor::
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_MEGA_PUNCH, EventScript_MegaPunchTaught
 .endif
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaPunchTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaPunchDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaPunchDeclined
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaPunchWhichMon
 	setvar VAR_0x8005, MOVE_MEGA_PUNCH
 	call EventScript_ChooseMoveTutorMon
@@ -155,11 +175,13 @@ Route4_EventScript_MegaPunchTutor::
 	end
 
 EventScript_MegaPunchDeclined::
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaPunchDeclined
 	release
 	end
 
 EventScript_MegaPunchTaught::
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaPunchTaught
 	release
 	end
@@ -170,10 +192,12 @@ Route4_EventScript_MegaKickTutor::
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_MEGA_KICK, EventScript_MegaKickTaught
 .endif
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaKickTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaKickDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_MegaKickDeclined
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaKickWhichMon
 	setvar VAR_0x8005, MOVE_MEGA_KICK
 	call EventScript_ChooseMoveTutorMon
@@ -185,11 +209,13 @@ Route4_EventScript_MegaKickTutor::
 	end
 
 EventScript_MegaKickDeclined::
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaKickDeclined
 	release
 	end
 
 EventScript_MegaKickTaught::
+	setspeaker SP_NAME_BLACK_BELT
 	msgbox Text_MegaKickTaught
 	release
 	end
@@ -197,6 +223,7 @@ EventScript_MegaKickTaught::
 EventScript_DreamEaterTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_DREAM_EATER, EventScript_DreamEaterTaught
 .endif
@@ -204,6 +231,7 @@ EventScript_DreamEaterTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_DreamEaterDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_DreamEaterDeclined
+	setspeaker SP_NAME_MAN
 	msgbox Text_DreamEaterWhichMon
 	setvar VAR_0x8005, MOVE_DREAM_EATER
 	call EventScript_ChooseMoveTutorMon
@@ -215,11 +243,13 @@ EventScript_DreamEaterTutor::
 	end
 
 EventScript_DreamEaterDeclined::
+	setspeaker SP_NAME_MAN
 	msgbox Text_DreamEaterDeclined
 	release
 	end
 
 EventScript_DreamEaterTaught::
+	setspeaker SP_NAME_MAN
 	msgbox Text_DreamEaterTaught
 	release
 	end
@@ -227,6 +257,7 @@ EventScript_DreamEaterTaught::
 EventScript_SoftboiledTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_SOFT_BOILED, EventScript_SoftboiledTaught
 .endif
@@ -234,6 +265,7 @@ EventScript_SoftboiledTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_SoftboiledDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_SoftboiledDeclined
+	setspeaker SP_NAME_OLD_MAN
 	msgbox Text_SoftboiledWhichMon
 	setvar VAR_0x8005, MOVE_SOFT_BOILED
 	call EventScript_ChooseMoveTutorMon
@@ -245,11 +277,13 @@ EventScript_SoftboiledTutor::
 	end
 
 EventScript_SoftboiledDeclined::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox Text_SoftboiledDeclined
 	release
 	end
 
 EventScript_SoftboiledTaught::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox Text_SoftboiledTaught
 	release
 	end
@@ -257,6 +291,7 @@ EventScript_SoftboiledTaught::
 FuchsiaCity_EventScript_SubstituteTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BUG_CATCHER
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_SUBSTITUTE, EventScript_SubstituteTaught
 .endif
@@ -264,6 +299,7 @@ FuchsiaCity_EventScript_SubstituteTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_SubstituteDeclined
+	setspeaker SP_NAME_BUG_CATCHER
 	msgbox Text_SubstituteWhichMon
 	setvar VAR_0x8005, MOVE_SUBSTITUTE
 	call EventScript_ChooseMoveTutorMon
@@ -275,6 +311,7 @@ FuchsiaCity_EventScript_SubstituteTutor::
 	end
 
 EventScript_SubstituteDeclined::
+	setspeaker SP_NAME_BUG_CATCHER
 	msgbox Text_SubstituteDeclined
 	release
 	end
@@ -317,13 +354,16 @@ EventScript_SwordsDanceTaught::
 PewterCity_Museum_1F_EventScript_SeismicTossTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_SEISMIC_TOSS, EventScript_SeismicTossTaught
 .endif
 	msgbox Text_SeismicTossTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_SeismicTossDeclined
+	setspeaker SP_NAME_NONE
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_SeismicTossDeclined
+	setspeaker SP_NAME_SCIENTIST
 	msgbox Text_SeismicTossWhichMon
 	setvar VAR_0x8005, MOVE_SEISMIC_TOSS
 	call EventScript_ChooseMoveTutorMon
@@ -335,11 +375,13 @@ PewterCity_Museum_1F_EventScript_SeismicTossTutor::
 	end
 
 EventScript_SeismicTossDeclined::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox Text_SeismicTossDeclined
 	release
 	end
 
 EventScript_SeismicTossTaught::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox Text_SeismicTossTaught
 	release
 	end
@@ -377,6 +419,7 @@ EventScript_CounterTaught::
 EventScript_MetronomeTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_METRONOME, EventScript_MetronomeTaught
 .endif
@@ -384,6 +427,7 @@ EventScript_MetronomeTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_MetronomeDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_MetronomeDeclined
+	setspeaker SP_NAME_SCIENTIST
 	msgbox Text_MetronomeWhichMon
 	setvar VAR_0x8005, MOVE_METRONOME
 	call EventScript_ChooseMoveTutorMon
@@ -395,23 +439,28 @@ EventScript_MetronomeTutor::
 	end
 
 EventScript_MetronomeDeclined::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox Text_MetronomeDeclined
 	release
 	end
 
 EventScript_MetronomeTaught::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox Text_MetronomeTaught
 	release
 	end
 
 EventScript_MimicTutor::
+	setspeaker SP_NAME_COPYCAT
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_MIMIC, EventScript_MimicTaught
 .endif
 	msgbox Text_MimicTeach, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_MimicDeclined
+	setspeaker SP_NAME_NONE
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_MimicDeclined
+	setspeaker SP_NAME_COPYCAT
 	msgbox Text_MimicWhichMon
 	setvar VAR_0x8005, MOVE_MIMIC
 	call EventScript_ChooseMoveTutorMon
@@ -426,6 +475,7 @@ EventScript_MimicTutor::
 	end
 
 EventScript_MimicDeclined::
+	setspeaker SP_NAME_COPYCAT
 	msgbox Text_MimicDeclined
 	release
 	end
@@ -438,16 +488,23 @@ EventScript_MimicTaught::
 	end
 
 EventScript_MimicTaughtMale::
+	setspeaker SP_NAME_PLAYER
 	msgbox Text_MimicTaughtMale
+	setspeaker SP_NAME_COPYCAT
+	msgbox Text_MimicTaughtYouBet
 	return
 
 EventScript_MimicTaughtFemale::
+	setspeaker SP_NAME_PLAYER
 	msgbox Text_MimicTaughtFemale
+	setspeaker SP_NAME_COPYCAT
+	msgbox Text_MimicTaughtYouBet
 	return
 
 FourIsland_House1_EventScript_BodySlamTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 .if I_REUSABLE_TMS == FALSE
 	goto_if_set FLAG_TUTOR_BODY_SLAM, EventScript_BodySlamTaught
 .endif
@@ -455,6 +512,7 @@ FourIsland_House1_EventScript_BodySlamTutor::
 	goto_if_eq VAR_RESULT, NO, EventScript_BodySlamDeclined
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, EventScript_BodySlamDeclined
+	setspeaker SP_NAME_MAN
 	msgbox Text_BodySlamWhichMon
 	setvar VAR_0x8005, MOVE_BODY_SLAM
 	call EventScript_ChooseMoveTutorMon
@@ -466,11 +524,13 @@ FourIsland_House1_EventScript_BodySlamTutor::
 	end
 
 EventScript_BodySlamDeclined::
+	setspeaker SP_NAME_MAN
 	msgbox Text_BodySlamDeclined
 	release
 	end
 
 EventScript_BodySlamTaught::
+	setspeaker SP_NAME_MAN
 	msgbox Text_BodySlamTaught
 	release
 	end
@@ -478,6 +538,7 @@ EventScript_BodySlamTaught::
 TwoIsland_CapeBrink_House_EventScript_StarterTutor::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_WOMAN
 	goto_if_set FLAG_LEARNED_ALL_MOVES_AT_CAPE_BRINK, CapeBrinkTutor_EventScript_TaughtAllMoves
 	goto_if_set FLAG_TEMP_2, CapeBrinkTutor_EventScript_MoveJustTaught
 	bufferleadmonspeciesname STR_VAR_1
@@ -491,8 +552,10 @@ TwoIsland_CapeBrink_House_EventScript_StarterTutor::
 	call_if_eq VAR_FACING, DIR_WEST, CapeBrinkTutor_EventScript_JumpInPlaceRight
 	msgbox Text_AllowMeToTeachMonUltimateMove, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CapeBrinkTutor_EventScript_DeclineMove
+	setspeaker SP_NAME_NONE
 	call EventScript_CanOnlyBeLearnedOnce
 	goto_if_eq VAR_RESULT, NO, CapeBrinkTutor_EventScript_DeclineMove
+	setspeaker SP_NAME_OLD_WOMAN
 	msgbox Text_LetMeConferUltimateMove
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -511,6 +574,7 @@ CapeBrinkTutor_EventScript_TaughtAllMoves::
 CapeBrinkTutor_EventScript_TaughtMove::
 	copyvar VAR_0x8005, VAR_0x8009
 	specialvar VAR_RESULT, HasLearnedAllMovesFromCapeBrinkTutor
+	setspeaker SP_NAME_OLD_WOMAN
 	goto_if_eq VAR_RESULT, TRUE, CapeBrinkTutor_EventScript_LearnedAllMoves
 	msgbox Text_TaughtMove
 	setflag FLAG_TEMP_2
@@ -550,6 +614,7 @@ CapeBrinkTutor_EventScript_JumpInPlaceRight::
 	return
 
 CapeBrinkTutor_EventScript_DeclineMove::
+	setspeaker SP_NAME_OLD_WOMAN
 	msgbox Text_YouRejectIt
 	release
 	end
@@ -566,6 +631,7 @@ EventScript_ChooseMoveTutorMon::
 	return
 
 EventScript_CanOnlyBeLearnedOnce::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special DisableMsgBoxWalkaway
 	signmsg

@@ -4,6 +4,7 @@ PalletTown_PlayersHouse_1F_Frlg_MapScripts::
 PalletTown_PlayersHouse_1F_EventScript_Mom::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MOM
 	goto_if_set FLAG_BEAT_RIVAL_IN_OAKS_LAB, PalletTown_PlayersHouse_1F_EventScript_MomHeal
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, PalletTown_PlayersHouse_1F_EventScript_MomOakLookingForYouMale
@@ -26,6 +27,7 @@ PalletTown_PlayersHouse_1F_EventScript_MomHeal::
 	msgbox PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
+	setspeaker SP_NAME_MOM
 	msgbox PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare
 	release
 	end
@@ -54,25 +56,25 @@ PalletTown_PlayersHouse_1F_EventScript_TVScreenFemale::
 	return
 
 PalletTown_PlayersHouse_1F_Text_AllBoysLeaveOakLookingForYou::
-	.string "Mom: …Right.\n"
+	.string "…Right.\n"
 	.string "All boys leave home someday.\l"
 	.string "It said so on TV.\p"
 	.string "Oh, yes. Prof. Oak, next door, was\n"
 	.string "looking for you.$"
 
 PalletTown_PlayersHouse_1F_Text_AllGirlsLeaveOakLookingForYou::
-	.string "Mom: …Right.\n"
+	.string "…Right.\n"
 	.string "All girls dream of traveling.\l"
 	.string "It said so on TV.\p"
 	.string "Oh, yes. Prof. Oak, next door, was\n"
 	.string "looking for you.$"
 
 PalletTown_PlayersHouse_1F_Text_YouShouldTakeQuickRest::
-	.string "Mom: {PLAYER}!\n"
+	.string "{FONT_FEMALE}{PLAYER}!\n"
 	.string "You should take a quick rest.$"
 
 PalletTown_PlayersHouse_1F_Text_LookingGreatTakeCare::
-	.string "Mom: Oh, good! You and your\n"
+	.string "Oh, good! You and your\n"
 	.string "Pokémon are looking great.\l"
 	.string "Take care now!$"
 

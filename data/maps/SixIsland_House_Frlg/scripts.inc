@@ -2,6 +2,7 @@ SixIsland_House_Frlg_MapScripts::
 	.byte 0
 
 SixIsland_House_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox SixIsland_House_Text_GoodPlaceForNatureAndHistory, MSGBOX_NPC
 	end
 

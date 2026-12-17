@@ -9,6 +9,7 @@ SilphCo_8F_OnLoad::
 SilphCo_8F_EventScript_WorkerM::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_8F_EventScript_WorkerMRocketsGone
 	msgbox SilphCo_8F_Text_WonderIfSilphIsFinished
 	release

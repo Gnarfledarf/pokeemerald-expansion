@@ -2,6 +2,7 @@ CeladonCity_DepartmentStore_1F_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_DepartmentStore_1F_EventScript_Receptionist::
+	setspeaker SP_NAME_RECEPTIONIST
 	msgbox CeladonCity_DepartmentStore_1F_Text_WelcomeToDeptStore, MSGBOX_NPC
 	end
 

@@ -174,6 +174,7 @@ MoveTutor_EventScript_OpenBox::
 	return
 
 MoveTutor_EventScript_CanOnlyBeLearnedOnce::
+	setspeaker SP_NAME_NONE
 	msgbox MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce, MSGBOX_YESNO
 	return
 

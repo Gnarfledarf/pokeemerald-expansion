@@ -2,24 +2,29 @@ OneIsland_KindleRoad_EmberSpa_Frlg_MapScripts::
 	.byte 0
 
 OneIsland_KindleRoad_EmberSpa_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_WaterWarmsMeToCore, MSGBOX_NPC
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_BaldingMan1::
+	setspeaker SP_NAME_MAN
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_EnjoyBowlOfChowder, MSGBOX_NPC
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_BaldingMan2::
+	setspeaker SP_NAME_MAN
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_HotSpringIsTherapeutic, MSGBOX_NPC
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_OldWoman::
+	setspeaker SP_NAME_OLD_WOMAN
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_SeeHowSmoothMySkinIs, MSGBOX_NPC
 	end
 
 OneIsland_KindleRoad_EmberSpa_EventScript_BlackBelt::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BLACK_BELT
 	famechecker FAMECHECKER_BRUNO, 3
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_BrunoVisitsSpaOnOccasion
 	release
@@ -28,10 +33,13 @@ OneIsland_KindleRoad_EmberSpa_EventScript_BlackBelt::
 OneIsland_KindleRoad_EmberSpa_EventScript_RockSmashMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 	goto_if_set FLAG_GOT_HM06, OneIsland_KindleRoad_EmberSpa_EventScript_AlreadyGotHM06
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa
+	setspeaker SP_NAME_NONE
 	giveitem ITEM_HM06
 	setflag FLAG_GOT_HM06
+	setspeaker SP_NAME_OLD_MAN
 	msgbox OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06
 	release
 	end

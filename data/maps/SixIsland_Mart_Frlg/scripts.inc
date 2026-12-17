@@ -4,6 +4,7 @@ SixIsland_Mart_Frlg_MapScripts::
 SixIsland_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart SixIsland_Mart_Items
@@ -26,6 +27,7 @@ SixIsland_Mart_Items::
 	end
 
 SixIsland_Mart_EventScript_Picnicker::
+	setspeaker SP_NAME_PICNICKER
 	msgbox SixIsland_Mart_Text_ShouldBuyMailAndWriteLetter, MSGBOX_NPC
 	end
 

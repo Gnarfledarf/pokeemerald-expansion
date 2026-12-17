@@ -60,6 +60,7 @@ TwoIsland_EventScript_SetShopExpanded3::
 TwoIsland_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND, 4, TwoIsland_EventScript_ClerkShopExpanded3
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND, 3, TwoIsland_EventScript_ClerkShopExpanded2
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND, 2, TwoIsland_EventScript_ClerkShopExpanded1
@@ -99,6 +100,7 @@ TwoIsland_EventScript_ClerkShopInitial::
 	end
 
 TwoIsland_EventScript_ClerkShopSkipIntro::
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	goto_if_eq VAR_MAP_SCENE_TWO_ISLAND, 4, TwoIsland_EventScript_ShopExpanded3
@@ -108,6 +110,7 @@ TwoIsland_EventScript_ClerkShopSkipIntro::
 	end
 
 TwoIsland_EventScript_ShopInitial::
+	setspeaker SP_NAME_CLERK
 	pokemart TwoIsland_Items_ShopInitial
 	msgbox gText_PleaseComeAgain
 	release
@@ -122,6 +125,7 @@ TwoIsland_Items_ShopInitial::
 	end
 
 TwoIsland_EventScript_ShopExpanded1::
+	setspeaker SP_NAME_CLERK
 	pokemart TwoIsland_Items_ShopExpanded1
 	msgbox gText_PleaseComeAgain
 	release
@@ -138,6 +142,7 @@ TwoIsland_Items_ShopExpanded1::
 	end
 
 TwoIsland_EventScript_ShopExpanded2::
+	setspeaker SP_NAME_CLERK
 	pokemart TwoIsland_Items_ShopExpanded2
 	msgbox gText_PleaseComeAgain
 	release
@@ -156,6 +161,7 @@ TwoIsland_Items_ShopExpanded2::
 	end
 
 TwoIsland_EventScript_ShopExpanded3::
+	setspeaker SP_NAME_CLERK
 	pokemart TwoIsland_Items_ShopExpanded3
 	msgbox gText_PleaseComeAgain
 	release
@@ -176,30 +182,36 @@ TwoIsland_Items_ShopExpanded3::
 	end
 
 TwoIsland_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox TwoIsland_Text_FellowMovedFromCeladonCity, MSGBOX_NPC
 	end
 
 TwoIsland_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox TwoIsland_Text_ShopkeepersBrotherWorksGameCorner, MSGBOX_NPC
 	end
 
 TwoIsland_EventScript_Beauty::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BEAUTY
 	famechecker FAMECHECKER_BRUNO, 4
 	msgbox TwoIsland_Text_BrunoCameToIslandWhileBack
 	release
 	end
 
 TwoIsland_EventScript_SuperNerd::
+	setspeaker SP_NAME_SUPER_NERD
 	msgbox TwoIsland_Text_BuyRareItemsHere, MSGBOX_NPC
 	end
 
 TwoIsland_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox TwoIsland_Text_OldWomanLivesOutOnCape, MSGBOX_NPC
 	end
 
 TwoIsland_EventScript_LittleBoy::
+	setspeaker SP_NAME_BOY
 	msgbox TwoIsland_Text_HaveYouTriedJumpingGame, MSGBOX_NPC
 	end
 

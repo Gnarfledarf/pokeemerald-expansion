@@ -8,6 +8,7 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "field_effect.h"
+#include "field_name_box.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "international_string_util.h"
@@ -1077,6 +1078,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
         {
         case ACTION_NEW_GAME:
         default:
+            gNameboxTileNum = 0x110;
             if (IS_FRLG)
             {
                 DestroyTask(taskId);

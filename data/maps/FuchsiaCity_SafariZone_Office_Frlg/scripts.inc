@@ -2,18 +2,22 @@ FuchsiaCity_SafariZone_Office_Frlg_MapScripts::
 	.byte 0
 
 FuchsiaCity_SafariZone_Office_EventScript_Worker1::
+	setspeaker SP_NAME_MAN
 	msgbox FuchsiaCity_SafariZone_Office_Text_NicknamedWardenSlowpoke, MSGBOX_NPC
 	end
 
 FuchsiaCity_SafariZone_Office_EventScript_Worker2::
+	setspeaker SP_NAME_MAN
 	msgbox FuchsiaCity_SafariZone_Office_Text_WardenIsVeryKnowledgeable, MSGBOX_NPC
 	end
 
 FuchsiaCity_SafariZone_Office_EventScript_Worker3::
+	setspeaker SP_NAME_MAN
 	msgbox FuchsiaCity_SafariZone_Office_Text_CouldntUnderstandWarden, MSGBOX_NPC
 	end
 
 FuchsiaCity_SafariZone_Office_EventScript_Worker4::
+	setspeaker SP_NAME_MAN
 	msgbox FuchsiaCity_SafariZone_Office_Text_PrizeInSafariZone, MSGBOX_NPC
 	end
 

@@ -9,6 +9,7 @@ SilphCo_10F_OnLoad::
 SilphCo_10F_EventScript_WorkerF::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_10F_EventScript_WorkerFRocketsGone
 	msgbox SilphCo_10F_Text_WaaaImScared
 	release

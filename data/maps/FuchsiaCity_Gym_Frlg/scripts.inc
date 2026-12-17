@@ -2,6 +2,7 @@ FuchsiaCity_Gym_Frlg_MapScripts::
 	.byte 0
 
 FuchsiaCity_Gym_EventScript_Koga::
+	setspeaker SP_NAME_KOGA
 	famechecker FAMECHECKER_KOGA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_KOGA, FuchsiaCity_Gym_Text_KogaIntro, FuchsiaCity_Gym_Text_KogaDefeat, FuchsiaCity_Gym_EventScript_DefeatedKoga, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM06_FROM_KOGA, FuchsiaCity_Gym_EventScript_GiveTM06
@@ -10,6 +11,7 @@ FuchsiaCity_Gym_EventScript_Koga::
 	end
 
 FuchsiaCity_Gym_EventScript_DefeatedKoga::
+	setspeaker SP_NAME_KOGA
 	famechecker FAMECHECKER_KOGA, 1
 	clearflag FLAG_HIDE_FAME_CHECKER_KOGA_JOURNAL
 	setflag FLAG_DEFEATED_KOGA
@@ -20,11 +22,14 @@ FuchsiaCity_Gym_EventScript_DefeatedKoga::
 	end
 
 FuchsiaCity_Gym_EventScript_GiveTM06::
+	setspeaker SP_NAME_KOGA
 	msgbox FuchsiaCity_Gym_Text_KogaExplainSoulBadge
 	checkitemspace ITEM_TM06
 	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_Gym_EventScript_NoRoomForTM06
+	setspeaker SP_NAME_NONE
 	giveitem_msg FuchsiaCity_Gym_Text_ReceivedTM06FromKoga, ITEM_TM06
 	setflag FLAG_GOT_TM06_FROM_KOGA
+	setspeaker SP_NAME_KOGA
 	msgbox FuchsiaCity_Gym_Text_KogaExplainTM06
 	release
 	end
@@ -68,6 +73,7 @@ FuchsiaCity_Gym_EventScript_Nate::
 FuchsiaCity_Gym_EventScript_GymGuy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GYM_GUIDE
 	goto_if_set FLAG_DEFEATED_KOGA, FuchsiaCity_Gym_EventScript_GymGuyPostVictory
 	msgbox FuchsiaCity_Gym_Text_GymGuyAdvice
 	release
@@ -91,7 +97,7 @@ FuchsiaCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 FuchsiaCity_Gym_Text_KogaIntro::
-	.string "Koga: Fwahahaha!\p"
+	.string "Fwahahaha!\p"
 	.string "A mere child like you dares to\n"
 	.string "challenge me?\p"
 	.string "The very idea makes me shiver\n"

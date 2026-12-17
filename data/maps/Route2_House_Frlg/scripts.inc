@@ -2,15 +2,18 @@ Route2_House_Frlg_MapScripts::
 	.byte 0
 
 Route2_House_EventScript_Scientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox Route2_House_Text_FaintedMonsCanUseFieldMoves, MSGBOX_NPC
 	end
 
 Route2_House_EventScript_Reyley::
 	lock
 	faceplayer
+	setspeaker SP_NAME_REYLEY
 	setvar VAR_0x8008, INGAME_TRADE_MR_MIME
 	call EventScript_GetInGameTradeSpeciesInfo
 	goto_if_set FLAG_DID_MIMIEN_TRADE, Route2_House_EventScript_AlreadyTraded
+	setspeaker SP_NAME_REYLEY
 	msgbox Trade_Text_LookingForMonWannaTradeForMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route2_House_EventScript_DeclineTrade
 	call EventScript_ChooseMonForInGameTrade
@@ -18,23 +21,27 @@ Route2_House_EventScript_Reyley::
 	call EventScript_GetInGameTradeSpecies
 	goto_if_ne VAR_RESULT, VAR_0x8009, Route2_House_EventScript_NotRequestedMon
 	call EventScript_DoInGameTrade
+	setspeaker SP_NAME_REYLEY
 	msgbox Trade_Text_HeyThanks
 	setflag FLAG_DID_MIMIEN_TRADE
 	release
 	end
 
 Route2_House_EventScript_DeclineTrade::
+	setspeaker SP_NAME_REYLEY
 	msgbox Trade_Text_AwwOhWell
 	release
 	end
 
 Route2_House_EventScript_NotRequestedMon::
+	setspeaker SP_NAME_REYLEY
 	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox Trade_Text_WhatThatsNoMon
 	release
 	end
 
 Route2_House_EventScript_AlreadyTraded::
+	setspeaker SP_NAME_REYLEY
 	msgbox Trade_Text_IsntMyOldMonGreat
 	release
 	end
@@ -42,6 +49,6 @@ Route2_House_EventScript_AlreadyTraded::
 Route2_House_Text_FaintedMonsCanUseFieldMoves::
 	.string "A fainted Pokémon just has no\n"
 	.string "energy left to battle.\p"
-	.string "It can still use moves like CUT\n"
+	.string "It can still use moves like Cut\n"
 	.string "outside of battle.$"
 

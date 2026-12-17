@@ -15,10 +15,12 @@ FiveIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FiveIsland_PokemonCenter_1F_EventScript_Chef::
+	setspeaker SP_NAME_CHEF
 	msgbox FiveIsland_PokemonCenter_1F_Text_OnMyWayToPrepareMeal, MSGBOX_NPC
 	end
 
 FiveIsland_PokemonCenter_1F_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox FiveIsland_PokemonCenter_1F_Text_YoureOnQuestToCatchEveryMon, MSGBOX_NPC
 	end
 

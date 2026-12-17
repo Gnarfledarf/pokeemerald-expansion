@@ -9,6 +9,7 @@ FourIsland_LoreleisHouse_OnTransition::
 FourIsland_LoreleisHouse_EventScript_Lorelei::
 	lock
 	faceplayer
+	setspeaker SP_NAME_LORELEI
 	goto_if_set FLAG_TALKED_TO_LORELEI_AFTER_WAREHOUSE, FourIsland_LoreleisHouse_EventScript_Lorelei3
 	goto_if_set FLAG_DEFEATED_ROCKETS_IN_WAREHOUSE, FourIsland_LoreleisHouse_EventScript_Lorelei2
 	msgbox FourIsland_LoreleisHouse_Text_IfAnythingWereToHappenToIsland
@@ -33,7 +34,7 @@ FourIsland_LoreleisHouse_EventScript_Doll::
 	end
 
 FourIsland_LoreleisHouse_Text_IfAnythingWereToHappenToIsland::
-	.string "Lorelei: There's something weighing\n"
+	.string "There's something weighing\n"
 	.string "heavily on my mind.\p"
 	.string "If anything were to happen on\n"
 	.string "the island where I was born…\p"
@@ -43,7 +44,7 @@ FourIsland_LoreleisHouse_Text_IfAnythingWereToHappenToIsland::
 	.string "irresponsible to my home…$"
 
 FourIsland_LoreleisHouse_Text_IllReturnToLeagueInShortWhile::
-	.string "Lorelei: So, you managed to solve\n"
+	.string "So, you managed to solve\n"
 	.string "all the problems here?\p"
 	.string "That's wonderful.\p"
 	.string "That means there isn't any reason\n"

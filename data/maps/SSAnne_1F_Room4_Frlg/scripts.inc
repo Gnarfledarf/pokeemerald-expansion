@@ -4,6 +4,7 @@ SSAnne_1F_Room4_Frlg_MapScripts::
 SSAnne_1F_Room4_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, SSAnne_1F_Room4_EventScript_WomanPlayerMale
 	msgbox SSAnne_1F_Room4_Text_WaitressCherryPiePlease

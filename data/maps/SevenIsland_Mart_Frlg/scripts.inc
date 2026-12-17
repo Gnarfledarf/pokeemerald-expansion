@@ -4,6 +4,7 @@ SevenIsland_Mart_Frlg_MapScripts::
 SevenIsland_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart SevenIsland_Mart_Items
@@ -27,14 +28,17 @@ SevenIsland_Mart_Items::
 	end
 
 SevenIsland_Mart_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox SevenIsland_Mart_Text_MonHavePersonalitiesOfTheirOwn, MSGBOX_NPC
 	end
 
 SevenIsland_Mart_EventScript_Hiker::
+	setspeaker SP_NAME_HIKER
 	msgbox SevenIsland_Mart_Text_PreparationsCompleteForRuins, MSGBOX_NPC
 	end
 
 SevenIsland_Mart_EventScript_Fisher::
+	setspeaker SP_NAME_FISHERMAN
 	msgbox SevenIsland_Mart_Text_NeedToFishOnSevenIsland, MSGBOX_NPC
 	end
 

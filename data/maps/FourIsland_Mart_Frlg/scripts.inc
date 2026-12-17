@@ -4,6 +4,7 @@ FourIsland_Mart_Frlg_MapScripts::
 FourIsland_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart FourIsland_Mart_Items
@@ -26,6 +27,7 @@ FourIsland_Mart_Items::
 	end
 
 FourIsland_Mart_EventScript_Camper::
+	setspeaker SP_NAME_CAMPER
 	msgbox FourIsland_Mart_Text_IcefallCaveIsFrigid, MSGBOX_NPC
 	end
 

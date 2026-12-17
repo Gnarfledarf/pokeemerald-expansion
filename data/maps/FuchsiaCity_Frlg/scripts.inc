@@ -9,32 +9,37 @@ FuchsiaCity_OnTransition::
 	end
 
 FuchsiaCity_EventScript_SetOmanyteGfx::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OMANYTE
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SPECIES(OMANYTE)
 	return
 
 FuchsiaCity_EventScript_SetKabutoGfx::
-	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_KABUTO
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SPECIES(KABUTO)
 	return
 
 FuchsiaCity_EventScript_LittleBoy::
+	setspeaker SP_NAME_BOY
 	msgbox FuchsiaCity_Text_DidYouTrySafariGame, MSGBOX_NPC
 	end
 
 FuchsiaCity_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox FuchsiaCity_Text_SafariZoneZooInFront, MSGBOX_NPC
 	end
 
 FuchsiaCity_EventScript_Erik::
+	setspeaker SP_NAME_ERIK
 	msgbox FuchsiaCity_Text_WheresSara, MSGBOX_NPC
 	end
 
 FuchsiaCity_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox FuchsiaCity_Text_ItemBallInThere, MSGBOX_NPC
 	end
 
 FuchsiaCity_EventScript_Lass::
 	lock
 	faceplayer
+	setspeaker SP_NAME_JANINE
 	famechecker FAMECHECKER_KOGA, 3
 	msgbox FuchsiaCity_Text_MyFatherIsGymLeader
 	release
@@ -150,7 +155,7 @@ FuchsiaCity_Text_SafariZoneZooInFront::
 	.string "catching Pokémon.$"
 
 FuchsiaCity_Text_WheresSara::
-	.string "Erik: Where's Sara?\n"
+	.string "Where's Sara?\n"
 	.string "I said I'd meet her here.$"
 
 FuchsiaCity_Text_ItemBallInThere::

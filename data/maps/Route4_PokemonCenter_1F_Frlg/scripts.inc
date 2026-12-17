@@ -11,11 +11,13 @@ Route4_PokemonCenter_1F_OnTransition::
 	end
 
 Route4_PokemonCenter_1F_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox Route4_PokemonCenter_1F_Text_CanHaveSixMonsWithYou, MSGBOX_NPC
 	end
 
 Route4_PokemonCenter_1F_EventScript_Gentleman::
 	lock
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox Route4_PokemonCenter_1F_Text_TeamRocketAttacksCerulean
 	release
 	end
@@ -23,6 +25,7 @@ Route4_PokemonCenter_1F_EventScript_Gentleman::
 Route4_PokemonCenter_1F_EventScript_MagikarpSalesman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SALESMAN
 	goto_if_set FLAG_BOUGHT_MAGIKARP, Route4_PokemonCenter_1F_EventScript_AlreadyBoughtMagikarp
 	showmoneybox 0, 0
 	checkplayergender
@@ -44,6 +47,7 @@ Route4_PokemonCenter_1F_EventScript_TryBuyMagikarp::
 	goto_if_eq VAR_RESULT, NO, Route4_PokemonCenter_1F_EventScript_DeclineMagikarp
 	checkmoney MAGIKARP_PRICE
 	goto_if_eq VAR_RESULT, FALSE, Route4_PokemonCenter_1F_EventScript_NotEnoughMoney
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	setvar VAR_TEMP_1, SPECIES_MAGIKARP
 	givemon SPECIES_MAGIKARP, 5
@@ -137,6 +141,7 @@ Route4_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 Route4_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC, MSGBOX_NPC
 	end
 
@@ -159,14 +164,14 @@ Route4_PokemonCenter_1F_Text_TeamRocketAttacksCerulean::
 	.string "Rocket being in the news.$"
 
 Route4_PokemonCenter_1F_Text_LaddieBuyMagikarpForJust500::
-	.string "Man: Hello there, laddie!\n"
+	.string "Hello there, laddie!\n"
 	.string "Have I got a deal just for you!\p"
 	.string "I'll let you have a secret Pokémon\n"
 	.string "- a Magikarp - for just ¥500!\p"
 	.string "So, you'll buy it, am I right?$"
 
 Route4_PokemonCenter_1F_Text_SweetieBuyMagikarpForJust500::
-	.string "Man: Hello there, sweetie pie!\n"
+	.string "Hello there, sweetie pie!\n"
 	.string "Have I got a deal just for you!\p"
 	.string "I'll let you have a secret Pokémon\n"
 	.string "- a Magikarp - for just ¥500!\p"
@@ -188,7 +193,7 @@ Route4_PokemonCenter_1F_Text_YoullNeedMoreMoney::
 	.string "You'll need more money than that!$"
 
 Route4_PokemonCenter_1F_Text_IDontGiveRefunds::
-	.string "Man: Well, I don't give refunds.\n"
+	.string "Well, I don't give refunds.\n"
 	.string "You knew what you were getting!$"
 
 Route4_PokemonCenter_1F_Text_ShouldStoreMonsUsingPC::

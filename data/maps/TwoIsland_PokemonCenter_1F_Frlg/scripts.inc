@@ -15,10 +15,12 @@ TwoIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 TwoIsland_PokemonCenter_1F_EventScript_GBAKid::
+	setspeaker SP_NAME_BOY
 	msgbox TwoIsland_PokemonCenter_1F_Text_HaveYouVisitedGameCorner, MSGBOX_NPC
 	end
 
 TwoIsland_PokemonCenter_1F_EventScript_BugCatcher::
+	setspeaker SP_NAME_BUG_CATCHER
 	msgbox TwoIsland_PokemonCenter_1F_Text_OldLadyLivesOutOnCape, MSGBOX_NPC
 	end
 

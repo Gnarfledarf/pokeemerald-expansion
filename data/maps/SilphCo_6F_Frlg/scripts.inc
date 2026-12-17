@@ -9,6 +9,7 @@ SilphCo_6F_OnLoad::
 SilphCo_6F_EventScript_WorkerM2::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_6F_EventScript_WorkerM2RocketsGone
 	msgbox SilphCo_6F_Text_TargetedSilphForOurMonProducts
 	release
@@ -22,6 +23,7 @@ SilphCo_6F_EventScript_WorkerM2RocketsGone::
 SilphCo_6F_EventScript_WorkerM3::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_6F_EventScript_WorkerM3RocketsGone
 	msgbox SilphCo_6F_Text_RocketsTookOverBuilding
 	release
@@ -35,6 +37,7 @@ SilphCo_6F_EventScript_WorkerM3RocketsGone::
 SilphCo_6F_EventScript_WorkerM1::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_6F_EventScript_WorkerM1RocketsGone
 	msgbox SilphCo_6F_Text_HelpMePlease
 	release
@@ -48,6 +51,7 @@ SilphCo_6F_EventScript_WorkerM1RocketsGone::
 SilphCo_6F_EventScript_WorkerF1::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_6F_EventScript_WorkerF1RocketsGone
 	msgbox SilphCo_6F_Text_ThatManIsSuchACoward
 	release
@@ -61,6 +65,7 @@ SilphCo_6F_EventScript_WorkerF1RocketsGone::
 SilphCo_6F_EventScript_WorkerF2::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_6F_EventScript_WorkerF2RocketsGone
 	msgbox SilphCo_6F_Text_RocketsTryingToConquerWorld
 	release

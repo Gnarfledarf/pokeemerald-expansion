@@ -7,20 +7,24 @@ PokemonTower_1F_OnTransition::
 	end
 
 PokemonTower_1F_EventScript_Channeler::
+	setspeaker SP_NAME_CHANNELER
 	msgbox PokemonTower_1F_Text_SenseSpiritsUpToMischief, MSGBOX_NPC
 	end
 
 PokemonTower_1F_EventScript_Woman1::
+	setspeaker SP_NAME_WOMAN
 	msgbox PokemonTower_1F_Text_GrowlitheWhyDidYouDie, MSGBOX_NPC
 	end
 
 PokemonTower_1F_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox PokemonTower_1F_Text_CameToPrayForDepartedClefairy, MSGBOX_NPC
 	end
 
 PokemonTower_1F_EventScript_Woman2::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, PokemonTower_1F_EventScript_Woman2MalePlayer
 	msgbox PokemonTower_1F_Text_ComeToPayRespectsGirl
@@ -33,6 +37,7 @@ PokemonTower_1F_EventScript_Woman2MalePlayer::
 	end
 
 PokemonTower_1F_EventScript_WorkerF::
+	setspeaker SP_NAME_RECEPTIONIST
 	msgbox PokemonTower_1F_Text_ErectedInMemoryOfDeadMons, MSGBOX_NPC
 	end
 

@@ -34,6 +34,7 @@ CeruleanCity_EventScript_RivalTriggerRight::
 	end
 
 CeruleanCity_EventScript_Rival::
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	setvar VAR_MAP_SCENE_ROUTE22, 2
 	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
@@ -46,16 +47,20 @@ CeruleanCity_EventScript_Rival::
 	call_if_eq VAR_STARTER_MON, 1, CeruleanCity_EventScript_RivalBulbasaur
 	call_if_eq VAR_STARTER_MON, 0, CeruleanCity_EventScript_RivalCharmander
 	famechecker FAMECHECKER_BILL, 0
+	setspeaker SP_NAME_RIVAL
 	msgbox CeruleanCity_Text_RivalPostBattle
 	closemessage
 	playbgm MUS_RG_RIVAL_EXIT, 0
 	call_if_eq VAR_TEMP_1, 0, CeruleanCity_EventScript_RivalStartExit
 	call_if_eq VAR_TEMP_1, 1, CeruleanCity_EventScript_RivalStartExit
 	call_if_eq VAR_TEMP_1, 2, CeruleanCity_EventScript_RivalStartExitRight
+	setspeaker SP_NAME_RIVAL
 	msgbox CeruleanCity_Text_OhRightLittlePresentAsFavor
 	setvar VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1
 	setflag FLAG_GOT_FAME_CHECKER
+	setspeaker SP_NAME_NONE
 	giveitem ITEM_FAME_CHECKER
+	setspeaker SP_NAME_RIVAL
 	msgbox CeruleanCity_Text_ExplainFameCheckerSmellYa
 	closemessage
 	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalExit
@@ -106,6 +111,7 @@ CeruleanCity_Movement_PlayerWatchRivalExitRight::
 	step_end
 
 CeruleanCity_Movement_RivalEnter::
+	walk_down
 	walk_down
 	walk_down
 	walk_down
@@ -163,6 +169,7 @@ CeruleanCity_Movement_RivalExit::
 CeruleanCity_EventScript_Grunt::
 	lock
 	faceplayer
+	setspeaker SP_NAME_TEAM_ROCKET
 	goto_if_defeated TRAINER_TEAM_ROCKET_GRUNT_5, CeruleanCity_EventScript_GruntDefeated
 	message CeruleanCity_Text_GruntIntro
 	waitmessage
@@ -174,10 +181,13 @@ CeruleanCity_EventScript_Grunt::
 	end
 
 CeruleanCity_EventScript_GruntDefeated::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeruleanCity_Text_OkayIllReturnStolenTM
 	checkitemspace ITEM_TM28
 	goto_if_eq VAR_RESULT, FALSE, CeruleanCity_EventScript_NoRoomForTM28
+	setspeaker SP_NAME_NONE
 	giveitem_msg CeruleanCity_Text_RecoveredTM28FromGrunt, ITEM_TM28
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeruleanCity_Text_BetterGetMovingBye
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -194,6 +204,7 @@ CeruleanCity_EventScript_GruntDefeated::
 	end
 
 CeruleanCity_EventScript_NoRoomForTM28::
+	setspeaker SP_NAME_TEAM_ROCKET
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox CeruleanCity_Text_MakeRoomForThisCantRun
 	release
@@ -231,6 +242,7 @@ CeruleanCity_EventScript_GruntTrigger::
 CeruleanCity_EventScript_Policeman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_POLICEMAN
 	msgbox CeruleanCity_Text_PeopleHereWereRobbed
 	closemessage
 	applymovement LOCALID_CERULEAN_POLICEMAN, Common_Movement_FaceOriginalDirection
@@ -241,6 +253,7 @@ CeruleanCity_EventScript_Policeman::
 CeruleanCity_EventScript_LittleBoy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BOY
 	goto_if_set FLAG_GOT_SS_TICKET, CeruleanCity_EventScript_LittleBoySlowbroMoved
 	msgbox CeruleanCity_Text_IfSlowbroWasntThereCouldCutTree
 	release
@@ -252,20 +265,24 @@ CeruleanCity_EventScript_LittleBoySlowbroMoved::
 	end
 
 CeruleanCity_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox CeruleanCity_Text_PokemonEncyclopediaAmusing, MSGBOX_NPC
 	end
 
 CeruleanCity_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox CeruleanCity_Text_TrainerLifeIsToughIsntIt, MSGBOX_NPC
 	end
 
 CeruleanCity_EventScript_CeruleanCaveGuard::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox CeruleanCity_Text_ThisIsCeruleanCave, MSGBOX_NPC
 	end
 
 CeruleanCity_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	msgbox CeruleanCity_Text_WantBrightRedBicycle
 	closemessage
 	applymovement LOCALID_CERULEAN_WOMAN, Common_Movement_FaceOriginalDirection
@@ -275,6 +292,7 @@ CeruleanCity_EventScript_Woman::
 
 CeruleanCity_EventScript_Lass::
 	lock
+	setspeaker SP_NAME_LASS
 	random 3
 	copyvar VAR_0x8008, VAR_RESULT
 	call_if_eq VAR_0x8008, 0, CeruleanCity_EventScript_SlowbroCommand1
@@ -365,6 +383,7 @@ CeruleanCity_EventScript_GymSign::
 CeruleanCity_EventScript_PolicemanBarricade1::
 	lock
 	faceplayer
+	setspeaker SP_NAME_POLICEMAN
 	msgbox CeruleanCity_Text_SorryNoOneCanLeaveTHisWay
 	closemessage
 	applymovement LOCALID_CERULEAN_POLICEMAN_BARRICADE_1, Common_Movement_FaceOriginalDirection
@@ -375,6 +394,7 @@ CeruleanCity_EventScript_PolicemanBarricade1::
 CeruleanCity_EventScript_PolicemanBarricade2::
 	lock
 	faceplayer
+	setspeaker SP_NAME_POLICEMAN
 	msgbox CeruleanCity_Text_SorryNoOneCanLeaveTHisWay
 	closemessage
 	applymovement LOCALID_CERULEAN_POLICEMAN_BARRICADE_2, Common_Movement_FaceOriginalDirection
@@ -385,6 +405,7 @@ CeruleanCity_EventScript_PolicemanBarricade2::
 CeruleanCity_EventScript_PolicemanBarricade3::
 	lock
 	faceplayer
+	setspeaker SP_NAME_POLICEMAN
 	msgbox CeruleanCity_Text_SorryNoOneCanLeaveTHisWay
 	closemessage
 	applymovement LOCALID_CERULEAN_POLICEMAN_BARRICADE_3, Common_Movement_FaceOriginalDirection
@@ -429,7 +450,7 @@ CeruleanCity_EventScript_Growlithe3::
 	end
 
 CeruleanCity_Text_RivalIntro::
-    .string "{RIVAL}: Yo! {PLAYER}!\p"
+    .string "Yo! {PLAYER}!\p"
     .string "You're still struggling along back\n"
     .string "here?\p"
     .string "I'm doing great! I caught a bunch\n"
@@ -443,7 +464,7 @@ CeruleanCity_Text_RivalDefeat::
     .string "You won already!$"
 
 CeruleanCity_Text_RivalPostBattle::
-    .string "{RIVAL}: Hey, guess what?\p"
+    .string "Hey, guess what?\p"
     .string "I went to Bill's and got him to\n"
     .string "show me his rare Pokémon.\p"
     .string "That added a lot of pages to my\n"

@@ -23,5 +23,6 @@ TrainerTower_EventScript_DoublesTrainer2::
 	end
 
 TrainerTower_EventScript_Owner::
+	setspeaker SP_NAME_TRAINER_TOWER_OWNER
 	call TrainerTower_EventScript_SpeakToOwner
 	end

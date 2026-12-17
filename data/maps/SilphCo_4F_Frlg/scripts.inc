@@ -10,6 +10,7 @@ SilphCo_4F_OnLoad::
 SilphCo_4F_EventScript_WorkerM::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_ge VAR_MAP_SCENE_SILPH_CO_11F, 1, SilphCo_4F_EventScript_WorkerMRocketsGone
 	msgbox SilphCo_4F_Text_CantYouSeeImHiding
 	release

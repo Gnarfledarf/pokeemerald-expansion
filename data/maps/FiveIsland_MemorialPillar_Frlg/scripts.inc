@@ -3,6 +3,7 @@ FiveIsland_MemorialPillar_Frlg_MapScripts::
 
 FiveIsland_MemorialPillar_EventScript_MemorialMan::
 	lock
+	setspeaker SP_NAME_MAN
 	goto_if_set FLAG_GOT_TM42_AT_MEMORIAL_PILLAR, FiveIsland_MemorialPillar_EventScript_AlreadyGotTM42
 	goto_if_set FLAG_NO_ROOM_FOR_TM42_AT_MEMORIAL_PILLAR, FiveIsland_MemorialPillar_EventScript_ReturnedForTM42
 	msgbox FiveIsland_MemorialPillar_Text_ScrubScrub
@@ -10,9 +11,11 @@ FiveIsland_MemorialPillar_EventScript_MemorialMan::
 	applymovement LOCALID_MEMORIAL_MAN, Common_Movement_FacePlayer
 	waitmovement 0
 	delay 45
+	setspeaker SP_NAME_MAN
 	msgbox FiveIsland_MemorialPillar_Text_YourMonsLookHealthy
 	applymovement LOCALID_MEMORIAL_MAN, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
+	setspeaker SP_NAME_MAN
 	msgbox FiveIsland_MemorialPillar_Text_ThisIsWhereIBuriedMyOnix
 	release
 	end
@@ -41,6 +44,7 @@ FiveIsland_MemorialPillar_EventScript_Memorial::
 	end
 
 FiveIsland_MemorialPillar_EventScript_AskPlaceLemonade::
+	setspeaker SP_NAME_NONE
 	msgbox FiveIsland_MemorialPillar_Text_LeaveAnotherLemonadeOffering, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, FiveIsland_MemorialPillar_EventScript_PlaceLemonade
 	releaseall
@@ -55,6 +59,7 @@ FiveIsland_MemorialPillar_EventScript_PlaceLemonade::
 	delay 45
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	setspeaker SP_NAME_MAN
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox FiveIsland_MemorialPillar_Text_ThankYouPleaseTakeThis
 	giveitem ITEM_TM42

@@ -2,6 +2,7 @@ SaffronCity_Gym_Frlg_MapScripts::
 	.byte 0
 
 SaffronCity_Gym_EventScript_Sabrina::
+	setspeaker SP_NAME_SABRINA
 	famechecker FAMECHECKER_SABRINA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_SABRINA, SaffronCity_Gym_Text_SabrinaIntro, SaffronCity_Gym_Text_SabrinaDefeat, SaffronCity_Gym_EventScript_DefeatedSabrina, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM04_FROM_SABRINA, SaffronCity_Gym_EventScript_GiveTM04
@@ -10,6 +11,7 @@ SaffronCity_Gym_EventScript_Sabrina::
 	end
 
 SaffronCity_Gym_EventScript_DefeatedSabrina::
+	setspeaker SP_NAME_SABRINA
 	famechecker FAMECHECKER_SABRINA, 2
 	famechecker FAMECHECKER_SABRINA, 3
 	clearflag FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS
@@ -24,8 +26,10 @@ SaffronCity_Gym_EventScript_GiveTM04::
 	msgbox SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis
 	checkitemspace ITEM_TM04
 	goto_if_eq VAR_RESULT, FALSE, SaffronCity_Gym_EventScript_NoRoomForTM04
+	setspeaker SP_NAME_NONE
 	giveitem_msg SaffronCity_Gym_Text_ReceivedTM04FromSabrina, ITEM_TM04
 	setflag FLAG_GOT_TM04_FROM_SABRINA
+	setspeaker SP_NAME_SABRINA
 	msgbox SaffronCity_Gym_Text_SabrinaPostBattle
 	release
 	end
@@ -74,6 +78,7 @@ SaffronCity_Gym_EventScript_Tasha::
 SaffronCity_Gym_EventScript_GymGuy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GYM_GUIDE
 	goto_if_set FLAG_DEFEATED_SABRINA, SaffronCity_Gym_EventScript_GymGuyPostVictory
 	msgbox SaffronCity_Gym_Text_GymGuyAdvice
 	release
@@ -209,7 +214,7 @@ SaffronCity_Gym_Text_CameronDefeat::
 	.string "Down and out!$"
 
 SaffronCity_Gym_Text_CameronPostBattle::
-	.string "There used to be two Pokémon GYMS\n"
+	.string "There used to be two Pokémon Gyms\n"
 	.string "in Saffron.\p"
 	.string "The Fighting Dojo next door lost\n"
 	.string "its Gym status, though.\p"

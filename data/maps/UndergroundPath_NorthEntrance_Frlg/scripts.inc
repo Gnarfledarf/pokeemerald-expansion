@@ -4,6 +4,7 @@ UndergroundPath_NorthEntrance_Frlg_MapScripts::
 UndergroundPath_NorthEntrance_EventScript_Saige::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SAIGE
 	setvar VAR_0x8008, INGAME_TRADE_NIDORAN
 	call EventScript_GetInGameTradeSpeciesInfo
 	goto_if_set FLAG_DID_MS_NIDO_TRADE, UndergroundPath_NorthEntrance_EventScript_AlreadyTraded
@@ -14,23 +15,27 @@ UndergroundPath_NorthEntrance_EventScript_Saige::
 	call EventScript_GetInGameTradeSpecies
 	goto_if_ne VAR_RESULT, VAR_0x8009, UndergroundPath_NorthEntrance_EventScript_NotRequestedMon
 	call EventScript_DoInGameTrade
+	setspeaker SP_NAME_SAIGE
 	msgbox Trade_Text_ThanksYoureAPal
 	setflag FLAG_DID_MS_NIDO_TRADE
 	release
 	end
 
 UndergroundPath_NorthEntrance_EventScript_DeclineTrade::
+	setspeaker SP_NAME_SAIGE
 	msgbox Trade_Text_ThatsTooBad
 	release
 	end
 
 UndergroundPath_NorthEntrance_EventScript_NotRequestedMon::
 	bufferspeciesname STR_VAR_1, VAR_0x8009
+	setspeaker SP_NAME_SAIGE
 	msgbox Trade_Text_ThisIsNoMon
 	release
 	end
 
 UndergroundPath_NorthEntrance_EventScript_AlreadyTraded::
+	setspeaker SP_NAME_SAIGE
 	msgbox Trade_Text_HowIsMyOldMon
 	release
 	end

@@ -73,6 +73,7 @@ TrainerTower_Lobby_EventScript_LostChallenge::
 	lock
 	faceplayer
 	applymovement LOCALID_PLAYER, TrainerTower_Lobby_Movement_FaceReceptionist
+	setspeaker SP_NAME_RECEPTIONIST
 	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox TrainerTower_Lobby_Text_TooBadComeBackTryAgain
 	goto TrainerTower_Lobby_EventScript_ExitChallenge
@@ -82,6 +83,7 @@ TrainerTower_Lobby_EventScript_ExitChallengeSpeakToReceptionist::
 	lock
 	faceplayer
 	applymovement LOCALID_PLAYER, TrainerTower_Lobby_Movement_FaceReceptionist
+	setspeaker SP_NAME_RECEPTIONIST
 	textcolor NPC_TEXT_COLOR_FEMALE
 	msgbox TrainerTower_Lobby_Text_MoveCounterHereWhenTrainersSwitch
 TrainerTower_Lobby_EventScript_ExitChallenge::
@@ -103,6 +105,7 @@ TrainerTower_Lobby_EventScript_Nurse::
 TrainerTower_Lobby_EventScript_Receptionist::
 	lock
 	faceplayer
+	setspeaker SP_NAME_RECEPTIONIST
 	ttower_getbeatchallenge
 	goto_if_eq VAR_RESULT, TRUE, TrainerTower_Lobby_EventScript_ThanksForCompeting
 	msgbox TrainerTower_Lobby_Text_GiveItYourBest
@@ -117,6 +120,7 @@ TrainerTower_Lobby_EventScript_ReceptionistEnd::
 TrainerTower_Lobby_EventScript_MartClerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart TrainerTower_Lobby_Mart_Items
@@ -212,10 +216,12 @@ TrainerTower_Lobby_EventScript_ShowRecords::
 	end
 
 TrainerTower_Lobby_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox TrainerTower_Lobby_Text_WonderWhatKindsOfTrainers, MSGBOX_NPC
 	end
 
 TrainerTower_Lobby_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox TrainerTower_Lobby_Text_StairsTougherThanAnyBattle, MSGBOX_NPC
 	end
 

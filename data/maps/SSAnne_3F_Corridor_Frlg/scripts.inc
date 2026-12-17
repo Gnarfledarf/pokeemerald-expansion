@@ -2,6 +2,7 @@ SSAnne_3F_Corridor_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_3F_Corridor_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox SSAnne_3F_Corridor_Text_CaptainTeachesCutToMons, MSGBOX_NPC
 	end
 

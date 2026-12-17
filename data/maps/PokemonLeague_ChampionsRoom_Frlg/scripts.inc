@@ -45,6 +45,7 @@ PokemonLeague_ChampionsRoom_OnFrame::
 
 PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	lockall
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	setflag FLAG_TEMP_2
 	applymovement LOCALID_PLAYER, PokemonLeague_ChampionsRoom_Movement_PlayerEnter
@@ -64,6 +65,7 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	msgbox PokemonLeague_ChampionsRoom_Text_PostBattle
 	playbgm MUS_RG_SLOW_PALLET, 0
 	addobject LOCALID_CHAMPIONS_ROOM_PROF_OAK
+	setspeaker SP_NAME_OAK
 	msgbox PokemonLeague_ChampionsRoom_Text_OakPlayer
 	closemessage
 	applymovement LOCALID_PLAYER, PokemonLeague_ChampionsRoom_Movement_PlayerWatchOakEnter
@@ -225,7 +227,7 @@ PokemonLeague_ChampionsRoom_Movement_RivalWatchOakEnter::
 	step_end
 
 PokemonLeague_ChampionsRoom_Text_Intro::
-	.string "{RIVAL}: Hey, {PLAYER}!\p"
+	.string "Hey, {PLAYER}!\p"
 	.string "I was looking forward to seeing\n"
 	.string "you, {PLAYER}.\p"
 	.string "My rival should be strong to keep\n"
@@ -243,7 +245,7 @@ PokemonLeague_ChampionsRoom_Text_Intro::
 	.string "the world!$"
 
 PokemonLeague_ChampionsRoom_Text_RematchIntro::
-	.string "{RIVAL}: Hey, {PLAYER}!\p"
+	.string "Hey, {PLAYER}!\p"
 	.string "You came back, {PLAYER}!\n"
 	.string "Hahah, that is so great!\p"
 	.string "My rival should be strong to keep\n"
@@ -290,10 +292,10 @@ PokemonLeague_ChampionsRoom_Text_PostBattle::
 	.string "Although I don't like to admit it…$"
 
 PokemonLeague_ChampionsRoom_Text_OakPlayer::
-	.string "Oak: {PLAYER}!$"
+	.string "{PLAYER}!$"
 
 PokemonLeague_ChampionsRoom_Text_OakCongratulations::
-	.string "Oak: So, you've won!\n"
+	.string "So, you've won!\n"
 	.string "Sincerely, congratulations!\p"
 	.string "You're the new Pokémon League\n"
 	.string "Champion!\p"
@@ -303,7 +305,7 @@ PokemonLeague_ChampionsRoom_Text_OakCongratulations::
 	.string "{PLAYER}, you have come of age!$"
 
 PokemonLeague_ChampionsRoom_Text_OakImDisappointedRival::
-	.string "Oak: {RIVAL}…\n"
+	.string "{RIVAL}…\n"
 	.string "I'm disappointed in you.\p"
 	.string "I came when I heard you'd beaten\n"
 	.string "the Elite Four.\p"
@@ -317,7 +319,7 @@ PokemonLeague_ChampionsRoom_Text_OakImDisappointedRival::
 	.string "become a Champ again!$"
 
 PokemonLeague_ChampionsRoom_Text_OakPlayerComeWithMe::
-	.string "Oak: {PLAYER}.\p"
+	.string "{PLAYER}.\p"
 	.string "You understand that your victory\n"
 	.string "was not just your own doing.\p"
 	.string "The bond you share with your\n"

@@ -2,6 +2,7 @@ UndergroundPath_EastEntrance_Frlg_MapScripts::
 	.byte 0
 
 UndergroundPath_EastEntrance_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox UndergroundPath_EastEntrance_Text_DoYouGoToCeladonDeptStore, MSGBOX_NPC
 	end
 

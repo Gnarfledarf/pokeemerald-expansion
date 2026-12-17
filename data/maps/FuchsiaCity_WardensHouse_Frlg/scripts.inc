@@ -4,6 +4,7 @@ FuchsiaCity_WardensHouse_Frlg_MapScripts::
 FuchsiaCity_WardensHouse_EventScript_Warden::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WARDEN
 	goto_if_set FLAG_GOT_HM04, FuchsiaCity_WardensHouse_EventScript_ExplainStrength
 	goto_if_set FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH, FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth
 	msgbox FuchsiaCity_WardensHouse_Text_HifFuffHefifoo, MSGBOX_YESNO
@@ -15,14 +16,17 @@ FuchsiaCity_WardensHouse_EventScript_Warden::
 FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_OBTAIN_TMHM
+	setspeaker SP_NAME_NONE
 	message FuchsiaCity_WardensHouse_Text_GaveGoldTeethToWarden
 	waitmessage
 	waitfanfare
 	msgbox FuchsiaCity_WardensHouse_Text_WardenPoppedInHisTeeth
+	setspeaker SP_NAME_WARDEN
 	call EventScript_RestorePrevTextColor
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, FuchsiaCity_WardensHouse_EventScript_WardenThanksMale
 	call_if_eq VAR_RESULT, FEMALE, FuchsiaCity_WardensHouse_EventScript_WardenThanksFemale
+	setspeaker SP_NAME_NONE
 	giveitem_msg FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden, ITEM_HM04
 	setflag FLAG_GOT_HM04
 	removeitem ITEM_GOLD_TEETH
@@ -59,7 +63,7 @@ FuchsiaCity_WardensHouse_EventScript_DisplaySign2::
 	end
 
 FuchsiaCity_WardensHouse_Text_HifFuffHefifoo::
-	.string "Warden: Hif fuff hefifoo!\p"
+	.string "Hif fuff hefifoo!\p"
 	.string "Ha lof ha feef ee hafahi ho.\n"
 	.string "Heff hee fwee!$"
 
@@ -79,7 +83,7 @@ FuchsiaCity_WardensHouse_Text_WardenPoppedInHisTeeth::
 	.string "The Warden popped in his teeth!$"
 
 FuchsiaCity_WardensHouse_Text_ThanksSonGiveYouSomething::
-	.string "Warden: Thanks, son!\n"
+	.string "Thanks, son!\n"
 	.string "You're a real lifesaver!\p"
 	.string "No one could understand a word\n"
 	.string "that I said, not a one!\p"
@@ -89,7 +93,7 @@ FuchsiaCity_WardensHouse_Text_ThanksSonGiveYouSomething::
 	.string "trouble.$"
 
 FuchsiaCity_WardensHouse_Text_ThanksLassieGiveYouSomething::
-	.string "Warden: Thank you, lassie!\n"
+	.string "Thank you, lassie!\n"
 	.string "You're a real lifesaver!\p"
 	.string "No one could understand a word\n"
 	.string "that I said, not a one!\p"
@@ -103,7 +107,7 @@ FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden::
 	.string "from the Warden.$"
 
 FuchsiaCity_WardensHouse_Text_ExplainStrength::
-	.string "Warden: Inside HM04 you'll find\n"
+	.string "Inside HM04 you'll find\n"
 	.string "Strength.\p"
 	.string "It lets Pokémon move boulders when\n"
 	.string "you're outside of battle.\p"

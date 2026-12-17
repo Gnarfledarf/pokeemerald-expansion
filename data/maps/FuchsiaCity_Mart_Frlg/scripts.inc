@@ -2,16 +2,19 @@ FuchsiaCity_Mart_Frlg_MapScripts::
 	.byte 0
 
 FuchsiaCity_Mart_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox FuchsiaCity_Mart_Text_DidYouTryXSpeed, MSGBOX_NPC
 	end
 
 FuchsiaCity_Mart_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox FuchsiaCity_Mart_Text_DontTheyHaveSafariZonePennants, MSGBOX_NPC
 	end
 
 FuchsiaCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart FuchsiaCity_Mart_Items

@@ -12,6 +12,7 @@ Route16_NorthEntrance_1F_EventScript_DisableNeedBikeTrigger::
 	return
 
 Route16_NorthEntrance_1F_EventScript_Guard::
+	setspeaker SP_NAME_GUARD
 	msgbox Route16_NorthEntrance_1F_Text_CyclingRoadIsDownhillCourse, MSGBOX_NPC
 	end
 
@@ -46,6 +47,7 @@ Route16_NorthEntrance_1F_EventScript_NeedBikeTriggerBottom::
 	end
 
 Route16_NorthEntrance_1F_EventScript_NeedBikeTrigger::
+	setspeaker SP_NAME_GUARD
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox Route16_NorthEntrance_1F_Text_ExcuseMeWaitUp
 	closemessage
@@ -110,6 +112,7 @@ Route16_NorthEntrance_1F_Movement_WalkRight::
 	step_end
 
 Route16_NorthEntrance_1F_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox Route16_NorthEntrance_1F_Text_HowdYouGetInGoodEffort, MSGBOX_NPC
 	end
 

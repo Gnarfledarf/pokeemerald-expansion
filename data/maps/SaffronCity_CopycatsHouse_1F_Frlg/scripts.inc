@@ -2,10 +2,12 @@ SaffronCity_CopycatsHouse_1F_Frlg_MapScripts::
 	.byte 0
 
 SaffronCity_CopycatsHouse_1F_EventScript_CopycatsMom::
+	setspeaker SP_NAME_WOMAN
 	msgbox SaffronCity_CopycatsHouse_1F_Text_DaughterIsSelfCentered, MSGBOX_NPC
 	end
 
 SaffronCity_CopycatsHouse_1F_EventScript_CopycatsDad::
+	setspeaker SP_NAME_MAN
 	msgbox SaffronCity_CopycatsHouse_1F_Text_DaughterLikesToMimicPeople, MSGBOX_NPC
 	end
 

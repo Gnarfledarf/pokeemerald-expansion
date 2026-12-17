@@ -3,6 +3,7 @@
 #include "data.h"
 #include "decompress.h"
 #include "event_scripts.h"
+#include "field_name_box.h"
 #include "gpu_regs.h"
 #include "malloc.h"
 #include "math_util.h"
@@ -769,6 +770,7 @@ static void Task_NewGameScene(u8 taskId)
     case 6:
         if (FreeTempTileDataBuffersIfPossible())
             return;
+        DestroyNamebox();
         ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
         FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 32, 32);
         CopyBgTilemapBufferToVram(1);
@@ -1161,6 +1163,7 @@ static void Task_OakSpeech_ThisWorld(u8 taskId)
 {
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
+        TrySpawnAndShowNamebox(gSpeakerName, NAME_BOX_BASE_TILE_NUM);
         OakSpeechPrintMessage(gOakSpeech_Text_ThisWorld, sOakSpeechResources->textSpeed, FALSE);
         gTasks[taskId].tTimer = 30;
         gTasks[taskId].func = Task_OakSpeech_ReleaseNidoranFFromPokeBall;
@@ -1218,6 +1221,7 @@ static void Task_OakSpeech_ReturnNidoranFToPokeBall(u8 taskId)
 
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
+        DestroyNamebox();
         ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
         spriteId = gTasks[taskId].tNidoranFSpriteId;
         gTasks[taskId].tPokeBallSpriteId = CreateTradePokeballSprite(spriteId, gSprites[spriteId].oam.paletteNum, 100, 66, 0, 0, 32, 0xFFFF1F3F);
@@ -1250,6 +1254,7 @@ static void Task_OakSpeech_TellMeALittleAboutYourself(u8 taskId)
         }
         else
         {
+            DestroyNamebox();
             OakSpeechPrintMessage(gOakSpeech_Text_TellMeALittleAboutYourself, sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_FadeOutOak;
         }
@@ -1262,6 +1267,7 @@ static void Task_OakSpeech_FadeOutOak(u8 taskId)
 
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
+        DestroyNamebox();
         ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, 1);
         CreateFadeInTask(taskId, 2);
         tTimer = 48;
@@ -1336,6 +1342,7 @@ static void Task_OakSpeech_ClearGenderWindows(u8 taskId)
     ClearStdWindowAndFrameToTransparent(tMenuWindowId, TRUE);
     RemoveWindow(tMenuWindowId);
     tMenuWindowId = WIN_INTRO_TEXTBOX;
+    DestroyNamebox();
     ClearDialogWindowAndFrame(tMenuWindowId, TRUE);
     FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 30, 20);
     CopyBgTilemapBufferToVram(0);
@@ -1502,6 +1509,7 @@ static void Task_OakSpeech_HandleConfirmNameInput(u8 taskId)
         gTasks[taskId].tTimer = 40;
         if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
         {
+            DestroyNamebox();
             ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
             CreateFadeInTask(taskId, 2);
             gTasks[taskId].func = Task_OakSpeech_FadeOutPlayerPic;
@@ -1542,6 +1550,7 @@ static void Task_OakSpeech_FadeOutRivalPic(u8 taskId)
 {
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
+        DestroyNamebox();
         ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, TRUE);
         CreateFadeInTask(taskId, 2);
         gTasks[taskId].func = Task_OakSpeech_ReshowPlayersPic;
@@ -1786,6 +1795,7 @@ static void Task_OakSpeech_FreeResources(u8 taskId)
     Free(sOakSpeechResources);
     sOakSpeechResources = NULL;
     gTextFlags.canABSpeedUpPrint = FALSE;
+    gNameboxTileNum = NAME_BOX_BASE_TILE_NUM;
     SetMainCallback2(CB2_NewGame);
     DestroyTask(taskId);
 }

@@ -6,6 +6,7 @@ CeruleanCity_House4_Frlg_MapScripts::
 
 CeruleanCity_House4_EventScript_WonderNewsBerryMan::
 	lock
+	setspeaker SP_NAME_OLD_MAN
 	specialvar REWARD_TYPE, WonderNews_GetRewardInfo
 	copyvar REWARD_ITEM, VAR_RESULT
 	goto_if_eq REWARD_TYPE, NEWS_REWARD_NONE,       CeruleanCity_House4_EventScript_NoNews

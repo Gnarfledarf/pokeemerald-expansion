@@ -15,14 +15,17 @@ CeladonCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 CeladonCity_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox CeladonCity_PokemonCenter_1F_Text_PokeFluteAwakensSleepingMons, MSGBOX_NPC
 	end
 
 CeladonCity_PokemonCenter_1F_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox CeladonCity_PokemonCenter_1F_Text_RodeHereFromFuchsia, MSGBOX_NPC
 	end
 
 CeladonCity_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox CeladonCity_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike, MSGBOX_NPC
 	end
 
@@ -38,6 +41,6 @@ CeladonCity_PokemonCenter_1F_Text_RodeHereFromFuchsia::
 	.string "Road, so I'm exhausted.$"
 
 CeladonCity_PokemonCenter_1F_Text_GoToCyclingRoadIfIHadBike::
-	.string "If I had a BIKE, I would go to\n"
+	.string "If I had a Bike, I would go to\n"
 	.string "Cycling Road!$"
 

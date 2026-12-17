@@ -10,6 +10,7 @@ ThreeIsland_Port_OnTransition::
 ThreeIsland_Port_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	goto_if_ge VAR_MAP_SCENE_TWO_ISLAND_JOYFUL_GAME_CORNER, 2, ThreeIsland_Port_EventScript_WomanLostelleFound
 	goto_if_ge VAR_MAP_SCENE_THREE_ISLAND, 4, ThreeIsland_Port_EventScript_WomanBikersGone
 	msgbox ThreeIsland_Port_Text_IllCallThePolice
@@ -27,11 +28,13 @@ ThreeIsland_Port_EventScript_WomanBikersGone::
 	end
 
 ThreeIsland_Port_EventScript_Biker1::
+	setspeaker SP_NAME_BIKER
 	msgbox ThreeIsland_Port_Text_WereKantoRiderFederation, MSGBOX_NPC
 	end
 
 ThreeIsland_Port_EventScript_Biker2::
 	lock
+	setspeaker SP_NAME_BIKER
 	msgbox ThreeIsland_Port_Text_ForkOverMoney
 	release
 	end

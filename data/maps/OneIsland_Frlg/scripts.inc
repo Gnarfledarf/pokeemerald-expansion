@@ -13,6 +13,7 @@ OneIsland_OnFrame::
 
 OneIsland_EventScript_EnterOneIslandFirstTime::
 	lockall
+	setspeaker SP_NAME_BILL
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_PLAYER, OneIsland_Movement_PlayerExitHarbor
 	waitmovement 0
@@ -77,6 +78,7 @@ OneIsland_Movement_BillEnterPokeCenter::
 OneIsland_EventScript_OldMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_MAN
 	goto_if_set FLAG_IS_CHAMPION, OneIsland_EventScript_OldManLinkHoenn
 	goto_if_set FLAG_SEVII_DETOUR_FINISHED, OneIsland_EventScript_OldManLinkKanto
 	msgbox OneIsland_Text_LuckyToHaveCelioHere
@@ -94,6 +96,7 @@ OneIsland_EventScript_OldManLinkHoenn::
 	end
 
 OneIsland_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox OneIsland_Text_IsntWarmClimateHereGreat, MSGBOX_NPC
 	end
 
@@ -106,7 +109,7 @@ OneIsland_EventScript_PokemonNetCenterSign::
 	end
 
 OneIsland_Text_BillLetsGoSeeCelio::
-	.string "Bill: Here we are!\n"
+	.string "Here we are!\n"
 	.string "This is One Island.\p"
 	.string "There are several islands around\n"
 	.string "here, and this is one of them.\p"

@@ -4,10 +4,12 @@ SSAnne_1F_Room6_Frlg_MapScripts::
 SSAnne_1F_Room6_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	msgbox SSAnne_1F_Room6_Text_TakeAShortRest, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SSAnne_1F_Room6_EventScript_DeclineHeal
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
+	setspeaker SP_NAME_WOMAN
 	msgbox SSAnne_1F_Room6_Text_GladEveryoneIsRefreshed
 	release
 	end

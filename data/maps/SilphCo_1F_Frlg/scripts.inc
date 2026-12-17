@@ -7,6 +7,7 @@ SilphCo_1F_OnTransition::
 	end
 
 SilphCo_1F_EventScript_Receptionist::
+	setspeaker SP_NAME_RECEPTIONIST
 	msgbox SilphCo_1F_Text_WelcomePresidentInBoardroom, MSGBOX_NPC
 	end
 

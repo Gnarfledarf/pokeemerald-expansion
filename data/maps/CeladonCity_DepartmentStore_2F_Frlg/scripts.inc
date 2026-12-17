@@ -6,6 +6,7 @@ CeladonCity_DepartmentStore_2F_EventScript_UnusedNPC::
 	end
 
 CeladonCity_DepartmentStore_2F_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox CeladonCity_DepartmentStore_2F_Text_BuyReviveForLongOutings, MSGBOX_NPC
 	end
 
@@ -16,6 +17,7 @@ CeladonCity_DepartmentStore_2F_EventScript_FloorSign::
 CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_2F_Items
@@ -41,6 +43,7 @@ CeladonCity_DepartmentStore_2F_Items::
 CeladonCity_DepartmentStore_2F_EventScript_ClerkTMs::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeladonCity_DepartmentStore_2F_TMs

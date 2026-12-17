@@ -18,14 +18,17 @@ ViridianCity_Mart_OnFrame::
 
 ViridianCity_Mart_EventScript_ParcelScene::
 	lockall
+	setspeaker SP_NAME_CLERK
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_VIRIDIAN_MART_CLERK, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
+	setspeaker SP_NAME_CLERK
 	msgbox ViridianCity_Mart_Text_YouCameFromPallet
 	closemessage
 	applymovement LOCALID_VIRIDIAN_MART_CLERK, ViridianCity_Mart_Movement_FacePlayer
 	applymovement LOCALID_PLAYER, ViridianCity_Mart_Movement_ApproachCounter
 	waitmovement 0
+	setspeaker SP_NAME_CLERK
 	msgbox ViridianCity_Mart_Text_TakeThisToProfOak
 	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1
 	giveitem_msg ViridianCity_Mart_Text_ReceivedOaksParcelFromClerk, ITEM_OAKS_PARCEL, 1, MUS_RG_OBTAIN_KEY_ITEM
@@ -52,6 +55,7 @@ ViridianCity_Mart_Movement_FacePlayer::
 ViridianCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	goto_if_eq VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, ViridianCity_Mart_EventScript_SayHiToOak
 	message gText_HowMayIServeYou
 	waitmessage
@@ -76,10 +80,12 @@ ViridianCity_Mart_EventScript_SayHiToOak::
 	end
 
 ViridianCity_Mart_EventScript_Woman::
+	setspeaker SP_NAME_GIRL
 	msgbox ViridianCity_Mart_Text_ShopDoesGoodBusinessInAntidotes, MSGBOX_NPC
 	end
 
 ViridianCity_Mart_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox ViridianCity_Mart_Text_GotToBuySomePotions, MSGBOX_NPC
 	end
 

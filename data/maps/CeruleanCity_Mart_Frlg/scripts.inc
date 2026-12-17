@@ -2,16 +2,19 @@ CeruleanCity_Mart_Frlg_MapScripts::
 	.byte 0
 
 CeruleanCity_Mart_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox CeruleanCity_Mart_Text_RepelWorksOnWeakMons, MSGBOX_NPC
 	end
 
 CeruleanCity_Mart_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox CeruleanCity_Mart_Text_DoYouKnowAboutRareCandy, MSGBOX_NPC
 	end
 
 CeruleanCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart CeruleanCity_Mart_Items

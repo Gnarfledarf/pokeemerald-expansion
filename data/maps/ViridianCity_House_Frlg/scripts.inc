@@ -4,6 +4,7 @@ ViridianCity_House_Frlg_MapScripts::
 ViridianCity_House_EventScript_BaldingMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_unset FLAG_SYS_POKEDEX_GET, ViridianCity_House_EventScript_BaldingMan_AlreadyGotSharpBeak
 	goto_if_set FLAG_GOT_SHARP_BEAK_IN_VIRIDIAN_CITY_HOUSE, ViridianCity_House_EventScript_BaldingMan_AlreadyGotSharpBeak
 	msgbox ViridianCity_House_Text_DoYouHaveSpearow, MSGBOX_NPC
@@ -36,6 +37,7 @@ ViridianCity_House_EventScript_BaldingMan_AlreadyGotSharpBeak::
 	end
 
 ViridianCity_House_EventScript_LittleGirl::
+	setspeaker SP_NAME_GIRL
 	msgbox ViridianCity_House_Text_MyDaddyLovesMonsToo, MSGBOX_NPC
 	end
 

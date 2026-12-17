@@ -15,14 +15,17 @@ SevenIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 SevenIsland_PokemonCenter_1F_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox SevenIsland_PokemonCenter_1F_Text_EventsDependingOnConnections, MSGBOX_NPC
 	end
 
 SevenIsland_PokemonCenter_1F_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox SevenIsland_PokemonCenter_1F_Text_DidYouRideSeagallopHere, MSGBOX_NPC
 	end
 
 SevenIsland_PokemonCenter_1F_EventScript_Beauty::
+	setspeaker SP_NAME_BEAUTY
 	msgbox SevenIsland_PokemonCenter_1F_Text_CheckOutTrainerTower, MSGBOX_NPC
 	end
 

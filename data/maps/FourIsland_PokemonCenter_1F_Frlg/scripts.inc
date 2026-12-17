@@ -15,14 +15,17 @@ FourIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 FourIsland_PokemonCenter_1F_EventScript_Man::
+	setspeaker SP_NAME_MAN
 	msgbox FourIsland_PokemonCenter_1F_Text_RareIceMonsInCave, MSGBOX_NPC
 	end
 
 FourIsland_PokemonCenter_1F_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox FourIsland_PokemonCenter_1F_Text_DayCarePeopleFoundEggBefore, MSGBOX_NPC
 	end
 
 FourIsland_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox FourIsland_PokemonCenter_1F_Text_NewPokemonJournalHasntArrived, MSGBOX_NPC
 	end
 

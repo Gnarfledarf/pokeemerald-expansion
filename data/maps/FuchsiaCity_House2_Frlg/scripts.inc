@@ -4,6 +4,7 @@ FuchsiaCity_House2_Frlg_MapScripts::
 FuchsiaCity_House2_EventScript_FishingGurusBrother::
 	lock
 	faceplayer
+	setspeaker SP_NAME_FISHING_GURU_BROTHER
 	goto_if_set FLAG_GOT_GOOD_ROD, FuchsiaCity_House2_EventScript_AlreadyGotGoodRod
 	msgbox FuchsiaCity_House2_Text_DoYouLikeToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, FuchsiaCity_House2_EventScript_GiveGoodRod
@@ -12,15 +13,19 @@ FuchsiaCity_House2_EventScript_FishingGurusBrother::
 	end
 
 FuchsiaCity_House2_EventScript_AlreadyGotGoodRod::
+	setspeaker SP_NAME_FISHING_GURU_BROTHER
 	msgbox FuchsiaCity_House2_Text_HowAreTheFishBiting
 	release
 	end
 
 FuchsiaCity_House2_EventScript_GiveGoodRod::
+	setspeaker SP_NAME_FISHING_GURU_BROTHER
 	msgbox FuchsiaCity_House2_Text_LikeYourStyleTakeThis
 	checkitemspace ITEM_GOOD_ROD
 	goto_if_eq VAR_RESULT, FALSE, FuchsiaCity_House2_EventScript_NoRoomForGoodRod
+	setspeaker SP_NAME_NONE
 	giveitem_msg FuchsiaCity_House2_Text_ReceivedGoodRod, ITEM_GOOD_ROD
+	setspeaker SP_NAME_FISHING_GURU_BROTHER
 	msgbox FuchsiaCity_House2_Text_GoodRodCanCatchBetterMons
 	setflag FLAG_GOT_GOOD_ROD
 	release

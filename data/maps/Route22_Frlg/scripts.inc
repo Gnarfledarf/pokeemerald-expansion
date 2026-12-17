@@ -15,18 +15,19 @@ Route22_EventScript_EarlyRivalTriggerTop::
 Route22_EventScript_EarlyRivalTriggerMid::
 	lockall
 	setvar VAR_TEMP_1, 1
-	setobjectxyperm LOCALID_ROUTE22_RIVAL, 25, 5
+	setobjectxyperm LOCALID_ROUTE22_RIVAL, 26, 11
 	goto Route22_EventScript_EarlyRival
 	end
 
 Route22_EventScript_EarlyRivalTriggerBottom::
 	lockall
 	setvar VAR_TEMP_1, 2
-	setobjectxyperm LOCALID_ROUTE22_RIVAL, 25, 5
+	setobjectxyperm LOCALID_ROUTE22_RIVAL, 26, 11
 	goto Route22_EventScript_EarlyRival
 	end
 
 Route22_EventScript_EarlyRival::
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
 	addobject LOCALID_ROUTE22_RIVAL
@@ -38,6 +39,7 @@ Route22_EventScript_EarlyRival::
 	call_if_eq VAR_STARTER_MON, 2, Route22_EventScript_EarlyRivalSquirtle
 	call_if_eq VAR_STARTER_MON, 1, Route22_EventScript_EarlyRivalBulbasaur
 	call_if_eq VAR_STARTER_MON, 0, Route22_EventScript_EarlyRivalCharmander
+	setspeaker SP_NAME_RIVAL
 	msgbox Route22_Text_EarlyRivalPostBattle
 	closemessage
 	delay 10
@@ -166,18 +168,19 @@ Route22_EventScript_LateRivalTriggerTop::
 Route22_EventScript_LateRivalTriggerMid::
 	lockall
 	setvar VAR_TEMP_1, 1
-	setobjectxyperm LOCALID_ROUTE22_RIVAL, 25, 5
+	setobjectxyperm LOCALID_ROUTE22_RIVAL, 26, 11
 	goto Route22_EventScript_LateRival
 	end
 
 Route22_EventScript_LateRivalTriggerBottom::
 	lockall
 	setvar VAR_TEMP_1, 2
-	setobjectxyperm LOCALID_ROUTE22_RIVAL, 25, 5
+	setobjectxyperm LOCALID_ROUTE22_RIVAL, 26, 11
 	goto Route22_EventScript_LateRival
 	end
 
 Route22_EventScript_LateRival::
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
 	addobject LOCALID_ROUTE22_RIVAL
@@ -232,6 +235,7 @@ Route22_Movement_LateRivalExit::
 	walk_left
 	walk_left
 	walk_left
+	walk_left
 	step_end
 
 Route22_EventScript_LeagueGateSign::
@@ -239,7 +243,7 @@ Route22_EventScript_LeagueGateSign::
 	end
 
 Route22_Text_EarlyRivalIntro::
-	.string "{RIVAL}: Hey! {PLAYER}!\p"
+	.string "Hey! {PLAYER}!\p"
 	.string "You're off to the Pokémon League?\n"
 	.string "Forget about it!\p"
 	.string "You probably don't have any\n"
@@ -261,7 +265,7 @@ Route22_Text_EarlyRivalPostBattle::
 	.string "You should quit dawdling and get a\n"
 	.string "move on!$"
 
-@ Translated in RB as "{RIVAL}: What? Why do I have 2 Pokémon? You should catch some more too!"
+@ Translated in RB as "What? Why do I have 2 Pokémon? You should catch some more too!"
 Route22_Text_RivalShouldCatchSomeMons::
 	.string "{RIVAL}“なんだ？\n"
 	.string "ポケモン　2ひきも\l"
@@ -270,7 +274,7 @@ Route22_Text_RivalShouldCatchSomeMons::
 	.string "つかまえれば　いい　じゃん！$"
 
 Route22_Text_LateRivalIntro::
-	.string "{RIVAL}: What? {PLAYER}!\n"
+	.string "What? {PLAYER}!\n"
 	.string "What a surprise to see you here!\p"
 	.string "So you're going to the Pokémon\n"
 	.string "League?\p"
@@ -291,7 +295,7 @@ Route22_Text_LateRivalPostBattle::
 	.string "But hey, you know that!\n"
 	.string "I'm out of here. Smell ya!$"
 
-@ Translated in RB as "{RIVAL}: Hahaha! {PLAYER}! That's your best? You're nowhere near as good as me, pal! Go train some more! You loser!"
+@ Translated in RB as "Hahaha! {PLAYER}! That's your best? You're nowhere near as good as me, pal! Go train some more! You loser!"
 Route22_Text_LateRivalVictory::
 	.string "{RIVAL}“ひゃははッ　{PLAYER}ー！\n"
 	.string "それで　がんばってるのかよ！\l"

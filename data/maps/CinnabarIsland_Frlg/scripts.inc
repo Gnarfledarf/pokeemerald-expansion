@@ -65,6 +65,7 @@ CinnabarIsland_EventScript_ExitPokeCenterForOneIsland::
 CinnabarIsland_EventScript_ReturnFromSeviiIslands::
 	lockall
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_BILL
 	msgbox CinnabarIsland_Text_IfYouHaveTriPassYouCanGoAgain
 	closemessage
 	applymovement LOCALID_CINNABAR_BILL, CinnabarIsland_Movement_BillExit
@@ -87,6 +88,7 @@ CinnabarIsland_Movement_BillExit::
 
 CinnabarIsland_EventScript_BillScene::
 	lockall
+	setspeaker SP_NAME_BILL
 	textcolor NPC_TEXT_COLOR_MALE
 	call_if_unset FLAG_TEMP_2, CinnabarIsland_EventScript_BillFacePlayer1
 	call_if_set FLAG_TEMP_2, CinnabarIsland_EventScript_BillFacePlayer2
@@ -99,6 +101,7 @@ CinnabarIsland_EventScript_BillScene::
 	call_if_set FLAG_TEMP_2, CinnabarIsland_EventScript_BillApproachPlayer2
 	msgbox CinnabarIsland_Text_HeyIfItIsntPlayer
 	msgbox CinnabarIsland_Text_ComeWithMeToOneIsland, MSGBOX_YESNO
+	setspeaker SP_NAME_BILL
 	goto_if_eq VAR_RESULT, YES, CinnabarIsland_EventScript_AgreeSailToOneIsland
 	goto_if_eq VAR_RESULT, NO, CinnabarIsland_EventScript_DeclineSailToOneIsland
 	end
@@ -193,6 +196,7 @@ CinnabarIsland_EventScript_SailToOneIsland::
 	addobject LOCALID_CINNABAR_SEAGALLOP
 	call_if_unset FLAG_TEMP_2, CinnabarIsland_EventScript_BoatArrive
 	call_if_set FLAG_TEMP_2, CinnabarIsland_EventScript_BoatArriveExitedPokeCenter
+	setspeaker SP_NAME_BILL
 	msgbox CinnabarIsland_Text_MyPalsBoatArrived
 	closemessage
 	call_if_unset FLAG_TEMP_2, CinnabarIsland_EventScript_BoardBoat
@@ -327,12 +331,14 @@ CinnabarIsland_Movement_ForcePlayerFromDoor::
 CinnabarIsland_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_WOMAN
 	famechecker FAMECHECKER_BLAINE, 3
 	msgbox CinnabarIsland_Text_BlaineLivedHereSinceBeforeLab
 	release
 	end
 
 CinnabarIsland_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox CinnabarIsland_Text_ScientistsExperimentInMansion, MSGBOX_NPC
 	end
 
@@ -417,7 +423,7 @@ CinnabarIsland_Text_MyPalsBoatArrived::
 
 CinnabarIsland_Text_IfYouHaveTriPassYouCanGoAgain::
 	.string "Hey, wasn't that a long cruise?\p"
-	.string "My buddy CELIO seemed to enjoy\n"
+	.string "My buddy Celio seemed to enjoy\n"
 	.string "your company.\p"
 	.string "I'm sure he'd welcome you if you\n"
 	.string "were to visit him again.\p"

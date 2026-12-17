@@ -171,6 +171,7 @@ CableClub_EventScript_PlayerExitLinkRoom_Frlg::
 
 CableClub_EventScript_Tutorial_Frlg::
 	lockall
+	setspeaker SP_NAME_TEALA
 	textcolor NPC_TEXT_COLOR_FEMALE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
@@ -179,6 +180,7 @@ CableClub_EventScript_Tutorial_Frlg::
 	applymovement LOCALID_PLAYER, Movement_PlayerApproachCounter
 	waitmovement 0
 	delay 30
+	setspeaker SP_NAME_TEALA
 	msgbox CableClub_Text_ExplainWirelessClubFirstTime_Frlg
 	setvar VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 2
 	releaseall
@@ -202,6 +204,7 @@ CableClub_EventScript_UnusedWelcomeToCableClub_Frlg::
 	end
 
 CableClub_EventScript_SelectCableClubRoom_Frlg::
+	setspeaker SP_NAME_NONE
 	setvar VAR_0x8004, 0
 	multichoice 0, 0, MULTI_CABLE_CLUB_NO_RECORD_MIX, FALSE
 	switch VAR_RESULT
@@ -217,7 +220,9 @@ CableClub_EventScript_Colosseum_Frlg::
 	end
 
 CableClub_EventScript_SelectBattleMode_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	message CableClub_Text_PlayWhichBattleMode_Frlg
+	setspeaker SP_NAME_NONE
 	waitmessage
 	multichoice 0, 0, MULTI_BATTLE_MODE, FALSE
 	switch VAR_RESULT
@@ -230,16 +235,19 @@ CableClub_EventScript_SelectBattleMode_Frlg::
 	end
 
 CableClub_EventScript_BattleModeInfo_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_ExplainBattleModes_Frlg
 	goto CableClub_EventScript_SelectBattleMode_Frlg
 	end
 
 CableClub_EventScript_SingleBattleMode_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	setvar VAR_0x8004, USING_SINGLE_BATTLE
 	goto CableClub_EventScript_TryEnterColosseum_Frlg
 	end
 
 CableClub_EventScript_DoubleBattleMode_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, CableClub_EventScript_NeedTwoMonsForDoubleBattle_Frlg
 	setvar VAR_0x8004, USING_DOUBLE_BATTLE
@@ -247,11 +255,13 @@ CableClub_EventScript_DoubleBattleMode_Frlg::
 	end
 
 CableClub_EventScript_NeedTwoMonsForDoubleBattle_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_NeedTwoMonsForDoubleBattle_Frlg
 	goto CableClub_EventScript_SelectBattleMode_Frlg
 	end
 
 CableClub_EventScript_MultiBattleMode_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	setvar VAR_0x8004, USING_MULTI_BATTLE
 	goto CableClub_EventScript_TryEnterColosseum_Frlg
 	end
@@ -261,8 +271,10 @@ CableClub_EventScript_TryEnterColosseum_Frlg::
 	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_AbortLink_Frlg
 	message CableClub_Text_PleaseWaitBCancel_Frlg
 	waitmessage
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special TryBattleLinkup
+	setspeaker SP_NAME_ATTENDANT
 	call EventScript_RestorePrevTextColor
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterColosseum_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, CableClub_EventScript_AbortLinkSomeoneNotReady_Frlg
@@ -354,8 +366,10 @@ CableClub_EventScript_TradeCenter_Frlg::
 	goto_if_eq VAR_RESULT, 0, CableClub_EventScript_AbortLink_Frlg
 	message CableClub_Text_PleaseWaitBCancel_Frlg
 	waitmessage
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special TryTradeLinkup
+	setspeaker SP_NAME_ATTENDANT
 	call EventScript_RestorePrevTextColor
 	goto_if_eq VAR_RESULT, LINKUP_SUCCESS, CableClub_EventScript_EnterTradeCenter_Frlg
 	goto_if_eq VAR_RESULT, LINKUP_SOMEONE_NOT_READY, CableClub_EventScript_AbortLinkSomeoneNotReady_Frlg
@@ -403,11 +417,13 @@ CableClub_EventScript_CheckPartyTradeRequirements_Frlg::
 	return
 
 CableClub_EventScript_NeedTwoMonsToTrade_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_NeedTwoMonsToTrade_Frlg
 	setvar VAR_RESULT, FALSE
 	return
 
 CableClub_EventScript_CantTradeEnigmaBerry_Frlg::
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_CantTradeEnigmaBerry_Frlg
 	setvar VAR_RESULT, FALSE
 	return
@@ -418,36 +434,42 @@ CableClub_EventScript_RecordCorner_Frlg::
 
 CableClub_EventScript_AbortLinkPlayerNotReady_Frlg::
 	special CloseLink
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_NotSetUpForFarAwayRegion_Frlg
 	release
 	end
 
 CableClub_EventScript_AbortLinkOtherTrainerNotReady_Frlg::
 	special CloseLink
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_OtherTrainerNotReady_Frlg
 	release
 	end
 
 CableClub_EventScript_AbortLinkConnectionError_Frlg::
 	special CloseLink
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_LinkErrorPleaseReset_Frlg
 	release
 	end
 
 CableClub_EventScript_AbortLinkSomeoneNotReady_Frlg::
 	special CloseLink
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_SomeoneIsNotReadyToLink_Frlg
 	release
 	end
 
 CableClub_EventScript_AbortLinkDifferentSelections_Frlg::
 	special CloseLink
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_PlayersMadeDifferentSelections_Frlg
 	release
 	end
 
 CableClub_EventScript_AbortLink_Frlg::
 	special CloseLink
+	setspeaker SP_NAME_ATTENDANT
 	msgbox CableClub_Text_PleaseVisitAgain_Frlg
 	release
 	end
@@ -546,12 +568,14 @@ CableClub_EventScript_ShowBattleRecords_Frlg::
 
 BattleColosseum_2P_EventScript_PlayerSpot0::
 	setvar VAR_0x8005, 0
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special ColosseumPlayerSpotTriggered
 	end
 
 BattleColosseum_2P_EventScript_PlayerSpot1::
 	setvar VAR_0x8005, 1
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special ColosseumPlayerSpotTriggered
 	end
@@ -561,6 +585,7 @@ BattleColosseum_4P_EventScript_PlayerSpot0::
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 0
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special ColosseumPlayerSpotTriggered
 	end
@@ -570,6 +595,7 @@ BattleColosseum_4P_EventScript_PlayerSpot1::
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 1
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special ColosseumPlayerSpotTriggered
 	end
@@ -579,6 +605,7 @@ BattleColosseum_4P_EventScript_PlayerSpot2::
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 2
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special ColosseumPlayerSpotTriggered
 	end
@@ -588,6 +615,7 @@ BattleColosseum_4P_EventScript_PlayerSpot3::
 	special ChooseHalfPartyForBattle
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 3
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special ColosseumPlayerSpotTriggered
 	end
@@ -597,12 +625,14 @@ BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg::
 
 TradeCenter_EventScript_Chair0::
 	setvar VAR_0x8005, 0
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special PlayerEnteredTradeSeat
 	end
 
 TradeCenter_EventScript_Chair1::
 	setvar VAR_0x8005, 1
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special PlayerEnteredTradeSeat
 	end
@@ -610,6 +640,7 @@ TradeCenter_EventScript_Chair1::
 @ Unused
 TradeCenter_EventScript_Chair2_Frlg::
 	setvar VAR_0x8005, 2
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special PlayerEnteredTradeSeat
 	end
@@ -617,6 +648,7 @@ TradeCenter_EventScript_Chair2_Frlg::
 @ Unused
 TradeCenter_EventScript_Chair3_Frlg::
 	setvar VAR_0x8005, 3
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special PlayerEnteredTradeSeat
 	end
@@ -630,6 +662,7 @@ RecordCorner_EventScript_Spot3::
 	end
 
 CableClub_EventScript_ReadTrainerCard_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_LookedAtPlayersTrainerCard_Frlg
 	fadescreen FADE_TO_BLACK
@@ -637,6 +670,7 @@ CableClub_EventScript_ReadTrainerCard_Frlg::
 	end
 
 CableClub_EventScript_ReadTrainerCardColored_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_LookedAtPlayersTrainerCardColored_Frlg
 	fadescreen FADE_TO_BLACK
@@ -644,12 +678,14 @@ CableClub_EventScript_ReadTrainerCardColored_Frlg::
 	end
 
 CableClub_EventScript_TooBusyToNotice_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_TrainerTooBusyToNotice_Frlg
 	closemessage
 	end
 
 BattleColosseum_2P_EventScript_Attendant_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special Script_FacePlayer
 	msgbox Text_TakeSeatStartBattle_Frlg
@@ -658,6 +694,7 @@ BattleColosseum_2P_EventScript_Attendant_Frlg::
 	end
 
 TradeCenter_EventScript_Attendant_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	special Script_FacePlayer
 	msgbox Text_TakeSeatStartTrade_Frlg
@@ -670,6 +707,7 @@ RecordCorner_EventScript_Attendant_Frlg::
 	end
 
 TradeCenter_ConfirmLeaveRoom_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Text_TerminateLinkIfYouLeaveRoom_Frlg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, TradeCenter_TerminateLink_Frlg
@@ -678,6 +716,7 @@ TradeCenter_ConfirmLeaveRoom_Frlg::
 	end
 
 TradeCenter_TerminateLink_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	messageautoscroll Text_TerminateLinkConfirmation
 	waitmessage
@@ -692,6 +731,7 @@ CableClub_EventScript_DoLinkRoomExit_Frlg::
 CableClub_EventScript_UnionRoomAttendant_Frlg::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ATTENDANT
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_WirelessClubAdjustements_Frlg
 	specialvar VAR_RESULT, IsBadEggInParty
 	goto_if_eq VAR_RESULT, TRUE, CableClub_EventScript_AbortLinkPlayerHasBadEgg_Frlg
@@ -700,10 +740,12 @@ CableClub_EventScript_UnionRoomAttendant_Frlg::
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_UnionRoomAdapterNotConnected_Frlg
 	message CableClub_Text_WelcomeUnionRoomEnter_Frlg
 	waitmessage
+	setspeaker SP_NAME_ATTENDANT
 	goto CableClub_EventScript_AskEnterUnionRoom_Frlg
 	end
 
 CableClub_EventScript_AskEnterUnionRoom_Frlg::
+	setspeaker SP_NAME_NONE
 	multichoice 18, 6, MULTI_YESNOINFO, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_EnterUnionRoom_Frlg
@@ -777,6 +819,7 @@ CableClub_EventScript_UnionRoomAdapterNotConnected_Frlg::
 CableClub_EventScript_WirelessClubAttendant_Frlg::
 	lock
 	faceplayer
+	setspeaker SP_NAME_TEALA
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_WirelessClubAdjustements_Frlg
 	msgbox CableClub_Text_AskAboutLinking_Frlg, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CableClub_EventScript_DontAskAboutLinking_Frlg
@@ -792,14 +835,17 @@ CableClub_EventScript_DontAskAboutLinking_Frlg::
 CableClub_EventScript_DirectCornerAttendant_Frlg::
 	lock
 	faceplayer
+	setspeaker SP_NAME_ATTENDANT
 	goto_if_unset FLAG_SYS_POKEDEX_GET, CableClub_EventScript_WirelessClubAdjustements_Frlg
 	specialvar VAR_RESULT, IsBadEggInParty
 	goto_if_eq VAR_RESULT, TRUE, CableClub_EventScript_AbortLinkPlayerHasBadEgg_Frlg
 	specialvar VAR_RESULT, IsWirelessAdapterConnected
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_WelcomeToCableClub_Frlg
+	setspeaker SP_NAME_NONE
 	message CableClub_Text_WelcomeWhichDirectCornerRoom_Frlg
 	waitmessage
 	delay 15
+	setspeaker SP_NAME_ATTENDANT
 	goto CableClub_EventScript_DirectCornerSelectService_Frlg
 	end
 
@@ -829,11 +875,13 @@ CableClub_EventScript_WirelessTrade_Frlg::
 	call CableClub_EventScript_CheckPartyTradeRequirements_Frlg
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_AbortLink_Frlg
 	setvar VAR_0x8004, LINK_GROUP_TRADE
+	setspeaker SP_NAME_ATTENDANT
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
 CableClub_EventScript_WirelessBattleSelect_Frlg::
 	message CableClub_Text_PlayWhichBattleMode_Frlg
+	setspeaker SP_NAME_NONE
 	waitmessage
 	multichoice 0, 0, MULTI_BATTLE_MODE, FALSE
 	switch VAR_RESULT
@@ -847,6 +895,7 @@ CableClub_EventScript_WirelessBattleSelect_Frlg::
 
 CableClub_EventScript_WirelessSingleBattle_Frlg::
 	setvar VAR_0x8004, LINK_GROUP_SINGLE_BATTLE
+	setspeaker SP_NAME_ATTENDANT
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
@@ -854,6 +903,7 @@ CableClub_EventScript_WirelessDoubleBattle_Frlg::
 	special HasEnoughMonsForDoubleBattle
 	goto_if_ne VAR_RESULT, PLAYER_HAS_TWO_USABLE_MONS, CableClub_EventScript_TwoMonsNeededForWirelessDoubleBattle_Frlg
 	setvar VAR_0x8004, LINK_GROUP_DOUBLE_BATTLE
+	setspeaker SP_NAME_ATTENDANT
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
@@ -864,6 +914,7 @@ CableClub_EventScript_TwoMonsNeededForWirelessDoubleBattle_Frlg::
 
 CableClub_EventScript_WirelessMultiBattle_Frlg::
 	setvar VAR_0x8004, LINK_GROUP_MULTI_BATTLE
+	setspeaker SP_NAME_ATTENDANT
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
@@ -878,6 +929,7 @@ CableClub_EventScript_WirelessBerryCrush_Frlg::
 	special HasAtLeastOneBerry
 	goto_if_eq VAR_RESULT, FALSE, CableClub_EventScript_NeedBerryForBerryCrush_Frlg
 	setvar VAR_0x8004, LINK_GROUP_BERRY_CRUSH
+	setspeaker SP_NAME_ATTENDANT
 	goto CableClub_EventScript_SaveAndChooseLinkLeader_Frlg
 	end
 
@@ -898,9 +950,11 @@ CableClub_EventScript_SaveAndChooseLinkLeader_Frlg::
 	end
 
 CableClub_EventScript_ChooseLinkLeaderFrom2_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeaderOfTwo_Frlg
 	waitmessage
+	setspeaker SP_NAME_ATTENDANT
 	call EventScript_RestorePrevTextColor
 	multichoice 13, 6, MULTI_LINK_LEADER, FALSE
 	switch VAR_RESULT
@@ -927,9 +981,11 @@ CableClub_EventScript_TryJoinGroup2Players_Frlg::
 	return
 
 CableClub_EventScript_ChooseLinkLeaderFrom4_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeaderOfFour_Frlg
 	waitmessage
+	setspeaker SP_NAME_ATTENDANT
 	call EventScript_RestorePrevTextColor
 	multichoice 13, 6, MULTI_LINK_LEADER, FALSE
 	switch VAR_RESULT
@@ -956,9 +1012,11 @@ CableClub_EventScript_TryJoinGroup4Players_Frlg::
 	return
 
 CableClub_EventScript_ChooseLinkLeader_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeader_Frlg
 	waitmessage
+	setspeaker SP_NAME_ATTENDANT
 	call EventScript_RestorePrevTextColor
 	multichoice 13, 6, MULTI_LINK_LEADER, FALSE
 	switch VAR_RESULT
@@ -1100,6 +1158,8 @@ JoyfulGameCorner_EventScript_MinigameAttendant_Frlg::
 	delay 60
 	message Text_PlayWhichGame_Frlg
 	waitmessage
+	setspeaker SP_NAME_NONE
+	textcolor NPC_TEXT_COLOR_NEUTRAL
 	multichoice 0, 0, MULTI_WIRELESS_MINIGAME, FALSE
 	switch VAR_RESULT
 	case 0, CableClub_EventScript_PlayPokemonJump_Frlg
@@ -1137,9 +1197,11 @@ CableClub_EventScript_PlayDodrioBerryPicking_Frlg::
 	end
 
 CableClub_EventScript_ChooseLinkLeaderMinigame_Frlg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message CableClub_Text_ChooseGroupLeader_Frlg
 	waitmessage
+	setspeaker SP_NAME_ATTENDANT
 	call EventScript_RestorePrevTextColor
 	multichoice 13, 6, MULTI_LINK_LEADER, FALSE
 	switch VAR_RESULT
@@ -1229,11 +1291,11 @@ CableClub_Text_WhichService_Frlg::
 	.string "to use?$"
 
 CableClub_Text_TradeMonsUsingLinkCable_Frlg::
-	.string "Trade Pokémon with another player\n"
+	.string "{SPEAKER NAME_NONE}Trade Pokémon with another player\n"
 	.string "using a GBA Game Link cable.$"
 
 CableClub_Text_BattleUsingLinkCable_Frlg::
-	.string "You may battle another Trainer\n"
+	.string "{SPEAKER NAME_NONE}You may battle another Trainer\n"
 	.string "using a GBA Game Link cable.$"
 
 @ Unused, translated in Emerald

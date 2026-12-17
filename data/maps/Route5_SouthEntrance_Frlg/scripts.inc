@@ -2,6 +2,7 @@ Route5_SouthEntrance_Frlg_MapScripts::
 	.byte 0
 
 Route5_SouthEntrance_EventScript_Guard::
+	setspeaker SP_NAME_GUARD
 	msgbox Route5_SouthEntrance_Text_HiHowsItGoing, MSGBOX_NPC
 	end
 
@@ -25,6 +26,7 @@ Route5_SouthEntrance_EventScript_GuardTriggerRight::
 
 Route5_SouthEntrance_EventScript_GuardTrigger::
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_GUARD
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	goto_if_set FLAG_GOT_TEA, Route5_SouthEntrance_EventScript_GiveTea

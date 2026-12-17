@@ -2,16 +2,19 @@ VermilionCity_Mart_Frlg_MapScripts::
 	.byte 0
 
 VermilionCity_Mart_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox VermilionCity_Mart_Text_MonsGoodOrBadDependingOnTrainer, MSGBOX_NPC
 	end
 
 VermilionCity_Mart_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox VermilionCity_Mart_Text_TeamRocketAreWickedPeople, MSGBOX_NPC
 	end
 
 VermilionCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart VermilionCity_Mart_Items

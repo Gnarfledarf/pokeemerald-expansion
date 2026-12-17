@@ -11,6 +11,7 @@ LavenderTown_OnTransition::
 LavenderTown_EventScript_LittleGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIRL
 	msgbox LavenderTown_Text_DoYouBelieveInGhosts, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, LavenderTown_EventScript_LittleGirlBelieve
 	msgbox LavenderTown_Text_JustImaginingWhiteHand
@@ -23,10 +24,12 @@ LavenderTown_EventScript_LittleGirlBelieve::
 	end
 
 LavenderTown_EventScript_WorkerM::
+	setspeaker SP_NAME_MAN
 	msgbox LavenderTown_Text_TownKnownAsMonGraveSite, MSGBOX_NPC
 	end
 
 LavenderTown_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox LavenderTown_Text_GhostsAppearedInTower, MSGBOX_NPC
 	end
 

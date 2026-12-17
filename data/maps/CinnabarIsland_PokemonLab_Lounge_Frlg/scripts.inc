@@ -2,12 +2,14 @@ CinnabarIsland_PokemonLab_Lounge_Frlg_MapScripts::
 	.byte 0
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_Scientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox CinnabarIsland_PokemonLab_Lounge_Text_FoundFossilInMtMoon, MSGBOX_NPC
 	end
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_Clifton::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLIFTON
 	setvar VAR_0x8008, INGAME_TRADE_ELECTRODE
 	call EventScript_GetInGameTradeSpeciesInfo
 	goto_if_set FLAG_DID_ESPHERE_TRADE, CinnabarIsland_PokemonLab_Lounge_EventScript_CliftonAlreadyTraded
@@ -18,23 +20,27 @@ CinnabarIsland_PokemonLab_Lounge_EventScript_Clifton::
 	call EventScript_GetInGameTradeSpecies
 	goto_if_ne VAR_RESULT, VAR_0x8009, CinnabarIsland_PokemonLab_Lounge_EventScript_CliftonNotRequestedMon
 	call EventScript_DoInGameTrade
+	setspeaker SP_NAME_CLIFTON
 	msgbox Trade_Text_Thanks
 	setflag FLAG_DID_ESPHERE_TRADE
 	release
 	end
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_CliftonDeclineTrade::
+	setspeaker SP_NAME_CLIFTON
 	msgbox Trade_Text_WellIfYouDontWantTo
 	release
 	end
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_CliftonNotRequestedMon::
+	setspeaker SP_NAME_CLIFTON
 	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox Trade_Text_ThisIsntMon
 	release
 	end
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_CliftonAlreadyTraded::
+	setspeaker SP_NAME_CLIFTON
 	msgbox Trade_Text_HasTradedMonGrownStronger
 	release
 	end
@@ -42,6 +48,7 @@ CinnabarIsland_PokemonLab_Lounge_EventScript_CliftonAlreadyTraded::
 CinnabarIsland_PokemonLab_Lounge_EventScript_Norma::
 	lock
 	faceplayer
+	setspeaker SP_NAME_NORMA
 	setvar VAR_0x8008, INGAME_TRADE_TANGELA
 	copyvar VAR_0x8004, VAR_0x8008
 	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
@@ -60,23 +67,27 @@ CinnabarIsland_PokemonLab_Lounge_EventScript_Norma::
 	copyvar VAR_0x8005, VAR_0x800A
 	special CreateInGameTradePokemon
 	special DoInGameTradeScene
+	setspeaker SP_NAME_NORMA
 	msgbox Trade_Text_ThanksYoureAPal
 	setflag FLAG_DID_TANGENY_TRADE
 	release
 	end
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_NormaDeclineTrade::
+	setspeaker SP_NAME_NORMA
 	msgbox Trade_Text_ThatsTooBad
 	release
 	end
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_NormaNotRequestedMon::
+	setspeaker SP_NAME_NORMA
 	bufferspeciesname STR_VAR_1, VAR_0x8009
 	msgbox Trade_Text_ThisIsNoMon
 	release
 	end
 
 CinnabarIsland_PokemonLab_Lounge_EventScript_NormaAlreadyTraded::
+	setspeaker SP_NAME_NORMA
 	msgbox Trade_Text_HowIsMyOldMon
 	release
 	end

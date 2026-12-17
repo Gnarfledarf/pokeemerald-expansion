@@ -19,6 +19,7 @@ SixIsland_PokemonCenter_1F_OnFrame::
 
 SixIsland_PokemonCenter_1F_EventScript_RivalScene::
 	lockall
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_SIX_ISLAND_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -70,10 +71,12 @@ SixIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 SixIsland_PokemonCenter_1F_EventScript_Hiker::
+	setspeaker SP_NAME_HIKER
 	msgbox SixIsland_PokemonCenter_1F_Text_SomethingHiddenOnThisIsland, MSGBOX_NPC
 	end
 
 SixIsland_PokemonCenter_1F_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox SixIsland_PokemonCenter_1F_Text_SomeMonsEvolveByTradingWithHeldItem, MSGBOX_NPC
 	end
 
@@ -93,7 +96,7 @@ SixIsland_PokemonCenter_1F_Text_SomeMonsEvolveByTradingWithHeldItem::
 	.string "traded while holding specific items.$"
 
 SixIsland_PokemonCenter_1F_Text_RivalImpossibleToGetAllMonsAroundHere::
-	.string "{RIVAL}: Hey, {PLAYER}!\n"
+	.string "Hey, {PLAYER}!\n"
 	.string "How's your Pokédex filling up?\p"
 	.string "It looks like it's impossible to get\n"
 	.string "all the Pokémon by hanging around\l"

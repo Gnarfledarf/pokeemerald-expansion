@@ -2,6 +2,7 @@ Route8_WestEntrance_Frlg_MapScripts::
 	.byte 0
 
 Route8_WestEntrance_EventScript_Guard::
+	setspeaker SP_NAME_GUARD
 	msgbox Route8_WestEntrance_Text_HiHowsItGoing, MSGBOX_NPC
 	end
 
@@ -25,6 +26,7 @@ Route8_WestEntrance_EventScript_GuardTriggerBottom::
 
 Route8_WestEntrance_EventScript_GuardTrigger::
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_GUARD
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	goto_if_set FLAG_GOT_TEA, Route8_WestEntrance_EventScript_GiveTea

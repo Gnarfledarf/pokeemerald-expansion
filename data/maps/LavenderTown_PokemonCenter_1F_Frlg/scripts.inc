@@ -15,14 +15,17 @@ LavenderTown_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 LavenderTown_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox LavenderTown_PokemonCenter_1F_Text_RocketsDoAnythingForMoney, MSGBOX_NPC
 	end
 
 LavenderTown_PokemonCenter_1F_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox LavenderTown_PokemonCenter_1F_Text_CubonesMotherKilledByRockets, MSGBOX_NPC
 	end
 
 LavenderTown_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox LavenderTown_PokemonCenter_1F_Text_PeoplePayForCuboneSkulls, MSGBOX_NPC
 	end
 

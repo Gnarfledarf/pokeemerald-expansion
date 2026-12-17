@@ -11,10 +11,12 @@ SevenIsland_EventScript_IslandSign::
 	end
 
 SevenIsland_EventScript_OldWoman::
+	setspeaker SP_NAME_OLD_WOMAN
 	msgbox SevenIsland_Text_IslandsMadeInSevenDays, MSGBOX_NPC
 	end
 
 SevenIsland_EventScript_Scientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox SevenIsland_Text_IslandVirtuallyUntouched, MSGBOX_NPC
 	end
 

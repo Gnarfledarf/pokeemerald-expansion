@@ -2,20 +2,24 @@ CeladonCity_Restaurant_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_Restaurant_EventScript_Chef::
+	setspeaker SP_NAME_CHEF
 	msgbox CeladonCity_Restaurant_Text_TakingBreakRightNow, MSGBOX_NPC
 	end
 
 CeladonCity_Restaurant_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox CeladonCity_Restaurant_Text_OftenGoToDrugstore, MSGBOX_NPC
 	end
 
 CeladonCity_Restaurant_EventScript_CoinCaseMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	goto_if_set FLAG_GOT_COIN_CASE, CeladonCity_Restaurant_EventScript_AlreadyGotCoinCase
 	msgbox CeladonCity_Restaurant_Text_TakeThisImBusted
 	checkitemspace ITEM_COIN_CASE
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_Restaurant_EventScript_NoRoomForCoinCase
+	setspeaker SP_NAME_NONE
 	giveitem_msg CeladonCity_Restaurant_Text_ReceivedCoinCaseFromMan, ITEM_COIN_CASE
 	setflag FLAG_GOT_COIN_CASE
 	release
@@ -32,10 +36,12 @@ CeladonCity_Restaurant_EventScript_AlreadyGotCoinCase::
 	end
 
 CeladonCity_Restaurant_EventScript_WorkerM::
+	setspeaker SP_NAME_MAN
 	msgbox CeladonCity_Restaurant_Text_PsstBasementUnderGameCorner, MSGBOX_NPC
 	end
 
 CeladonCity_Restaurant_EventScript_FatMan::
+	setspeaker SP_NAME_MAN
 	msgbox CeladonCity_Restaurant_Text_ManLostItAllAtSlots, MSGBOX_NPC
 	end
 

@@ -13,6 +13,8 @@ EventScript_AfterWhiteOutHeal_Frlg::
 
 EventScript_PkmnCenterNurse_Frlg::
 @ goto_if_questlog EventScript_ReleaseEnd
+	setspeaker SP_NAME_NURSE
+	textcolor NPC_TEXT_COLOR_FEMALE
 	goto_if_set FLAG_SYS_GAME_CLEAR, EventScript_PkmnCenterNurse_Champ_Frlg
 	gettime
 	switch VAR_0x8003

@@ -8,6 +8,7 @@ SilphCo_2F_OnLoad::
 	end
 
 SilphCo_2F_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	goto_if_unset FLAG_GOT_TM73, SilphCo_2F_EventScript_Woman_Give_ThunderWave
 	msgbox SilphCo_2F_Text_Woman_GaveThunderWave, MSGBOX_NPC
 	end
@@ -19,11 +20,13 @@ SilphCo_2F_EventScript_Woman_Give_ThunderWave::
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
 	bufferitemname STR_VAR_2, ITEM_TM73
 	playfanfare MUS_LEVEL_UP
+	setspeaker SP_NAME_NONE
 	message gText_ObtainedTheItem
 	waitmessage
 	waitfanfare
 	additem ITEM_TM73
 	msgbox SilphCo_2F_Text_TM73Away
+	setspeaker SP_NAME_WOMAN
 	call EventScript_RestorePrevTextColor
 	setflag FLAG_GOT_TM73
 	msgbox SilphCo_2F_Text_Woman_GaveThunderWave, MSGBOX_NPC

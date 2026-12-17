@@ -5,6 +5,7 @@ Route4_EventScript_Unused::
 	end
 
 Route4_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox Route4_Text_TrippedOverGeodude, MSGBOX_NPC
 	end
 

@@ -2,14 +2,17 @@ Route2_ViridianForest_NorthEntrance_Frlg_MapScripts::
 	.byte 0
 
 Route2_ViridianForest_NorthEntrance_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox Route2_ViridianForest_NorthEntrance_Text_ManyMonsOnlyInForests, MSGBOX_NPC
 	end
 
 Route2_ViridianForest_NorthEntrance_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox Route2_ViridianForest_NorthEntrance_Text_CanCutSkinnyTrees, MSGBOX_NPC
 	end
 
 Route2_ViridianForest_NorthEntrance_EventScript_CooltrainerF::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox Route2_ViridianForest_NorthEntrance_Text_CanCancelEvolution, MSGBOX_NPC
 	end
 

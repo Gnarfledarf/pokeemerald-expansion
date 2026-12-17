@@ -2,20 +2,24 @@ CeladonCity_Condominiums_3F_Frlg_MapScripts::
 	.byte 0
 
 CeladonCity_Condominiums_3F_EventScript_Programmer::
+	setspeaker SP_NAME_ROCKER
 	msgbox CeladonCity_Condominiums_3F_Text_ImTheProgrammer, MSGBOX_NPC
 	end
 
 CeladonCity_Condominiums_3F_EventScript_GraphicArtist::
+	setspeaker SP_NAME_POKEMANIAC
 	msgbox CeladonCity_Condominiums_3F_Text_ImTheGraphicArtist, MSGBOX_NPC
 	end
 
 CeladonCity_Condominiums_3F_EventScript_Writer::
+	setspeaker SP_NAME_MAN
 	msgbox CeladonCity_Condominiums_3F_Text_IWroteTheStory, MSGBOX_NPC
 	end
 
 CeladonCity_Condominiums_3F_EventScript_Designer::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	specialvar VAR_RESULT, HasAllKantoMons
 	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Condominiums_3F_EventScript_CompletedPokedex
 	msgbox CeladonCity_Condominiums_3F_Text_ImGameDesignerShowMeFinishedPokedex

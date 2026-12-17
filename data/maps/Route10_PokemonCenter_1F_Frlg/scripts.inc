@@ -18,20 +18,24 @@ Route10_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 Route10_PokemonCenter_1F_EventScript_FatMan::
+	setspeaker SP_NAME_MAN
 	msgbox Route10_PokemonCenter_1F_Text_NuggetUselessSoldFor5000, MSGBOX_NPC
 	end
 
 Route10_PokemonCenter_1F_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox Route10_PokemonCenter_1F_Text_EveryTypeStrongerThanOthers, MSGBOX_NPC
 	end
 
 Route10_PokemonCenter_1F_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender, MSGBOX_NPC
 	end
 
 Route10_PokemonCenter_1F_EventScript_Aide::
 	lock
 	faceplayer
+	setspeaker SP_NAME_AIDE
 	call Route10_PokemonCenter_1F_EventScript_GetAideRequestInfo
 	goto_if_set FLAG_GOT_EVERSTONE_FROM_OAKS_AIDE, Route10_PokemonCenter_1F_EventScript_AlreadyGotEverstone
 	msgbox Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaught20Mons, MSGBOX_YESNO
@@ -44,8 +48,10 @@ Route10_PokemonCenter_1F_EventScript_Aide::
 	msgbox Route10_PokemonCenter_1F_Text_GreatHereYouGo
 	checkitemspace ITEM_EVERSTONE
 	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
+	setspeaker SP_NAME_NONE
 	giveitem_msg Route10_PokemonCenter_1F_Text_ReceivedEverstoneFromAide, ITEM_EVERSTONE
 	setflag FLAG_GOT_EVERSTONE_FROM_OAKS_AIDE
+	setspeaker SP_NAME_AIDE
 	msgbox Route10_PokemonCenter_1F_Text_ExplainEverstone
 	release
 	end

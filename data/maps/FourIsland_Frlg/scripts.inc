@@ -25,6 +25,7 @@ FourIsland_OnFrame::
 
 FourIsland_EventScript_RivalScene::
 	lockall
+	setspeaker SP_NAME_RIVAL
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_FOUR_ISLAND_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -70,6 +71,7 @@ FourIsland_Movement_PlayerWatchRivalExit::
 FourIsland_EventScript_DaycareMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_DAY_CARE_MAN
 	special GetDaycareMonNicknames
 	specialvar VAR_RESULT, GetDaycareState
 	goto_if_eq VAR_RESULT, DAYCARE_EGG_WAITING, FourIsland_EventScript_DaycareEggWaiting
@@ -98,8 +100,10 @@ FourIsland_EventScript_DaycareAcceptEgg::
 	end
 
 FourIsland_EventScript_DaycareReceivedEgg::
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message DayCare_Text_ReceivedEgg
+	setspeaker SP_NAME_DAY_CARE_MAN
 	call EventScript_RestorePrevTextColor
 	playfanfare MUS_LEVEL_UP
 	waitfanfare
@@ -129,6 +133,7 @@ FourIsland_EventScript_CheckOnTwoMons::
 FourIsland_EventScript_OldWoman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_OLD_WOMAN
 	goto_if_set FLAG_IS_CHAMPION, FourIsland_EventScript_OldWomanLoreleiLeft
 	msgbox FourIsland_Text_LoreleiHasReturned
 	release
@@ -143,12 +148,14 @@ FourIsland_EventScript_OldWomanLoreleiLeft::
 FourIsland_EventScript_LittleGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIRL
 	famechecker FAMECHECKER_LORELEI, 4
 	msgbox FourIsland_Text_LoreleiHasLotsOfStuffedDolls
 	release
 	end
 
 FourIsland_EventScript_FatMan::
+	setspeaker SP_NAME_MAN
 	msgbox FourIsland_Text_MadeSlushieUsingIcefallCaveIce, MSGBOX_NPC
 	end
 
@@ -179,7 +186,7 @@ FourIsland_Text_LoreleiMetLaprasAsChild::
 	.string "her ever since.$"
 
 FourIsland_Text_RivalAlreadyGotEggBeSmellingYa::
-	.string "{RIVAL}: Hey!\n"
+	.string "Hey!\n"
 	.string "{PLAYER}!\p"
 	.string "What are you doing here in the\n"
 	.string "Sevii Islands?\p"
@@ -214,5 +221,5 @@ FourIsland_Text_MadeSlushieUsingIcefallCaveIce::
 	.string "It's chilly and tasty!$"
 
 FourIsland_Text_LoreleisHouse::
-	.string "Lorelei'S House$"
+	.string "Lorelei's House$"
 

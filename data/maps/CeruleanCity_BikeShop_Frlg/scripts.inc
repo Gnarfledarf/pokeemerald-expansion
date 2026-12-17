@@ -4,6 +4,7 @@ CeruleanCity_BikeShop_Frlg_MapScripts::
 CeruleanCity_BikeShop_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	goto_if_set FLAG_GOT_BICYCLE, CeruleanCity_BikeShop_EventScript_AlreadyGotBicycle
 	goto_if_set FLAG_GOT_BIKE_VOUCHER, CeruleanCity_BikeShop_EventScript_ExchangeBikeVoucher
 	showmoneybox 0, 0
@@ -32,10 +33,12 @@ CeruleanCity_BikeShop_EventScript_ClerkGoodbye::
 
 CeruleanCity_BikeShop_EventScript_ExchangeBikeVoucher::
 	msgbox CeruleanCity_BikeShop_Text_OhBikeVoucherHereYouGo
+	setspeaker SP_NAME_NONE
 	msgreceiveditem CeruleanCity_BikeShop_Text_ExchangedVoucherForBicycle, ITEM_BICYCLE, 1, MUS_RG_OBTAIN_KEY_ITEM
 	setflag FLAG_GOT_BICYCLE
 	additem ITEM_BICYCLE
 	removeitem ITEM_BIKE_VOUCHER
+	setspeaker SP_NAME_CLERK
 	msgbox CeruleanCity_BikeShop_Text_ThankYouComeAgain
 	release
 	end
@@ -52,12 +55,14 @@ CeruleanCity_BikeShop_EventScript_NoRoomForBicycle::
 	end
 
 CeruleanCity_BikeShop_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox CeruleanCity_BikeShop_Text_CityBikeGoodEnoughForMe, MSGBOX_NPC
 	end
 
 CeruleanCity_BikeShop_EventScript_Youngster::
 	lock
 	faceplayer
+	setspeaker SP_NAME_YOUNGSTER
 	goto_if_set FLAG_GOT_BICYCLE, CeruleanCity_BikeShop_EventScript_YoungsterHaveBike
 	msgbox CeruleanCity_BikeShop_Text_BikesCoolButExpensive
 	release

@@ -4,6 +4,7 @@ ViridianCity_School_Frlg_MapScripts::
 ViridianCity_School_EventScript_Lass::
 	lock
 	faceplayer
+	setspeaker SP_NAME_LASS
 	msgbox ViridianCity_School_Text_TryingToMemorizeNotes
 	closemessage
 	applymovement LOCALID_SCHOOL_LASS, Common_Movement_WalkInPlaceFasterUp
@@ -14,6 +15,7 @@ ViridianCity_School_EventScript_Lass::
 ViridianCity_School_EventScript_Woman::
 	lock
 	faceplayer
+	setspeaker SP_NAME_TEACHER
 	goto_if_set FLAG_GOT_QUICK_CLAW_IN_TRAINER_SCHOOL, ViridianCity_School_EventScript_Woman_ReadBlackboardCarefully
     compare VAR_BADGE_COUNT, 1
     goto_if_ge ViridianCity_School_EventScript_Woman_GotGymBadge

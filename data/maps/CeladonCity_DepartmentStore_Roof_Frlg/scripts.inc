@@ -4,6 +4,7 @@ CeladonCity_DepartmentStore_Roof_Frlg_MapScripts::
 CeladonCity_DepartmentStore_Roof_EventScript_ThirstyGirl::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GIRL
 	call CeladonCity_DepartmentStore_Roof_EventScript_CheckPlayerHasDrinks
 	goto_if_eq VAR_TEMP_1, 0, CeladonCity_DepartmentStore_Roof_EventScript_IWantDrink
 	goto CeladonCity_DepartmentStore_Roof_EventScript_AskGiveDrink
@@ -32,6 +33,7 @@ CeladonCity_DepartmentStore_Roof_EventScript_SetHasLemonade::
 	return
 
 CeladonCity_DepartmentStore_Roof_EventScript_AskGiveDrink::
+	setspeaker SP_NAME_GIRL
 	msgbox CeladonCity_DepartmentStore_Roof_Text_ImThirstyGiveHerDrink, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CeladonCity_DepartmentStore_Roof_EventScript_DontGiveDrink
 	textcolor NPC_TEXT_COLOR_NEUTRAL
@@ -140,12 +142,14 @@ CeladonCity_DepartmentStore_Roof_EventScript_GiveDrink::
 	checkitemspace VAR_0x8009
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_DepartmentStore_Roof_EventScript_NoRoomForReward
 	additem VAR_0x8009
+	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	playfanfare MUS_LEVEL_UP
 	message Text_ReceivedItemFromLittleGirl
 	waitmessage
 	waitfanfare
 	putitemaway VAR_0x8009
+	setspeaker SP_NAME_GIRL
 	call EventScript_RestorePrevTextColor
 	call_if_eq VAR_0x8008, ITEM_FRESH_WATER, CeladonCity_DepartmentStore_Roof_EventScript_ExplainTM16
 	call_if_eq VAR_0x8008, ITEM_SODA_POP, CeladonCity_DepartmentStore_Roof_EventScript_ExplainTM20
@@ -188,6 +192,7 @@ CeladonCity_DepartmentStore_Roof_EventScript_NotThirstyAfterAll::
 	end
 
 CeladonCity_DepartmentStore_Roof_EventScript_CooltrainerM::
+	setspeaker SP_NAME_ACE_TRAINER
 	msgbox CeladonCity_DepartmentStore_Roof_Text_MySisterIsImmature, MSGBOX_NPC
 	end
 

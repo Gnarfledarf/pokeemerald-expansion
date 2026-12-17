@@ -4,6 +4,7 @@ CeruleanCity_House1_Frlg_MapScripts::
 CeruleanCity_House1_EventScript_BadgeGuy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_BADGE_GUY
 	msgbox CeruleanCity_House1_Text_BadgesHaveAmazingSecrets
 	goto CeruleanCity_House1_EventScript_DescribeAnotherBadge
 	end

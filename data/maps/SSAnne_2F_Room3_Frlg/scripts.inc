@@ -2,10 +2,12 @@ SSAnne_2F_Room3_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_2F_Room3_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox SSAnne_2F_Room3_Text_SeenMonsFerryPeople, MSGBOX_NPC
 	end
 
 SSAnne_2F_Room3_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox SSAnne_2F_Room3_Text_SomeTreesCanBeCutDown, MSGBOX_NPC
 	end
 

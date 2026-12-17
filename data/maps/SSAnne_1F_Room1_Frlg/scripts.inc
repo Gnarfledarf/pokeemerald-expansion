@@ -2,6 +2,7 @@ SSAnne_1F_Room1_Frlg_MapScripts::
 	.byte 0
 
 SSAnne_1F_Room1_EventScript_Gentleman::
+	setspeaker SP_NAME_GENTLEMAN
 	msgbox SSAnne_1F_Room1_Text_ImAGlobalPoliceAgent, MSGBOX_NPC
 	end
 

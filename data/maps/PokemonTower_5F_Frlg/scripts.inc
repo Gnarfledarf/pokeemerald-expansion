@@ -2,6 +2,7 @@ PokemonTower_5F_Frlg_MapScripts::
 	.byte 0
 
 PokemonTower_5F_EventScript_Channeler::
+	setspeaker SP_NAME_CHANNELER
 	msgbox PokemonTower_5F_Text_RestHereInPurifiedSpace, MSGBOX_NPC
 	end
 

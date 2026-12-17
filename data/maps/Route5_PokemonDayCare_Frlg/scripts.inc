@@ -40,7 +40,7 @@ Route5_PokemonDayCare_Text_ThankYouHeresMon::
 
 Route5_PokemonDayCare_Text_PlayerGotMonBack::
 	.string "{PLAYER} got {STR_VAR_1} back\n"
-	.string "from the Day-Care MAN.$"
+	.string "from the Day-Care Man.$"
 
 Route5_PokemonDayCare_Text_OnlyHaveOneMonWithYou::
 	.string "Oh? You only have one Pokémon\n"

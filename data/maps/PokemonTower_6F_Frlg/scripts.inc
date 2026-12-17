@@ -4,6 +4,7 @@ PokemonTower_6F_Frlg_MapScripts::
 PokemonTower_6F_EventScript_MarowakGhost::
 	lockall
 	textcolor NPC_TEXT_COLOR_MON
+	setspeaker SP_NAME_GHOST
 	msgbox PokemonTower_6F_Text_BeGoneIntruders
 	setwildbattle SPECIES_MAROWAK, 30
 	special StartMarowakBattle

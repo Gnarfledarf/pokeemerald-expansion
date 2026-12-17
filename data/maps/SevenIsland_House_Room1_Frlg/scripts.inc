@@ -31,6 +31,7 @@ SevenIsland_House_Room1_OnFrame::
 
 SevenIsland_House_Room1_EventScript_OldWomanCommentOnBattle::
 	lockall
+	setspeaker SP_NAME_OLD_WOMAN
 	textcolor NPC_TEXT_COLOR_FEMALE
 	applymovement LOCALID_PLAYER, SevenIsland_House_Room1_Movement_PlayerReEnterRoom
 	waitmovement 0

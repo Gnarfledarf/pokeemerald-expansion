@@ -7,20 +7,24 @@ CeladonCity_OnTransition::
 	end
 
 CeladonCity_EventScript_LittleGirl::
+	setspeaker SP_NAME_GIRL
 	msgbox CeladonCity_Text_GotMyKoffingInCinnabar, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_OldMan1::
 	lock
+	setspeaker SP_NAME_OLD_MAN
 	msgbox CeladonCity_Text_GymIsGreatFullOfWomen
 	release
 	end
 
 CeladonCity_EventScript_Woman::
+	setspeaker SP_NAME_WOMAN
 	msgbox CeladonCity_Text_GameCornerIsBadForCitysImage, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_OldMan2::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox CeladonCity_Text_BlewItAllAtSlots, MSGBOX_NPC
 	end
 
@@ -31,6 +35,7 @@ CeladonCity_EventScript_SoftboiledTutor::
 CeladonCity_EventScript_FatMan::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	msgbox CeladonCity_Text_MyTrustedPalPoliwrath
 	closemessage
 	applymovement LOCALID_CELADON_FAT_MAN, Common_Movement_FaceOriginalDirection
@@ -52,18 +57,22 @@ CeladonCity_EventScript_Poliwrath::
 	end
 
 CeladonCity_EventScript_RocketGrunt1::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeladonCity_Text_KeepOutOfTeamRocketsWay, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_RocketGrunt2::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeladonCity_Text_GetLostOrIllPunchYou, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox CeladonCity_Text_ScaldedTongueOnTea, MSGBOX_NPC
 	end
 
 CeladonCity_EventScript_SilphCoScientist::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox CeladonCity_Text_SomeoneStoleSilphScope, MSGBOX_NPC
 	end
 

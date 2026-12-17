@@ -23,6 +23,7 @@ MtEmber_Exterior_EventScript_OpenCave::
 
 MtEmber_Exterior_EventScript_Grunt1::
 	lock
+	setspeaker SP_NAME_TEAM_ROCKET
 	goto_if_defeated TRAINER_TEAM_ROCKET_GRUNT_43, MtEmber_Exterior_EventScript_Grunt1Defeated
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4, MtEmber_Exterior_EventScript_BattleGrunt1
 	msgbox MtEmber_Exterior_Text_WellTryDiggingHere
@@ -40,12 +41,14 @@ MtEmber_Exterior_EventScript_BattleGrunt1::
 	playbgm MUS_RG_ENCOUNTER_ROCKET, 0
 	msgbox MtEmber_Exterior_Text_Grunt1Intro
 	trainerbattle_no_intro TRAINER_TEAM_ROCKET_GRUNT_43, MtEmber_Exterior_Text_Grunt1Defeat
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox MtEmber_Exterior_Text_Grunt1PostBattle
 	goto_if_defeated TRAINER_TEAM_ROCKET_GRUNT_44, MtEmber_Exterior_EventScript_DefeatedBothGrunts
 	release
 	end
 
 MtEmber_Exterior_EventScript_DefeatedBothGrunts::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox MtEmber_Exterior_Text_WellRegroupDontStepInsideThere
 	closemessage
 	fadescreenswapbuffers FADE_TO_BLACK
@@ -58,6 +61,7 @@ MtEmber_Exterior_EventScript_DefeatedBothGrunts::
 MtEmber_Exterior_EventScript_Grunt2::
 	lock
 	faceplayer
+	setspeaker SP_NAME_TEAM_ROCKET
 	goto_if_defeated TRAINER_TEAM_ROCKET_GRUNT_44, MtEmber_Exterior_EventScript_DefeatedGrunt2
 	goto_if_eq VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 4, MtEmber_Exterior_EventScript_BattleGrunt2
 	msgbox MtEmber_Exterior_Text_YoureInTheWayGetLost
@@ -73,9 +77,11 @@ MtEmber_Exterior_EventScript_DefeatedGrunt2::
 	end
 
 MtEmber_Exterior_EventScript_BattleGrunt2::
+	setspeaker SP_NAME_TEAM_ROCKET
 	playbgm MUS_RG_ENCOUNTER_ROCKET, 0
 	msgbox MtEmber_Exterior_Text_Grunt2Intro
 	trainerbattle_no_intro TRAINER_TEAM_ROCKET_GRUNT_44, MtEmber_Exterior_Text_Grunt2Defeat
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox MtEmber_Exterior_Text_Grunt2PostBattle
 	goto_if_defeated TRAINER_TEAM_ROCKET_GRUNT_43, MtEmber_Exterior_EventScript_DefeatedBothGrunts
 	release
@@ -83,6 +89,7 @@ MtEmber_Exterior_EventScript_BattleGrunt2::
 
 MtEmber_Exterior_EventScript_RocketPasswordScene::
 	lockall
+	setspeaker SP_NAME_GRUNT_A
 	textcolor NPC_TEXT_COLOR_MALE
 	msgbox MtEmber_Exterior_Text_PunchedThroughAtLast
 	message MtEmber_Exterior_Text_WhatsPasswordAgain
@@ -91,6 +98,7 @@ MtEmber_Exterior_EventScript_RocketPasswordScene::
 	applymovement LOCALID_MT_EMBER_GRUNT2, Common_Movement_QuestionMark
 	waitmovement 0
 	waitbuttonpress
+	setspeaker SP_NAME_GRUNT_B
 	msgbox MtEmber_Exterior_Text_FirstPasswordGoldeen
 	applymovement LOCALID_MT_EMBER_GRUNT1, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -102,6 +110,7 @@ MtEmber_Exterior_EventScript_RocketPasswordScene::
 	applymovement LOCALID_MT_EMBER_GRUNT2, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	call MtEmber_Exterior_EventScript_RocketsFaceDown
+	setspeaker SP_NAME_GRUNT_A
 	msgbox MtEmber_Exterior_Text_SnoopsBeenListeningIn
 	setvar VAR_MAP_SCENE_MT_EMBER_EXTERIOR, 2
 	releaseall

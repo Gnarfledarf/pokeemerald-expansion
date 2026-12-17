@@ -202,6 +202,7 @@ VermilionCity_Gym_EventScript_SetBeamsOn::
 	return
 
 VermilionCity_Gym_EventScript_LtSurge::
+	setspeaker SP_NAME_LT_SURGE
 	famechecker FAMECHECKER_LTSURGE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_single TRAINER_LEADER_LT_SURGE, VermilionCity_Gym_Text_LtSurgeIntro, VermilionCity_Gym_Text_LtSurgeDefeat, VermilionCity_Gym_EventScript_DefeatedLtSurge, NO_MUSIC
 	goto_if_unset FLAG_GOT_TM34_FROM_SURGE, VermilionCity_Gym_EventScript_GiveTM34
@@ -210,6 +211,7 @@ VermilionCity_Gym_EventScript_LtSurge::
 	end
 
 VermilionCity_Gym_EventScript_DefeatedLtSurge::
+	setspeaker SP_NAME_LT_SURGE
 	famechecker FAMECHECKER_LTSURGE, 1
 	call_if_unset FLAG_GOT_HM05, VermilionCity_Gym_EventScript_ShowOaksAide
 	clearflag FLAG_HIDE_FAME_CHECKER_LT_SURGE_JOURNAL
@@ -228,13 +230,16 @@ VermilionCity_Gym_EventScript_GiveTM34::
 	msgbox VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis
 	checkitemspace ITEM_TM34
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_Gym_EventScript_NoRoomForTM34
+	setspeaker SP_NAME_NONE
 	giveitem_msg VermilionCity_Gym_Text_ReceivedTM34FromLtSurge, ITEM_TM34
 	setflag FLAG_GOT_TM34_FROM_SURGE
+	setspeaker SP_NAME_LT_SURGE
 	msgbox VermilionCity_Gym_Text_ExplainTM34
 	release
 	end
 
 VermilionCity_Gym_EventScript_NoRoomForTM34::
+	setspeaker SP_NAME_LT_SURGE
 	msgbox VermilionCity_Gym_Text_MakeRoomInYourBag
 	release
 	end
@@ -264,6 +269,7 @@ VermilionCity_Gym_EventScript_DefeatedTucker::
 VermilionCity_Gym_EventScript_GymGuy::
 	lock
 	faceplayer
+	setspeaker SP_NAME_GYM_GUIDE
 	goto_if_set FLAG_DEFEATED_LT_SURGE, VermilionCity_Gym_EventScript_GymGuyPostVictory
 	msgbox VermilionCity_Gym_Text_GymGuyAdvice
 	release
@@ -306,7 +312,7 @@ VermilionCity_Gym_Text_LtSurgePostBattle::
 VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis::
 	.string "The Thunder Badge cranks up your\n"
 	.string "Pokémon's Speed!\p"
-	.string "It also lets your Pokémon FLY\n"
+	.string "It also lets your Pokémon Fly\n"
 	.string "lightning-quick anytime, kid!\p"
 	.string "You're special, kid!\n"
 	.string "Take this!$"
@@ -378,7 +384,7 @@ VermilionCity_Gym_Text_GymGuyAdvice::
 	.string "Lightning American!\p"
 	.string "He's an expert on electric\n"
 	.string "Pokémon.\p"
-	.string "Bird/Water-type Pokémon match\n"
+	.string "Flying/Water-type Pokémon match\n"
 	.string "poorly against the Electric type.\p"
 	.string "Beware of paralysis, too.\p"
 	.string "Lt. Surge is very cautious.\p"

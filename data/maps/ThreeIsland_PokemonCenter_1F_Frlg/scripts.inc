@@ -15,14 +15,17 @@ ThreeIsland_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 ThreeIsland_PokemonCenter_1F_EventScript_Sailor::
+	setspeaker SP_NAME_SAILOR
 	msgbox ThreeIsland_PokemonCenter_1F_Text_ImpossibleToSurfBetweenIslands, MSGBOX_NPC
 	end
 
 ThreeIsland_PokemonCenter_1F_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox ThreeIsland_PokemonCenter_1F_Text_AlwaysBerriesInBerryForest, MSGBOX_NPC
 	end
 
 ThreeIsland_PokemonCenter_1F_EventScript_Rocker::
+	setspeaker SP_NAME_ROCKER
 	msgbox ThreeIsland_PokemonCenter_1F_Text_PCNetworkCanLinkWithKanto, MSGBOX_NPC
 	end
 

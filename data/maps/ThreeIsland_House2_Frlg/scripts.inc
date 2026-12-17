@@ -4,12 +4,14 @@ ThreeIsland_House2_Frlg_MapScripts::
 ThreeIsland_House2_EventScript_Man::
 	lock
 	faceplayer
+	setspeaker SP_NAME_MAN
 	famechecker FAMECHECKER_SABRINA, 1
 	msgbox ThreeIsland_House2_Text_IAdmireSabrina
 	release
 	end
 
 ThreeIsland_House2_EventScript_Rocker::
+	setspeaker SP_NAME_ROCKER
 	msgbox ThreeIsland_House2_Text_CantMakeThisSpoonBend, MSGBOX_NPC
 	end
 
@@ -24,7 +26,7 @@ ThreeIsland_House2_Text_CantMakeThisSpoonBend::
 ThreeIsland_House2_Text_IAdmireSabrina::
 	.string "You know about a girl Gym Leader\n"
 	.string "in Saffron City?\p"
-	.string "She uses PSYCHIC-type Pokémon,\n"
+	.string "She uses Psychic-type Pokémon,\n"
 	.string "right?\p"
 	.string "I admire her, I really do.\p"
 	.string "I've heard that she's one cool\n"

@@ -2,7 +2,9 @@ SixIsland_OutcastIsland_Frlg_MapScripts::
 	.byte 0
 
 SixIsland_OutcastIsland_EventScript_Rocket::
+	setspeaker SP_NAME_TEAM_ROCKET
 	trainerbattle_single TRAINER_TEAM_ROCKET_GRUNT_46, SixIsland_OutcastIsland_Text_RocketIntro, SixIsland_OutcastIsland_Text_RocketDefeat
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox SixIsland_OutcastIsland_Text_RocketPostBattle, MSGBOX_AUTOCLOSE
 	end
 

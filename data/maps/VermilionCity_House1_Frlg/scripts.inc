@@ -4,6 +4,7 @@ VermilionCity_House1_Frlg_MapScripts::
 VermilionCity_House1_EventScript_FishingGuru::
 	lock
 	faceplayer
+	setspeaker SP_NAME_FISHING_GURU
 	goto_if_set FLAG_GOT_OLD_ROD, VermilionCity_House1_EventScript_AlreadyGotOldRod
 	msgbox VermilionCity_House1_Text_ImFishingGuruDoYouLikeToFish, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, VermilionCity_House1_EventScript_GiveOldRod
@@ -21,8 +22,10 @@ VermilionCity_House1_EventScript_GiveOldRod::
 	goto_if_eq VAR_RESULT, FALSE, VermilionCity_House1_EventScript_NoRoomForOldRod
 	additem ITEM_OLD_ROD
 	msgbox VermilionCity_House1_Text_TakeThisAndFish
+	setspeaker SP_NAME_NONE
 	msgreceiveditem VermilionCity_House1_Text_ReceivedOldRodFromFishingGuru, ITEM_OLD_ROD
 	setflag FLAG_GOT_OLD_ROD
+	setspeaker SP_NAME_FISHING_GURU
 	msgbox VermilionCity_House1_Text_FishingIsAWayOfLife
 	release
 	end
