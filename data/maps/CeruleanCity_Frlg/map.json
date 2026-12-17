@@ -400,7 +400,7 @@
     {
       "type": "trigger",
       "x": 22,
-      "y": 5,
+      "y": 6,
       "elevation": 5,
       "var": "VAR_MAP_SCENE_CERULEAN_CITY_RIVAL",
       "var_value": "0",
@@ -409,7 +409,7 @@
     {
       "type": "trigger",
       "x": 23,
-      "y": 5,
+      "y": 6,
       "elevation": 5,
       "var": "VAR_MAP_SCENE_CERULEAN_CITY_RIVAL",
       "var_value": "0",
@@ -418,7 +418,7 @@
     {
       "type": "trigger",
       "x": 24,
-      "y": 5,
+      "y": 6,
       "elevation": 5,
       "var": "VAR_MAP_SCENE_CERULEAN_CITY_RIVAL",
       "var_value": "0",
