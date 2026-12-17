@@ -358,6 +358,7 @@ static bool32 NONNULL BagPocket_AddItem(struct BagPocket *pocket, enum Item item
         {
             if (!CheckBagHasItem(ITEM_BERRY_POUCH, 1))
                 AddBagItem(ITEM_BERRY_POUCH, 1);
+                FlagSet(FLAG_SYS_GOT_BERRY_POUCH);
         }
     }
 
