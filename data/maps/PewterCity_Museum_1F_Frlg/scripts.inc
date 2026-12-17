@@ -4,6 +4,7 @@ PewterCity_Museum_1F_Frlg_MapScripts::
 PewterCity_Museum_1F_EventScript_Scientist1::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 	goto_if_eq VAR_FACING, DIR_WEST, PewterCity_Museum_1F_EventScript_Scientist1BehindCounter
 	goto_if_eq VAR_FACING, DIR_SOUTH, PewterCity_Museum_1F_EventScript_Scientist1BehindCounter
 	goto_if_eq VAR_FACING, DIR_NORTH, PewterCity_Museum_1F_EventScript_Scientist1BehindCounter
@@ -56,6 +57,7 @@ PewterCity_Museum_1F_EventScript_EntranceTriggerRight::
 	end
 
 PewterCity_Museum_1F_EventScript_EntranceTrigger::
+	setspeaker SP_NAME_RECEPTIONIST
 	textcolor NPC_TEXT_COLOR_MALE
 	showmoneybox 0, 0
 	msgbox PewterCity_Museum_1F_Text_Its50YForChildsTicket, MSGBOX_YESNO
@@ -79,6 +81,7 @@ PewterCity_Museum_1F_EventScript_TryPayForTicket::
 	removemoney 50
 	updatemoneybox
 	waitse
+	setspeaker SP_NAME_RECEPTIONIST
 	msgbox PewterCity_Museum_1F_Text_Right50YThankYou
 	setvar VAR_MAP_SCENE_PEWTER_CITY_MUSEUM_1F, 1
 	hidemoneybox
@@ -132,22 +135,26 @@ PewterCity_Museum_1F_Movement_ApproachCounterRight::
 	step_end
 
 PewterCity_Museum_1F_EventScript_Scientist2::
+	setspeaker SP_NAME_SCIENTIST
 	msgbox PewterCity_Museum_1F_Text_WeHaveTwoFossilsOnExhibit, MSGBOX_NPC
 	end
 
 PewterCity_Museum_1F_EventScript_OldMan::
+	setspeaker SP_NAME_OLD_MAN
 	msgbox PewterCity_Museum_1F_Text_ShouldBeGratefulForLongLife, MSGBOX_NPC
 	end
 
 PewterCity_Museum_1F_EventScript_OldAmberScientist::
 	lock
 	faceplayer
+	setspeaker SP_NAME_SCIENTIST
 	goto_if_set FLAG_GOT_OLD_AMBER, PewterCity_Museum_1F_EventScript_AlreadyGotOldAmber
 	msgbox PewterCity_Museum_1F_Text_WantYouToGetAmberExamined
 	checkitemspace ITEM_OLD_AMBER
 	goto_if_eq VAR_RESULT, FALSE, PewterCity_Museum_1F_EventScript_NoRoomForOldAmber
 	setflag FLAG_GOT_OLD_AMBER
 	removeobject LOCALID_OLD_AMBER
+	setspeaker SP_NAME_NONE
 	giveitem_msg PewterCity_Museum_1F_Text_ReceivedOldAmberFromMan, ITEM_OLD_AMBER, 1, MUS_RG_OBTAIN_KEY_ITEM
 	release
 	end

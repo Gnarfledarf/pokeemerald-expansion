@@ -2,16 +2,19 @@ PewterCity_Mart_Frlg_MapScripts::
 	.byte 0
 
 PewterCity_Mart_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox PewterCity_Mart_Text_BoughtWeirdFishFromShadyGuy, MSGBOX_NPC
 	end
 
 PewterCity_Mart_EventScript_Boy::
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_Mart_Text_GoodThingsIfRaiseMonsDiligently, MSGBOX_NPC
 	end
 
 PewterCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart PewterCity_Mart_Items

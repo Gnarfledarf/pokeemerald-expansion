@@ -2,16 +2,19 @@ SaffronCity_Mart_Frlg_MapScripts::
 	.byte 0
 
 SaffronCity_Mart_EventScript_Lass::
+	setspeaker SP_NAME_LASS
 	msgbox SaffronCity_Mart_Text_ReviveIsCostly, MSGBOX_NPC
 	end
 
 SaffronCity_Mart_EventScript_Youngster::
+	setspeaker SP_NAME_YOUNGSTER
 	msgbox SaffronCity_Mart_Text_MaxRepelMoreEffectiveThanSuper, MSGBOX_NPC
 	end
 
 SaffronCity_Mart_EventScript_Clerk::
 	lock
 	faceplayer
+	setspeaker SP_NAME_CLERK
 	message gText_HowMayIServeYou
 	waitmessage
 	pokemart SaffronCity_Mart_Items

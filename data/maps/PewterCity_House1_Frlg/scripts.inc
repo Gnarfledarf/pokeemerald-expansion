@@ -2,11 +2,13 @@ PewterCity_House1_Frlg_MapScripts::
 	.byte 0
 
 PewterCity_House1_EventScript_BaldingMan::
+	setspeaker SP_NAME_MAN
 	msgbox PewterCity_House1_Text_TradeMonsAreFinicky, MSGBOX_NPC
 	end
 
 PewterCity_House1_EventScript_LittleBoy::
 	lock
+	setspeaker SP_NAME_BOY
 	msgbox PewterCity_House1_Text_NidoranSit
 	call PewterCity_House1_EventScript_DoNidoranCry
 	release

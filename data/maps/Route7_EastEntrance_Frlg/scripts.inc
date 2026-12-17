@@ -2,6 +2,7 @@ Route7_EastEntrance_Frlg_MapScripts::
 	.byte 0
 
 Route7_EastEntrance_EventScript_Guard::
+	setspeaker SP_NAME_GUARD
 	msgbox Route7_EastEntrance_Text_HiHowsItGoing, MSGBOX_NPC
 	end
 
@@ -25,6 +26,7 @@ Route7_EastEntrance_EventScript_GuardTriggerBottom::
 
 Route7_EastEntrance_EventScript_GuardTrigger::
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_GUARD
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	goto_if_set FLAG_GOT_TEA, Route7_EastEntrance_EventScript_GiveTea
