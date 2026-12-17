@@ -24,7 +24,7 @@ CeladonCity_GameCorner_EventScript_CoinsClerk::
 	faceplayer
 	setspeaker SP_NAME_CLERK
 	showmoneybox 0, 0
-	showcoinsbox 1, 6
+	showcoinsbox 0, 5
 	message CeladonCity_GameCorner_Text_WelcomeBuySomeCoins
 	waitmessage
 	multichoice 13, 0, MULTI_GAME_CORNER_COIN_PURCHASE_COUNTER, FALSE
@@ -65,7 +65,7 @@ CeladonCity_GameCorner_EventScript_Buy50Coins::
 
 CeladonCity_GameCorner_EventScript_BoughtCoins::
 	updatemoneybox
-	updatecoinsbox 0, 5
+	updatecoinsbox
 	playse SE_SHOP
 	setspeaker SP_NAME_CLERK
 	msgbox CeladonCity_GameCorner_Text_HereAreYourCoins
@@ -74,7 +74,7 @@ CeladonCity_GameCorner_EventScript_BoughtCoins::
 
 CeladonCity_GameCorner_EventScript_ClerkEnd::
 	hidemoneybox
-	hidecoinsbox 0, 5
+	hidecoinsbox
 	release
 	end
 

@@ -542,7 +542,7 @@ u8 GetLinkPartnerNames(void)
     {
         if (myLinkPlayerNumber != i)
         {
-            StringCopy(gTVStringVarPtrs[j], gLinkPlayers[i].name);
+            StringCopy(GetStringVar(j), gLinkPlayers[i].name);
             j++;
         }
     }
@@ -1368,6 +1368,7 @@ void SpawnCameraObject(void)
                                                   gSaveBlock1Ptr->pos.y + MAP_OFFSET,
                                                   ELEVATION_DEFAULT);
     gObjectEvents[obj].invisible = TRUE;
+	gObjectEvents[obj].disableFloorGroundEffects = TRUE;
     CameraObjectSetFollowedSpriteId(gObjectEvents[obj].spriteId);
 }
 
@@ -1494,7 +1495,7 @@ void GiveLeadMonEffortRibbon(void)
     ribbonSet = TRUE;
     leadMon = &gParties[B_TRAINER_PLAYER][GetLeadMonIndex()];
     SetMonData(leadMon, MON_DATA_EFFORT_RIBBON, &ribbonSet);
-    if (GetRibbonCount(leadMon) > NUM_CUTIES_RIBBONS)
+    if (GetMonData(leadMon, MON_DATA_RIBBON_COUNT) > NUM_CUTIES_RIBBONS)
         TryPutSpotTheCutiesOnAir(leadMon, MON_DATA_EFFORT_RIBBON);
 }
 
@@ -1633,13 +1634,11 @@ void SetRoute123Weather(void)
 
 u8 GetLeadMonIndex(void)
 {
-    u8 i;
-    u8 partyCount = CalculatePlayerPartyCount();
-    for (i = 0; i < partyCount; i++)
+    u32 partyCount = CalculatePlayerPartyCount();
+    for (enum PartySlot slot = 0; slot < partyCount; slot++)
     {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
-         && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE)
-            return i;
+        if (IsMonValidForBattle(&gParties[B_TRAINER_PLAYER][slot]))
+            return slot;
     }
     return 0;
 }
@@ -1647,12 +1646,6 @@ u8 GetLeadMonIndex(void)
 enum Species ScriptGetPartyMonSpecies(void)
 {
     return GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES_OR_EGG, NULL);
-}
-
-enum Species ScriptGetSelectedMonSpecies(void)
-{
-    struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    return GetBoxMonData(boxmon, MON_DATA_SPECIES_OR_EGG);
 }
 
 // Removed for Emerald
@@ -4549,7 +4542,7 @@ static void Task_LearnMove(u8 taskId)
 
 void CanTeachMoveBoxMon(void)
 {
-    if (gSpecialVar_0x8004 == PARTY_NOTHING_CHOSEN)
+    if (gSpecialVar_0x8004 == PARTY_SLOT_CANCEL)
     {
         // We want to wait one frame before using ScriptContext_Enable() or the game freezes
         CreateTask(UIEndTask, 1);
@@ -4614,7 +4607,7 @@ void SetHiddenNature(void)
 
 void SetAbility(void)
 {
-    u32 ability = gSpecialVar_Result;
+    enum Ability ability = gSpecialVar_Result;
     SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_ABILITY_NUM, &ability);
 }
 
@@ -4666,7 +4659,8 @@ bool8 CapeBrinkGetMoveToTeachLeadPokemon(void)
     //   8007 = Index of lead mon
     //   to specialvar = whether a move can be taught in the first place
     u8 i, leadMonSlot, moveCount = 0;
-    u16 moveId, tutorFlag;
+    enum Move moveId;
+    u16 tutorFlag;
     struct Pokemon *leadMon;
 
     leadMonSlot = GetLeadMonIndex();
@@ -5563,14 +5557,6 @@ static void Task_CancelPokemonLeagueLightingEffect(u8 taskId)
             BlendPalettes(0x00000080, 16, RGB_BLACK);
         }
         DestroyTask(taskId);
-    }
-}
-
-void StopPokemonLeagueLightingEffectTask(void)
-{
-    if (FuncIsActiveTask(Task_RunPokemonLeagueLightingEffect) == TRUE)
-    {
-        DestroyTask(FindTaskIdByFunc(Task_RunPokemonLeagueLightingEffect));
     }
 }
 

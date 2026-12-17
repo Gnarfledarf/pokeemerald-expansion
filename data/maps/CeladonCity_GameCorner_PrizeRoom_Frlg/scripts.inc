@@ -16,7 +16,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeClerkMons::
 	faceplayer
 	setspeaker SP_NAME_CLERK
 	goto_if_unset FLAG_GOT_COIN_CASE, CeladonCity_GameCorner_PrizeRoom_EventScript_NeedCoinCase
-	showcoinsbox 1, 1
+	showcoinsbox 0, 0
 	msgbox CeladonCity_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeMon
 	end
@@ -36,7 +36,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeMon::
 	end
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange::
-	hidecoinsbox 0, 0
+	hidecoinsbox
 	release
 	end
 
@@ -187,7 +187,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_CheckReceivedMon::
 CeladonCity_GameCorner_PrizeRoom_EventScript_PartyFull::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox gText_NoMoreRoomForPokemon
-	hidecoinsbox 0, 0
+	hidecoinsbox
 	release
 	end
 
@@ -212,7 +212,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_NotEnoughCoins::
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_ReceivedMonParty::
 	removecoins VAR_TEMP_2
-	updatecoinsbox 0, 5
+	updatecoinsbox
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
 	playfanfare MUS_LEVEL_UP
 	message gText_PlayerObtainedTheMon
@@ -225,7 +225,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_ReceivedMonParty::
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_ReceivedMonPC::
 	removecoins VAR_TEMP_2
-	updatecoinsbox 0, 5
+	updatecoinsbox
 	bufferspeciesname STR_VAR_1, VAR_TEMP_1
 	playfanfare MUS_LEVEL_UP
 	message gText_PlayerObtainedTheMon
@@ -247,7 +247,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeClerkTMs::
 	faceplayer
 	setspeaker SP_NAME_CLERK
 	goto_if_unset FLAG_GOT_COIN_CASE, CeladonCity_GameCorner_PrizeRoom_EventScript_NeedCoinCase
-	showcoinsbox 1, 1
+	showcoinsbox 0, 0
 	msgbox CeladonCity_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeTM
 	end
@@ -324,7 +324,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_TryGivePrize::
 	checkitemspace VAR_TEMP_1
 	goto_if_eq VAR_RESULT, FALSE, CeladonCity_GameCorner_PrizeRoom_EventScript_BagFull
 	removecoins VAR_TEMP_2
-	updatecoinsbox 0, 5
+	updatecoinsbox
 	setspeaker SP_NAME_NONE
 	giveitem VAR_TEMP_1
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_EndPrizeExchange
@@ -334,7 +334,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_BagFull::
 	setspeaker SP_NAME_NONE
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox gText_TooBadBagIsFull
-	hidecoinsbox 0, 0
+	hidecoinsbox
 	release
 	end
 
@@ -343,7 +343,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_PrizeClerkItems::
 	faceplayer
 	setspeaker SP_NAME_CLERK
 	goto_if_unset FLAG_GOT_COIN_CASE, CeladonCity_GameCorner_PrizeRoom_EventScript_NeedCoinCase
-	showcoinsbox 1, 1
+	showcoinsbox 0, 0
 	msgbox CeladonCity_GameCorner_PrizeRoom_Text_WeExchangeCoinsForPrizes
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ChoosePrizeItem
 	end

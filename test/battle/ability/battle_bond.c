@@ -49,6 +49,9 @@ SINGLE_BATTLE_TEST("Battle Bond transforms player's Greninja - Singles")
     } FINALLY {
         if (monsCountOpponent != 1) {
             EXPECT(player->species == SPECIES_GRENINJA_ASH);
+            EXPECT_EQ(player->attack, 295);
+            EXPECT_EQ(player->spAttack, 311);
+            EXPECT_EQ(player->speed, 269);
         } else {
             EXPECT(player->species == SPECIES_GRENINJA_BATTLE_BOND);
         }
@@ -187,5 +190,17 @@ SINGLE_BATTLE_TEST("Battle Bond increases a Stat even if only one can be increas
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 6);
         EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 6);
+    }
+}
+
+SINGLE_BATTLE_TEST("Battle Bond Greninja can Mega Evolve into Mega Greninja")
+{
+    GIVEN {
+        PLAYER(SPECIES_GRENINJA_BATTLE_BOND) { Ability(ABILITY_BATTLE_BOND); Item(ITEM_GRENINJITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT(player->species == SPECIES_GRENINJA_MEGA);
     }
 }

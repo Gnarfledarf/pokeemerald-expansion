@@ -582,7 +582,7 @@ BattleColosseum_2P_EventScript_PlayerSpot1::
 
 BattleColosseum_4P_EventScript_PlayerSpot0::
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 0
 	setspeaker SP_NAME_NONE
@@ -592,7 +592,7 @@ BattleColosseum_4P_EventScript_PlayerSpot0::
 
 BattleColosseum_4P_EventScript_PlayerSpot1::
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 1
 	setspeaker SP_NAME_NONE
@@ -602,7 +602,7 @@ BattleColosseum_4P_EventScript_PlayerSpot1::
 
 BattleColosseum_4P_EventScript_PlayerSpot2::
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 2
 	setspeaker SP_NAME_NONE
@@ -612,7 +612,7 @@ BattleColosseum_4P_EventScript_PlayerSpot2::
 
 BattleColosseum_4P_EventScript_PlayerSpot3::
 	fadescreen FADE_TO_BLACK
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 	goto_if_eq VAR_RESULT, 0, BattleColosseum_4P_EventScript_CancelSpotTrigger_Frlg
 	setvar VAR_0x8005, 3
 	setspeaker SP_NAME_NONE
