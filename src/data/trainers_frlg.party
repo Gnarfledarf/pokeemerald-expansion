@@ -5133,7 +5133,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Earthquake
 
 Rhyperior (M)
-Ability: Rock Head
+Ability: Reckless
 Level: 50
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Blast
@@ -9974,7 +9974,7 @@ Level: 49
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TEAM_ROCKET_ADMIN ===
-Name: Admin
+Name: Ariana
 Class: Team Rocket Frlg
 Pic: Rocket Grunt F Frlg
 Gender: Male
@@ -10011,7 +10011,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Sleep Powder
 
 === TRAINER_TEAM_ROCKET_ADMIN_2 ===
-Name: Admin
+Name: Archer
 Class: Team Rocket Frlg
 Pic: Rocket Grunt M Frlg
 Gender: Male
