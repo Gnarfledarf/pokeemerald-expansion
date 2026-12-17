@@ -80,7 +80,7 @@ Route13_Text_PerryDefeat::
 
 Route13_Text_PerryPostBattle::
 	.string "I'm beat.\n"
-	.string "I guess I'll FLY home.$"
+	.string "I guess I'll Fly home.$"
 
 Route13_Text_LolaIntro::
 	.string "Sure, I'll play with you, sweetie.$"
@@ -130,7 +130,7 @@ Route13_Text_RobertPostBattle::
 Route13_Text_LookToLeftOfThatPost::
 	.string "Trainer Tips\p"
 	.string "Look, look!\n"
-	.string "Look to the left of that post!$"
+	.string "Look to the east of that post!$"
 
 Route13_Text_SelectToSwitchItems::
 	.string "Trainer Tips\p"

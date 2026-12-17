@@ -537,7 +537,7 @@ Route119_Text_ScottWayToGoBeSeeingYou:
 	.string "Scott: Hahahah!\n"
 	.string "Way to go, {PLAYER}{KUN}!\p"
 	.string "I just passed by a TRAINER riding\n"
-	.string "a BIKE.\p"
+	.string "a Bike.\p"
 	.string "You just beat that TRAINER, didn't you?\n"
 	.string "It was pretty obvious that you did.\p"
 	.string "The kid looked really upset with\n"

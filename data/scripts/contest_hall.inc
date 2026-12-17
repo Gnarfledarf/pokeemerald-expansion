@@ -1410,7 +1410,7 @@ LilycoveCity_ContestLobby_Text_ExplainContests:
 
 LilycoveCity_ContestLobby_Text_ExplainContestTypes:
 	.string "There are five kinds of Contests.\p"
-	.string "Cool, BEAUTY, Cute, Smart, and\n"
+	.string "Cool, Beauty, Cute, Smart, and\n"
 	.string "Tough are the five categories.\p"
 	.string "Choose the Contest that is right for\n"
 	.string "the Pokémon you plan to enter.$"

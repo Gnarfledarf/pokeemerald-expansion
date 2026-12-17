@@ -72,7 +72,7 @@ RocketHideout_B1F_Text_Grunt1Defeat::
 
 RocketHideout_B1F_Text_Grunt1PostBattle::
 	.string "Blast it… You're dissing Team\n"
-	.string "Rpcket, aren't you?$"
+	.string "Rocket, aren't you?$"
 
 RocketHideout_B1F_Text_Grunt2Intro::
 	.string "You broke into Team Rocket's\n"
@@ -103,7 +103,7 @@ RocketHideout_B1F_Text_Grunt4Defeat::
 
 RocketHideout_B1F_Text_Grunt4PostBattle::
 	.string "Okay, I'll talk…\n"
-	.string "Take the elevator to see my BOSS.$"
+	.string "Take the elevator to see my Boss.$"
 
 RocketHideout_B1F_Text_Grunt5Intro::
 	.string "Are you lost, you little mouse?$"

@@ -807,7 +807,7 @@ Route110_Text_BrendanExplainItemfinder:
 	.string "Pokémon.$"
 
 Route110_Text_RideBikeAtFullSpeed:
-	.string "Wouldn't it be great to ride a BIKE\n"
+	.string "Wouldn't it be great to ride a Bike\n"
 	.string "at full speed on Cycling Road?$"
 
 Route110_Text_HairStreamsBehindMe:
@@ -838,14 +838,14 @@ Route110_Text_TwoRoads:
 	.string "Perhaps that is right and fair.$"
 
 Route110_Text_WalkOnTheLowRoad:
-	.string "I don't have a BIKE, so I'll take\n"
+	.string "I don't have a Bike, so I'll take\n"
 	.string "a leisurely walk on the low road.$"
 
 Route110_Text_BikeTechniques:
 	.string "Learning techniques will make BIKE\n"
 	.string "riding even more fun.\p"
 	.string "There are some places that you can\n"
-	.string "reach only by using a BIKE technique.$"
+	.string "reach only by using a Bike technique.$"
 
 Route110_Text_WhichShouldIChoose:
 	.string "Which should I choose?\p"

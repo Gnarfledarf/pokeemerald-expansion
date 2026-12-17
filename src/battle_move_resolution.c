@@ -430,7 +430,7 @@ static enum CancelerResult CancelerConfused(struct BattleCalcValues *cv)
     return CANCELER_RESULT_SUCCESS;
 }
 
-static enum CancelerResult CancelerGhost(struct BattleCalcValues *cv) // GHOST in Pokémon Tower
+static enum CancelerResult CancelerGhost(struct BattleCalcValues *cv) // Ghost in Pokémon Tower
 {
     if (IsGhostBattleWithoutScope())
     {

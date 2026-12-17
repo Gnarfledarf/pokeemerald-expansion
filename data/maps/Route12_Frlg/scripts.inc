@@ -198,7 +198,7 @@ Route12_Text_JesNotEnoughMons::
 	.string "two Pokémon of your own.$"
 
 Route12_Text_GiaIntro::
-	.string "Gia: Hey, JES…\p"
+	.string "Gia: Hey, Jes…\p"
 	.string "If we win, I'll marry you!$"
 
 Route12_Text_GiaDefeat::
