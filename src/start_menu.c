@@ -671,7 +671,7 @@ static bool8 HandleStartMenuInput(void)
         return FALSE;
     }
 
-    if (JOY_NEW(SELECT_BUTTON))
+    if (JOY_NEW(SELECT_BUTTON) && (GetSafariZoneFlag() == FALSE))
     {
         PlaySE(SE_SELECT);
         StartMenuSaveCallback();
