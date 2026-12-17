@@ -31,8 +31,8 @@ enum {
     FONT_SHORT_NARROWER,
 };
 
-#define FONT_MALE FONT_NORMAL
-#define FONT_FEMALE FONT_NORMAL
+#define FONT_MALE FONT_SHORT
+#define FONT_FEMALE FONT_SHORT
 
 // Return values for font functions
 enum {

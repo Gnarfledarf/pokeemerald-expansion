@@ -672,7 +672,7 @@ static void ShowTeachMoveText(void)
 {
     StringExpandPlaceholders(gStringVar4, gText_TeachWhichMoveToPkmn);
     FillWindowPixelBuffer(RELEARNERWIN_MSG, 0x11);
-    AddTextPrinterParameterized(RELEARNERWIN_MSG, FONT_NORMAL, gStringVar4, 0, 1, 0, NULL);
+    AddTextPrinterParameterized(RELEARNERWIN_MSG, FONT_SHORT, gStringVar4, 0, 1, 0, NULL);
 }
 
 static void CreateUISprites(void)

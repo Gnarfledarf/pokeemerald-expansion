@@ -117,7 +117,7 @@ gBirchDexRatingText_OnANationwideBasis::
 @ FRLG
 
 PokedexRating_Text_HowIsPokedexComingAlong::
-	.string "Oak: Good to see you!\n"
+	.string "Good to see you!\n"
 	.string "How is your Pokédex coming along?\p"
 	.string "Here, let me take a look.$"
 
@@ -126,7 +126,7 @@ PokedexRating_Text_SeenXOwnedY::
 	.string "on your Pokédex is:\p"
 	.string "{STR_VAR_1} Pokémon seen and\n"
 	.string "{STR_VAR_2} Pokémon owned.\p"
-	.string "{FONT_NORMAL}Prof. Oak's rating:$"
+	.string "{FONT_SHORT}Prof. Oak's rating:$"
 
 PokedexRating_Text_LessThan10::
 	.string "You still have lots to do.\p"
@@ -229,7 +229,7 @@ PokedexRating_Text_ThankYouMadeDreamReality::
 	.string "You've made my dream a reality!$"
 
 PokedexRating_Text_LoveSeeingYourPokedex::
-	.string "Oak: Ah, welcome!\p"
+	.string "Ah, welcome!\p"
 	.string "Tell me, how is your Pokédex\n"
 	.string "coming along?\p"
 	.string "Wahaha!\p"
