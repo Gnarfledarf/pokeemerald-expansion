@@ -3,7 +3,6 @@
   "name": "ThreeIsland_BerryForest_Frlg",
   "layout": "LAYOUT_THREE_ISLAND_BERRY_FOREST",
   "music": "MUS_RG_VIRIDIAN_FOREST",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_BERRY_FOREST",
   "requires_flash": false,
   "weather": "WEATHER_SHADE",
@@ -14,7 +13,7 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": 0,
+  "connections": null,
   "object_events": [
     {
       "local_id": "LOCALID_BERRY_FOREST_LOSTELLE",
@@ -196,7 +195,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "ThreeIsland_BerryForest_EventScript_ItemFullHeal",
+      "script": "ThreeIsland_BerryForest_EventScript_ItemTM81",
       "flag": "FLAG_HIDE_THREE_ISLAND_BERRY_FOREST_TM81"
     },
     {
@@ -237,9 +236,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -264,7 +261,7 @@
       "elevation": 3,
       "item": "ITEM_RAZZ_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAZZ_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -274,7 +271,7 @@
       "elevation": 3,
       "item": "ITEM_BLUK_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_BLUK_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -284,7 +281,7 @@
       "elevation": 3,
       "item": "ITEM_NANAB_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_NANAB_BERRY",
-      "quantity": 1,
+      "quantity": 3,
       "underfoot": false
     },
     {
@@ -294,7 +291,7 @@
       "elevation": 3,
       "item": "ITEM_WEPEAR_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_WEPEAR_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -304,7 +301,7 @@
       "elevation": 3,
       "item": "ITEM_ORAN_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ORAN_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -314,7 +311,7 @@
       "elevation": 3,
       "item": "ITEM_CHERI_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHERI_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -324,7 +321,7 @@
       "elevation": 3,
       "item": "ITEM_CHESTO_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHESTO_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -334,7 +331,7 @@
       "elevation": 3,
       "item": "ITEM_PECHA_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PECHA_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -344,7 +341,7 @@
       "elevation": 3,
       "item": "ITEM_RAWST_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -354,7 +351,7 @@
       "elevation": 3,
       "item": "ITEM_ASPEAR_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -364,7 +361,7 @@
       "elevation": 3,
       "item": "ITEM_PERSIM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -374,7 +371,7 @@
       "elevation": 3,
       "item": "ITEM_PINAP_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -384,8 +381,9 @@
       "elevation": 3,
       "item": "ITEM_LUM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_LUM_BERRY",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     }
-  ]
+  ],
+  "region": "REGION_KANTO"
 }

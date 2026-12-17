@@ -600,8 +600,8 @@ ThreeIsland_BerryForest_EventScript_ItemMaxEther::
 	finditem ITEM_MAX_ETHER
 	end
 
-ThreeIsland_BerryForest_EventScript_ItemFullHeal::
-	finditem ITEM_FULL_HEAL
+ThreeIsland_BerryForest_EventScript_ItemTM81::
+	finditem ITEM_TM81
 	end
 
 ThreeIsland_BerryForest_EventScript_ItemMaxElixir::
