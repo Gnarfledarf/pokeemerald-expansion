@@ -133,6 +133,7 @@ enum SpeakerNames {
     SP_NAME_GOON,
     SP_NAME_PAXTON,
     SP_NAME_GHOST,
+    SP_NAME_SAMMY,
     SP_NAME_COUNT
 };
 

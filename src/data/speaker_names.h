@@ -129,4 +129,5 @@ const u8 *const gSpeakerNamesTable[SP_NAME_COUNT] =
     [SP_NAME_GOON]    = COMPOUND_STRING("Goon"),
     [SP_NAME_PAXTON]    = COMPOUND_STRING("Paxton"),
     [SP_NAME_GHOST]    = COMPOUND_STRING("Ghost"),
+    [SP_NAME_SAMMY]    = COMPOUND_STRING("Sammy"),
 };
