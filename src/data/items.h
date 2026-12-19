@@ -11383,8 +11383,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Razz Berry"),
         .pluralName = ITEM_PLURAL_NAME("Razz Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11398,8 +11399,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Bluk Berry"),
         .pluralName = ITEM_PLURAL_NAME("Bluk Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11413,8 +11415,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Nanab Berry"),
         .pluralName = ITEM_PLURAL_NAME("Nanab Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11428,8 +11431,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Wepear Berry"),
         .pluralName = ITEM_PLURAL_NAME("Wepear Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11443,8 +11447,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pinap Berry"),
         .pluralName = ITEM_PLURAL_NAME("Pinap Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11584,8 +11589,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Cornn Berry"),
         .pluralName = ITEM_PLURAL_NAME("Cornn Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11599,8 +11605,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Magost Berry"),
         .pluralName = ITEM_PLURAL_NAME("Magost Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11614,8 +11621,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Rabuta Berry"),
         .pluralName = ITEM_PLURAL_NAME("Rabuta Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11629,8 +11637,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Nomel Berry"),
         .pluralName = ITEM_PLURAL_NAME("Nomel Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11644,8 +11653,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Spelon Berry"),
         .pluralName = ITEM_PLURAL_NAME("Spelon Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11659,8 +11669,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Pamtre Berry"),
         .pluralName = ITEM_PLURAL_NAME("Pamtre Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11674,8 +11685,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Watmel Berry"),
         .pluralName = ITEM_PLURAL_NAME("Watmel Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11689,8 +11701,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Durin Berry"),
         .pluralName = ITEM_PLURAL_NAME("Durin Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -11704,8 +11717,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Belue Berry"),
         .pluralName = ITEM_PLURAL_NAME("Belue Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
@@ -12319,8 +12333,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Enigma Berry"),
         .pluralName = ITEM_PLURAL_NAME("Enigma Berries"),
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
-        .description = sBerryIngredientDesc,
-        .descriptionLong = sBerryIngredientLongDesc,
+        .description = COMPOUND_STRING(
+            "Can be ground up into a powder as\n"
+            "an ingredient for medicine."),
         .pocket = POCKET_BERRIES,
         .type = ITEM_USE_BAG_MENU, // Type handled by ItemUseOutOfBattle_EnigmaBerry
         .fieldUseFunc = ItemUseOutOfBattle_EnigmaBerry,
@@ -12420,6 +12435,7 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM07"),
         .price = 3000,
+    #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
         .description = COMPOUND_STRING(
             "Raises the\nDefense "
             "of Ice type\n{PKMN} "

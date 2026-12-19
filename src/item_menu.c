@@ -303,12 +303,12 @@ static const struct MenuAction sItemMenuActions[] = {
     [ACTION_GIVE]              = {gMenuText_Give,               {ItemMenu_Give}},
     [ACTION_CANCEL]            = {gText_Cancel2,                {ItemMenu_Cancel}},
     [ACTION_BATTLE_USE]        = {gMenuText_Use,                {ItemMenu_UseInBattle}},
-    [ACTION_CHECK]             = {COMPOUND_STRING("CHECK"),     {ItemMenu_UseOutOfBattle}},
-    [ACTION_WALK]              = {COMPOUND_STRING("WALK"),      {ItemMenu_UseOutOfBattle}},
-    [ACTION_DESELECT]          = {COMPOUND_STRING("DESELECT"),  {ItemMenu_Register}},
-    [ACTION_CHECK_TAG]         = {COMPOUND_STRING("CHECK TAG"), {ItemMenu_CheckTag}},
+    [ACTION_CHECK]             = {COMPOUND_STRING("Check"),     {ItemMenu_UseOutOfBattle}},
+    [ACTION_WALK]              = {COMPOUND_STRING("Walk"),      {ItemMenu_UseOutOfBattle}},
+    [ACTION_DESELECT]          = {COMPOUND_STRING("Deselect"),  {ItemMenu_Register}},
+    [ACTION_CHECK_TAG]         = {COMPOUND_STRING("Check Tag"), {ItemMenu_CheckTag}},
     [ACTION_CONFIRM]           = {gMenuText_Confirm,            {Task_FadeAndCloseBagMenu}},
-    [ACTION_SHOW]              = {COMPOUND_STRING("SHOW"),      {ItemMenu_Show}},
+    [ACTION_SHOW]              = {COMPOUND_STRING("Show"),      {ItemMenu_Show}},
     [ACTION_GIVE_FAVOR_LADY]   = {gMenuText_Give2,              {ItemMenu_GiveFavorLady}},
     [ACTION_CONFIRM_QUIZ_LADY] = {gMenuText_Confirm,            {ItemMenu_ConfirmQuizLady}},
     [ACTION_BY_NAME]           = {COMPOUND_STRING("Name"),      {ItemMenu_SortByName}},
@@ -375,14 +375,6 @@ static const u8 sContextMenuItems_FavorLady[] = {
 
 static const u8 sContextMenuItems_QuizLady[] = {
     ACTION_CONFIRM_QUIZ_LADY, ACTION_CANCEL
-};
-
-static const u8 sContextMenuItems_BerryPouchTMCaseOpen[] = {
-    ACTION_OPEN,        ACTION_CANCEL
-};
-
-static const u8 sContextMenuItems_BattleBerryPouch[] = {
-    ACTION_BATTLE_OPEN, ACTION_CANCEL
 };
 
 static const u8 sContextMenuItems_BerryPouchTMCaseOpen[] = {
@@ -1372,7 +1364,7 @@ static void Task_BagMenu_HandleInput(u8 taskId)
                 {
                     static const u8 sText_NothingToSort[] = _("There's nothing to sort!");
                     PlaySE(SE_FAILURE);
-                    DisplayItemMessage(taskId, FONT_NORMAL, sText_NothingToSort, HandleErrorMessage);
+                    DisplayItemMessage(taskId, FONT_SHORT, sText_NothingToSort, HandleErrorMessage);
                     break;
                 }
                 else
@@ -1476,11 +1468,9 @@ static void ChangeBagPocketId(u8 *bagPocketId, s8 deltaBagPocketId)
         if (FRLG_I_ADD_TM_CASE_WITH_TMS && changedPocket == POCKET_TM_HM) // redundancy so that it's check for scrolling left
             changedPocket += deltaBagPocketId;
         *bagPocketId = changedPocket;
+        if (IsVictoryCatch() && *bagPocketId == POCKET_POKE_BALLS)
+            *bagPocketId += 1;
     }
-
-
-    if (IsVictoryCatch() && *bagPocketId == POCKET_POKE_BALLS)
-        *bagPocketId += 1;
 
 }
 
@@ -3065,7 +3055,7 @@ static void SortBagItems(u8 taskId)
 
     StringCopy(gStringVar1, sSortTypeStrings[tSortType]);
     StringExpandPlaceholders(gStringVar4, sText_ItemsSorted);
-    DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, Task_SortFinish);
+    DisplayItemMessage(taskId, FONT_SHORT, gStringVar4, Task_SortFinish);
 }
 
 #undef tSortType

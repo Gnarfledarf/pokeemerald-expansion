@@ -1250,7 +1250,7 @@ static u8 GetMaxLevelOfSpeciesInWildTable(const struct WildPokemon *wildMon, enu
     case WILD_AREA_HIDDEN:
         break;
     case WILD_AREA_HEADBUTT:
-        numMon = HEADBUTT_WILD_COUNT;
+        numMon = NUM_HEADBUTT_MONS_ENCOUNTER_SLOTS;
         break;
     }
 

@@ -5852,7 +5852,7 @@ void SetRoofBirds(void)
     u32 birdCount = 0;
     if (gMapHeader.events != NULL)
     {
-        if (InBattlePyramid_())
+        if (InBattlePyramid())
            objectEventCount = GetNumBattlePyramidObjectEvents();
         /*
         else if (InTrainerHill())

@@ -115,6 +115,15 @@ EventScript_RockSmashWildEncounter::
 	releaseall
 	end
 
+EventScript_RockSmashItem::
+	callnative Scrcmd_rockSmashGenerateItem
+	goto_if_eq VAR_0x8005, ITEM_NONE, EventScript_EndSmash
+	checkitemspace VAR_0x8005
+	goto_if_eq VAR_RESULT, FALSE, EventScript_EndSmash
+	giveitem VAR_0x8005
+	releaseall
+	end
+
 EventScript_RockSmashQuick::
 	setflag FLAG_SYS_USE_ROCK_SMASH
 	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
@@ -509,10 +518,10 @@ EventScript_Headbutt::
 	lockall
 	checkfieldmove FIELD_MOVE_HEADBUTT
 	compare VAR_RESULT, TRUE
-	goto_if_eq EventScript_CantHeadbuttTree
 	setfieldeffectargument 0, VAR_RESULT
-	bufferpartymonnick 0, VAR_RESULT
-	buffermovename 1, MOVE_HEADBUTT
+	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantHeadbuttTree
+	bufferpartymonnick STR_VAR_1, VAR_RESULT
+	buffermovename STR_VAR_2, MOVE_HEADBUTT
 	msgbox Text_WantToHeadbutt, MSGBOX_YESNO
 	compare VAR_RESULT, NO
 	goto_if_eq EventScript_CancelHeadbutt

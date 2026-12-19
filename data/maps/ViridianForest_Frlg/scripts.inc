@@ -71,6 +71,7 @@ ViridianForest_EventScript_Sammy_FoundItem::
 
 ViridianForest_EventScript_Sammy_ReturnLostItem::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
+	setspeaker SP_NAME_NONE
 	msgbox ViridianForest_Text_Sammy_FoundItem, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, ViridianForest_EventScript_Sammy_ReturnedLostItem
 	closemessage
@@ -81,8 +82,10 @@ ViridianForest_EventScript_Sammy_ReturnedLostItem::
 	msgbox ViridianForest_Text_Sammy_GaveItemBack
 	closemessage
 	call EventScript_RestorePrevTextColor
+	setspeaker SP_NAME_SAMMY
 	msgbox ViridianForest_Text_Sammy_ThankYouSoMuch, MSGBOX_DEFAULT
 	textcolor NPC_TEXT_COLOR_NEUTRAL
+	setspeaker SP_NAME_NONE
 	checkitemspace ITEM_NET_BALL
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
 	giveitem ITEM_NET_BALL, 1
@@ -94,6 +97,7 @@ ViridianForest_EventScript_Sammy_ReturnedLostItem::
 
 ViridianForest_EventScript_Sammy_NetBallExplanation::
 	textcolor NPC_TEXT_COLOR_DEFAULT
+	setspeaker SP_NAME_SAMMY
 	msgbox ViridianForest_Text_Sammy_NetBallExplanation, MSGBOX_AUTOCLOSE
 	end
 
@@ -222,7 +226,8 @@ ViridianForest_Text_Sammy_GaveItemBack::
 
 ViridianForest_Text_Sammy_ThankYouSoMuch::
     .string "Yes, that's my Potion!\n"
-    .string "Thank you so much!$"
+    .string "Thank you so much!\p"
+    .string "This is for you!$"
 
 ViridianForest_Text_Sammy_NetBallExplanation::
     .string "A Net Ball lets you catch bugs\n"

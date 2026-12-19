@@ -237,7 +237,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "The foe is punched"
             "\nwith an icy fist."
             "\nIt may leave the"
-        #if B_USE_FROSTBITE == TRUE
+        #if B_USE_FROSTBITE
             "\nfoe frostbitten."),
         #else
             "\nfoe frozen."),
@@ -368,13 +368,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_RAZOR_WIND] =
     {
         .name = COMPOUND_STRING("Razor Wind"),
+        .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA == GEN_3 || B_UPDATED_MOVE_DATA == GEN_1
-            .description = COMPOUND_STRING(
-                "Blades of wind hit"
-                "\nthe foe on the 2nd"
-                "\nturn."),
+            "Blades of wind hit"
+            "\nthe foe on the 2nd"
+            "\nturn."),
         #else
-            .description = COMPOUND_STRING(
                 "Blades of wind hit"
                 "\nthe foe on the 2nd"
                 "\nturn. It has a high"
@@ -398,7 +397,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .sleepTalkBanned = TRUE,
         .instructBanned = TRUE,
         .windMove = B_EXTRAPOLATED_MOVE_FLAGS,
-        .argument.twoTurnAttack = { .stringId =  STRINGID_PKMNWHIPPEDWHIRLWIND },
+        .argument.twoTurnAttack = { .stringId = STRINGID_PKMNWHIPPEDWHIRLWIND },
         .contestEffect = CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
@@ -431,11 +430,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = COMBO_STARTER_SWORDS_DANCE,
         .contestComboMoves = {0},
-        .battleAnimScript = gBattleAnimMove_SwordsDance,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_PLUS,
             .attack = 2,
         }),
+        .battleAnimScript = gBattleAnimMove_SwordsDance,
         .validApprenticeMove = TRUE,
     },
 
@@ -762,13 +761,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nhigh, then kicks."
             "\nIf it misses, the"
             "\nuser hurts itself."),
-        #if B_UPDATED_MOVE_DATA >= GEN_5
-            .power = 100,
-        #elif B_UPDATED_MOVE_DATA == GEN_4
-            .power = 85,
-        #else
-            .power = 70,
-        #endif
+    #if B_UPDATED_MOVE_DATA >= GEN_5
+        .power = 100,
+    #elif B_UPDATED_MOVE_DATA == GEN_4
+        .power = 85,
+    #else
+        .power = 70,
+    #endif
         .effect = EFFECT_RECOIL_IF_MISS,
         .type = TYPE_FIGHTING,
         .accuracy = 95,
@@ -957,13 +956,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nin which the user"
             "\ncharges, full body,"
             "\ninto the foe."),
-        #if B_UPDATED_MOVE_DATA >= GEN_7
-            .power = 40,
-        #elif B_UPDATED_MOVE_DATA >= GEN_5
-            .power = 50,
-        #else
-            .power = 35,
-        #endif
+    #if B_UPDATED_MOVE_DATA >= GEN_7
+        .power = 40,
+    #elif B_UPDATED_MOVE_DATA >= GEN_5
+        .power = 50,
+    #else
+        .power = 35,
+    #endif
         .effect = EFFECT_HIT,
         .type = TYPE_NORMAL,
         .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 95,
@@ -1455,12 +1454,19 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Disable"),
         #if B_DISABLE_TURNS == GEN_1
         .description = COMPOUND_STRING(
-        #if B_DISABLE_TURNS >= GEN_5
-            "For 4 turns,"
+            "For\n0-7 turns,"
+        #elif B_DISABLE_TURNS == GEN_2
+        .description = COMPOUND_STRING(
+            "For\n1-7 turns,"
+        #elif B_DISABLE_TURNS == GEN_3
+        .description = COMPOUND_STRING(
+            "For 2-5 turns,"
         #elif B_DISABLE_TURNS == GEN_4
+        .description = COMPOUND_STRING(
             "For\n4-7 turns,"
         #else
-            "For 2-5 turns,"
+        .description = COMPOUND_STRING(
+            "For 4 turns,"
         #endif
             "\nit prevents the foe"
             "\nfrom using the move"
@@ -1695,7 +1701,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "The foe is struck"
             "\nwith an icy beam."
-        #if B_USE_FROSTBITE == TRUE
+        #if B_USE_FROSTBITE
             "\nIt may inflict the"
             "\nfoe with frostbite."),
         #else
@@ -1730,7 +1736,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "The foe is blasted"
             "\nwith a blizzard."
-        #if B_USE_FROSTBITE == TRUE
+        #if B_USE_FROSTBITE
             "\nIt may inflict the"
             "\nfoe with frostbite."),
         #else
@@ -1958,22 +1964,21 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Low Kick"),
             .description = COMPOUND_STRING(
+    #if B_UPDATED_MOVE_DATA >= GEN_3
                 "A low, tripping kick"
                 "\nthat inflicts more"
                 "\ndamage on heavier"
                 "\nfoes."),
-            .effect = EFFECT_LOW_KICK,
-        #else
-            .description = COMPOUND_STRING(
+    #else
                 "A low, tripping kick"
                 "\nthat may cause"
                 "\nflinching."),
-            .effect = EFFECT_HIT,
-            .additionalEffects = ADDITIONAL_EFFECTS({
-                .moveEffect = MOVE_EFFECT_FLINCH,
-                .chance = 30,
-            }),
-        #endif
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
+        }),
+    #endif
+        .effect = B_UPDATED_MOVE_DATA >= GEN_3 ? EFFECT_LOW_KICK : EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 50,
         .type = TYPE_FIGHTING,
         .accuracy = B_UPDATED_MOVE_DATA >= GEN_3 ? 100 : 90,
@@ -2359,13 +2364,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nwith petals for two"
             "\nto three turns,"
             "\nthen gets confused."),
-        #if B_UPDATED_MOVE_DATA >= GEN_5
-            .power = 120,
-        #elif B_UPDATED_MOVE_DATA == GEN_4
-            .power = 90,
-        #else
-            .power = 70,
-        #endif
+    #if B_UPDATED_MOVE_DATA >= GEN_5
+        .power = 120,
+    #elif B_UPDATED_MOVE_DATA == GEN_4
+        .power = 90,
+    #else
+        .power = 70,
+    #endif
         .effect = EFFECT_HIT,
         .type = TYPE_GRASS,
         .accuracy = 100,
@@ -2392,6 +2397,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("String Shot"),
         .description = COMPOUND_STRING(
+            "Binds the foe with string\n"
         #if B_UPDATED_MOVE_DATA >= GEN_6
             "Binds foes with"
             "\nstrings shot from"
@@ -2962,12 +2968,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Teleport"),
         .description = COMPOUND_STRING(
+        #if B_TELEPORT_BEHAVIOR >= GEN_8
             "Switches the user"
             "\nout last. Flees"
             "\nwhen used by"
             "\nwild Pokémon."),
         #else
-        .description = COMPOUND_STRING(
             "Use it to flee from"
             "\nany wild Pokémon."
             "\nAlso warps to the"
@@ -3123,13 +3129,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nthat restores HP by"
             "\nup to half of the"
             "\nuser's maximum HP."),
-        #if B_UPDATED_MOVE_DATA == GEN_9
-            .pp = 5,
+    #if B_UPDATED_MOVE_DATA >= GEN_9
+        .pp = 5,
         #elif B_UPDATED_MOVE_DATA == GEN_CUSTOM || B_UPDATED_MOVE_DATA >= GEN_4
-            .pp = 10,
-        #else
-            .pp = 20,
-        #endif
+        .pp = 10,
+    #else
+        .pp = 20,
+    #endif
         .effect = EFFECT_RESTORE_HP,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -3793,9 +3799,20 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     #if B_UPDATED_MOVE_DATA >= GEN_4
         .description = COMPOUND_STRING(
             "A powerful charge"
+            "\nattack that may"
+            "\nflinch. Can also"
+            "\nclimb waterfalls."),
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 20,
+        }),
+    #else
+        .description = COMPOUND_STRING(
+            "A powerful charge"
             "\nattack. It can also"
             "\nbe used to climb"
             "\na waterfall."),
+    #endif
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_WATER,
@@ -3872,8 +3889,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Skull Bash"),
     #if B_UPDATED_MOVE_DATA >= GEN_2
         .description = COMPOUND_STRING(
-            "Tucks in to raise Defense,\n"
-            "then attacks the next turn."),
+            "The user raises its"
+            "\nDefense in the 1st"
+            "\nturn, then attacks"
+            "\nin the 2nd turn."),
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_PLUS,
             .defense = 1,
@@ -3882,10 +3901,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         }),
     #else
         .description = COMPOUND_STRING(
-            "The user raises its"
-            "\nDefense in the 1st"
+            "The user tucks in"
+            "\nits head in the 1st"
             "\nturn, then attacks"
             "\nin the 2nd turn."),
+    #endif
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 130 : 100,
         .type = TYPE_NORMAL,
@@ -3952,7 +3972,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
-
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_MINUS,
             .speed = 1,
@@ -4039,7 +4058,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nup to half its full"
             "\nHP. It can be used"
             "\nto heal an ally."),
-        .effect = EFFECT_SOFTBOILED,
+        .effect = EFFECT_RESTORE_HP,
         .power = 0,
         .type = TYPE_NORMAL,
         .accuracy = 0,
@@ -4072,13 +4091,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nknee kick. If it"
             "\nmisses, the user is"
             "\nhurt."),
-        #if B_UPDATED_MOVE_DATA >= GEN_5
-            .power = 130,
-        #elif B_UPDATED_MOVE_DATA == GEN_4
-            .power = 100,
-        #else
-            .power = 85,
-        #endif
+    #if B_UPDATED_MOVE_DATA >= GEN_5
+        .power = 130,
+    #elif B_UPDATED_MOVE_DATA == GEN_4
+        .power = 100,
+    #else
+        .power = 85,
+    #endif
         .effect = EFFECT_RECOIL_IF_MISS,
         .type = TYPE_FIGHTING,
         .accuracy = 90,
@@ -4104,13 +4123,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nand frightens the"
             "\nfoe to cause"
             "\nparalysis."),
-        #if B_UPDATED_MOVE_DATA >= GEN_6
-            .accuracy = 100,
-        #elif B_UPDATED_MOVE_DATA == GEN_5
-            .accuracy = 90,
-        #else
-            .accuracy = 75,
-        #endif
+    #if B_UPDATED_MOVE_DATA >= GEN_6
+        .accuracy = 100,
+    #elif B_UPDATED_MOVE_DATA == GEN_5
+        .accuracy = 90,
+    #else
+        .accuracy = 75,
+    #endif
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -4176,13 +4195,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\ntoxic gas that may"
             "\npoison the foe."),
         #endif
-        #if B_UPDATED_MOVE_DATA >= GEN_6
-            .accuracy = 90,
-        #elif B_UPDATED_MOVE_DATA == GEN_5
-            .accuracy = 80,
-        #else
-            .accuracy = 55,
-        #endif
+    #if B_UPDATED_MOVE_DATA >= GEN_6
+        .accuracy = 90,
+    #elif B_UPDATED_MOVE_DATA == GEN_5
+        .accuracy = 80,
+    #else
+        .accuracy = 55,
+    #endif
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_POISON,
@@ -4236,7 +4255,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nabsorbs half the"
             "\ndamage it inflicted"
             "\nto restore HP."),
-        .effect = EFFECT_ABSORB,
+        .effect = MOVE_EFFECT_ABSORB,
         .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 80 : 20,
         .type = TYPE_BUG,
         .accuracy = 100,
@@ -4300,6 +4319,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_FLINCH,
             .chance = 30,
+        }),
+    #else
+        .description = COMPOUND_STRING(
+            "User prepares and"
+            "\nattacks the next"
+            "\nturn with a"
+            "\npowerful dive."),
+    #endif
         .effect = EFFECT_TWO_TURNS_ATTACK,
         .power = 140,
         .type = TYPE_FLYING,
@@ -4396,19 +4423,23 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_DIZZY_PUNCH] =
     {
         .name = COMPOUND_STRING("Dizzy Punch"),
-        #if B_UPDATED_MOVE_DATA >= GEN_2
-            .description = COMPOUND_STRING(
+    #if B_UPDATED_MOVE_DATA >= GEN_2
+        .description = COMPOUND_STRING(
                 "The foe is hit with"
                 "\na rhythmic punch"
                 "\nthat may leave it"
                 "\nconfused."),
-        #else
-            .description = COMPOUND_STRING(
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CONFUSION,
+            .chance = 20,
+        }),
+    #else
+        .description = COMPOUND_STRING(
                 "The foe is hit with"
                 "\na rhythmic punch"
                 "\nthat may leave it"
                 "\nconfused."),
-        #endif
+    #endif
         .effect = EFFECT_HIT,
         .power = 70,
         .type = TYPE_NORMAL,
@@ -4720,13 +4751,16 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Rock Slide"),
         .description = COMPOUND_STRING(
             "Large boulders are"
-            "\nhurled at the foe."
-        #if B_UPDATED_MOVE_DATA >= GEN_2
+            "\nhurled at foes."
+    #if B_UPDATED_MOVE_DATA >= GEN_2
+        .description = COMPOUND_STRING(
             "\nIt may make the"
-            "\nfoe flinch."),
-        #else
-            ),
-        #endif
+            "\nfoes flinch."),
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 20 : 30,
+        }),
+    #endif
         .effect = EFFECT_HIT,
         .power = 75,
         .type = TYPE_ROCK,
@@ -4735,11 +4769,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .target = TARGET_BOTH,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
-        #if B_UPDATED_MOVE_DATA >= GEN_2
-            .additionalEffects = ADDITIONAL_EFFECTS({
-                .moveEffect = MOVE_EFFECT_FLINCH,
-                .chance = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 20 : 30,
-            }),
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_STARTLE_PREV_MONS : CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
@@ -4849,28 +4878,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_TRI_ATTACK] =
     {
         .name = COMPOUND_STRING("Tri Attack"),
-        #if B_UPDATED_MOVE_DATA >= GEN_2
-            .description = COMPOUND_STRING(
-                "A simultaneous"
-                "\n3-beam attack that"
-                "\nmay paralyze, burn,"
-                #if B_USE_FROSTBITE == TRUE
-                    "\nor cause frostbite."),
-                #else
-                    "\nor freeze the foe."),
-                #endif
-            .additionalEffects = ADDITIONAL_EFFECTS({
+    #if B_UPDATED_MOVE_DATA >= GEN_2
+        #if B_USE_FROSTBITE
+        .description = COMPOUND_STRING(
+            "A simultaneous"
+            "\n3-beam attack that"
+            "\nmay paralyze, burn,"
+            "\nor cause frostbite."),
+        #else
+        .description = COMPOUND_STRING(
+            "A simultaneous"
+            "\n3-beam attack that"
+            "\nmay paralyze, burn,"
+            "\nor freeze the foe."),
+        #endif
+        .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_RANDOM_FROM_LIST,
             .chance = 20,
             .argument.randomMoveEffects = { MOVE_EFFECT_BURN, MOVE_EFFECT_PARALYSIS, MOVE_EFFECT_FREEZE_OR_FROSTBITE },
         }),
-        #else
-            .description = COMPOUND_STRING(
-                "A simultaneous"
-                "\n3-beam attack"
-                "\nis created and"
-                "\nlaunched."),
-        #endif
+    #else
+        .description = COMPOUND_STRING(
+            "A simultaneous"
+            "\n3-beam attack"
+            "\nis created and"
+            "\nlaunched."),
+    #endif
         .effect = EFFECT_HIT,
         .power = 80,
         .type = TYPE_NORMAL,
@@ -4982,25 +5015,17 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nused only if there"
             "\nis no PP. It also"
             "\nhurts the user."),
-        #if B_UPDATED_MOVE_DATA >= GEN_4
-            .effect = EFFECT_STRUGGLE,
-            .accuracy = 0,
-            .pp = 1,
-            .additionalEffects = ADDITIONAL_EFFECTS({
-                .moveEffect = MOVE_EFFECT_RECOIL_HP_25,
-                .self = TRUE,
-            }),
-        #elif B_UPDATED_MOVE_DATA >= GEN_2
-            .effect = EFFECT_RECOIL,
-            .accuracy = 100,
-            .pp = 1,
-            .argument = { .recoilPercentage = 25 },
-        #else
-            .effect = EFFECT_RECOIL,
-            .accuracy = 100,
-            .pp = 10,
-            .argument = { .recoilPercentage = 50 },
-        #endif
+        .effect = B_UPDATED_MOVE_DATA >= GEN_4 ? EFFECT_STRUGGLE : EFFECT_RECOIL,
+    #if B_UPDATED_MOVE_DATA >= GEN_4
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RECOIL_HP_25,
+            .self = TRUE,
+        }),
+    #elif B_UPDATED_MOVE_DATA >= GEN_2
+        .argument = { .recoilPercentage = 25 },
+    #else
+        .argument = { .recoilPercentage = 50 },
+    #endif
         .power = 50,
         .type = B_UPDATED_MOVE_TYPES >= GEN_2 ? TYPE_MYSTERY : TYPE_NORMAL,
         .accuracy = B_UPDATED_MOVE_DATA >= GEN_4 ? 0 : 100,
@@ -5496,7 +5521,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Blasts the foe with"
             "\na snowy gust."
             "\nIt may cause"
-        #if B_USE_FROSTBITE == TRUE
+        #if B_USE_FROSTBITE
             "\nfrostbite."),
         #else
             "\nfreezing."),
@@ -5523,7 +5548,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_PROTECT] =
     {
         .name = COMPOUND_STRING("Protect"),
-        .description = sProtectDescription,
+        .description = COMPOUND_STRING(
+            "Enables the user to"
+            "\nevade all attacks."
+            "\nIt may fail if used"
+            "\nin succession."),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -5893,12 +5922,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .zMove = { .effect = Z_EFFECT_FOLLOW_ME },
         .ignoresProtect = TRUE,
         .ignoresSubstitute = TRUE,
-        #if B_UPDATED_MOVE_FLAGS != GEN_9
+        #if B_UPDATED_MOVE_FLAGS != GEN_CUSTOM
             .mirrorMoveBanned = TRUE,
             .metronomeBanned = TRUE,
             .copycatBanned = TRUE,
-            .assistBanned = TRUE,
         #endif
+        .assistBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_DESTINY_BOND,
         }),
@@ -5975,7 +6004,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_DETECT] =
     {
         .name = COMPOUND_STRING("Detect"),
-        .description = sProtectDescription,
+        .description = COMPOUND_STRING(
+            "Enables the user to"
+            "\nevade all attacks."
+            "\nIt may fail if used"
+            "\nin succession."),
         .effect = EFFECT_PROTECT,
         .power = 0,
         .type = TYPE_FIGHTING,
@@ -6110,7 +6143,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .ignoresProtect = TRUE,
         .windMove = TRUE,
         .mirrorMoveBanned = TRUE,
-        .windMove = TRUE,
         .argument = { .weatherType = BATTLE_WEATHER_SANDSTORM },
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_BADLY_STARTLE_MONS_WITH_GOOD_APPEALS : CONTEST_EFFECT_SCRAMBLE_NEXT_TURN_ORDER,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
@@ -6131,7 +6163,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nabsorbs half the"
             "\ndamage it inflicted"
             "\nto restore HP."),
-        .effect = EFFECT_ABSORB,
+        .effect = MOVE_EFFECT_ABSORB,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 75 : 60,
         .type = TYPE_GRASS,
         .accuracy = 100,
@@ -6253,7 +6285,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_FALSE_SWIPE] =
     {
         .name = COMPOUND_STRING("False Swipe"),
-        .description = sFalseSwipeDescription,
+        .description = COMPOUND_STRING(
+            "A restrained attack"
+            "\nthat always leaves"
+            "\nthe foe with at"
+            "\nleast 1 HP."),
         .effect = EFFECT_FALSE_SWIPE,
         .power = 40,
         .type = TYPE_NORMAL,
@@ -7286,7 +7322,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .zMove = { .effect = Z_EFFECT_SPD_UP_1 },
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
-        .argument = { .weatherType =  BATTLE_WEATHER_RAIN },
+        .argument = { .weatherType = BATTLE_WEATHER_RAIN },
         .contestEffect = CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED,
         .contestCategory = C_UPDATED_MOVE_CATEGORIES >= GEN_6 ? CONTEST_CATEGORY_BEAUTY : CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = COMBO_STARTER_RAIN_DANCE,
@@ -7529,13 +7565,13 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nthis move is used,"
             "\nthe foe is attacked"
             "\npsychically."),
-        #if B_UPDATED_MOVE_DATA >= GEN_6
-            .power = 120,
-        #elif B_UPDATED_MOVE_DATA == GEN_5
-            .power = 100,
-        #else
-            .power = 80,
-        #endif
+    #if B_UPDATED_MOVE_DATA >= GEN_6
+        .power = 120,
+    #elif B_UPDATED_MOVE_DATA == GEN_5
+        .power = 100,
+    #else
+        .power = 80,
+    #endif
         .effect = EFFECT_FUTURE_SIGHT,
         .type = TYPE_PSYCHIC,
         .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 90,
@@ -7830,18 +7866,17 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_HAIL] =
     {
         .name = COMPOUND_STRING("Hail"),
+        .description = COMPOUND_STRING(
         #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
-            .description = COMPOUND_STRING(
-                "A snowstorm lasting"
-                "\nfive turns increases"
-                "\nthe Defense of"
-                "\nIce-type Pokémon."),
+            "A snowstorm lasting"
+            "\nfive turns increases"
+            "\nthe Defense of"
+            "\nIce-type Pokémon."),
         #else
-            .description = COMPOUND_STRING(
-                "A hailstorm lasting"
-                "\nfive turns damages"
-                "\nall Pokémon except"
-                "\nthe Ice-type."),
+            "A hailstorm lasting"
+            "\nfive turns damages"
+            "\nall Pokémon except"
+            "\nthe Ice-type."),
         #endif
         .effect = EFFECT_WEATHER,
         .power = 0,
@@ -8145,14 +8180,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     #if B_CHARGE >= GEN_9
         #if B_CHARGE_SPDEF_RAISE >= GEN_5
         .description = COMPOUND_STRING(
-            "Ups the user's next Electric\n"
-            "move. It also raises Sp. Def."),
+            "Charges power to"
+            "\nboost Sp. Def."
+            "\nand the next"
+            "\nElectric move."),
         #else
         .description = COMPOUND_STRING(
             "The user charges"
             "\npower to boost the"
             "\nElectric move it"
             "\nuses next."),
+        #endif
+    #else
+        #if B_CHARGE_SPDEF_RAISE >= GEN_5
+        .description = COMPOUND_STRING(
+            "Charges power to"
+            "\nboost Sp. Def."
+            "\nand the next"
+            "\nElectric move."),
+        #else
+        .description = COMPOUND_STRING(
+            "The user charges"
+            "\npower to boost the"
+            "\nElectric move it"
+            "\nuses next."),
+        #endif
+    #endif
         .effect = EFFECT_CHARGE,
         .power = 0,
         .type = TYPE_ELECTRIC,
@@ -8165,6 +8218,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .snatchAffected = TRUE,
         .ignoresProtect = TRUE,
         .mirrorMoveBanned = TRUE,
+        #if B_UPDATED_MOVE_DATA  >= GEN_5
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .spDef = 1,
+        }),
+        #endif
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_IMPROVE_CONDITION_PREVENT_NERVOUSNESS : CONTEST_EFFECT_BETTER_IF_SAME_TYPE,
         .contestCategory = CONTEST_CATEGORY_SMART,
         .contestComboStarterId = COMBO_STARTER_CHARGE,
@@ -8867,6 +8926,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .validApprenticeMove = TRUE,
     },
 
+
     [MOVE_ARM_THRUST] =
     {
         .name = COMPOUND_STRING("Arm Thrust"),
@@ -8931,13 +8991,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         #if B_UPDATED_MOVE_DATA >= GEN_5
             "\nlight that"
             "\ndrastically raises"
-            "\nits Sp. Atk stat."
+            "\nits Sp. Atk stat."),
         #else
             "\nlight that sharply"
             "\nraises its Sp. Atk"
-            "\nstat."
-        #endif
-            "raises Sp. Atk."),
+            "\nstat."),
         #endif
         .effect = EFFECT_STAT_CHANGE,
         .power = 0,
@@ -9118,7 +9176,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Mud Sport"),
         .description = COMPOUND_STRING(
             "Weakens Electric-"
-        #if B_SPORT_TURNS >= GEN_6
+        #if B_UPDATED_MOVE_DATA >= GEN_6
             "\ntype attacks for"
             "\nfive turns."),
         #else
@@ -9939,13 +9997,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nwith an uppercut."
             "\nSuper effective"
             "\nagainst Flying."),
+        .effect = EFFECT_SUPER_EFFECTIVE_ON_ARG,
         #else
             "The user attacks"
             "\nwith an uppercut"
             "\nthrown skywards"
             "\nwith force."),
+        .effect = EFFECT_HIT,
         #endif
-        .effect = B_UPDATED_MOVE_DATA == GEN_CUSTOM ? EFFECT_SUPER_EFFECTIVE_ON_ARG : EFFECT_HIT,
         .power = 85,
         .type = TYPE_FIGHTING,
         .accuracy = 90,
@@ -10195,8 +10254,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "The user howls to"
             "\nraise its spirit and"
         #if B_UPDATED_MOVE_DATA >= GEN_8
-            "\nboost it and its"
-            "\nally's Attack."),
+            "\nboost its and its"
+            "\nallies' Attack."),
         #else
             "\nboost its Attack"
             "\nstat."),
@@ -10431,7 +10490,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = B_UPDATED_MOVE_DATA >= GEN_4,
-        #if B_UPDATED_MOVE_FLAGS != GEN_9
+        #if B_UPDATED_MOVE_FLAGS != GEN_CUSTOM
             .meFirstBanned = TRUE,
             .metronomeBanned = TRUE,
             .copycatBanned = TRUE,
@@ -10512,16 +10571,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Water Sport"),
         .description = COMPOUND_STRING(
             "Weakens Fire-type"
-        #if B_SPORT_TURNS >= GEN_6
+        #if B_UPDATED_MOVE_DATA >= GEN_6
             "\nattacks for"
             "\nfive turns."),
         #else
-            "Weakens Fire-type"
             "\nattacks while the"
             "\nuser is in the"
             "\nbattle."),
         #endif
-        // in theory this should mention 5 turns (gen6+)
         .effect = EFFECT_WATER_SPORT,
         .power = 0,
         .type = TYPE_WATER,
@@ -11282,6 +11339,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .parentalBondBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ITEM_MESSAGE,
+            .preAttackEffect = TRUE,
+            .self = TRUE,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_FLING,
+        }),
         .contestEffect = CONTEST_EFFECT_WORSEN_CONDITION_OF_PREV_MONS,
         .contestCategory = C_UPDATED_MOVE_CATEGORIES >= GEN_6 ? CONTEST_CATEGORY_CUTE : CONTEST_CATEGORY_TOUGH,
         .contestComboStarterId = 0,
@@ -11849,8 +11914,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Aura Sphere"),
         .description = COMPOUND_STRING(
-            "Attacks with an\naura blast "
-            "that\ncannot be evaded."),
+            "Attacks with an aura blast\n"
+            "that cannot be evaded."),
         .effect = EFFECT_HIT,
         #if B_UPDATED_MOVE_DATA == GEN_CUSTOM
             .power = 90,
@@ -12176,7 +12241,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\ndrains half the"
             "\ndamage it inflicted"
             "\nto restore HP."),
-        .effect = EFFECT_ABSORB,
+        .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 75 : 60,
         .type = TYPE_FIGHTING,
         .accuracy = 100,
@@ -12543,7 +12608,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Ice Fang"),
         .description = COMPOUND_STRING(
             "May cause\nflinching or "
-        #if B_USE_FROSTBITE == TRUE
+        #if B_USE_FROSTBITE
             "leave\nthe foe with\nfrostbite."),
         #else
             "leave\nthe foe frozen."),
@@ -12801,6 +12866,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = C_UPDATED_MOVE_CATEGORIES >= GEN_6 ? CONTEST_CATEGORY_COOL : CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .evasion = 1,
+        }),
         .battleAnimScript = gBattleAnimMove_Defog,
     },
 
@@ -13133,6 +13202,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestCategory = C_UPDATED_MOVE_CATEGORIES >= GEN_6 ? CONTEST_CATEGORY_CUTE : CONTEST_CATEGORY_BEAUTY,
         .contestComboStarterId = 0,
         .contestComboMoves = {COMBO_STARTER_CHARM},
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .spAtk = 2,
+        }),
         .battleAnimScript = gBattleAnimMove_Captivate,
     },
 
@@ -14057,7 +14130,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Storm Throw"),
         .description = COMPOUND_STRING(
             "This attack always\nresults "
-            "in a\ncritical hit.",
+            "in a\ncritical hit."),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 40,
         .type = TYPE_FIGHTING,
@@ -14849,7 +14922,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\npreventing their\nuse."),
         #else
             "Burns up Berries,"
-            "\npreventing their\nuse."),    
+            "\npreventing their\nuse."), 
         #endif
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 30,
@@ -15190,7 +15263,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Frost Breath"),
         .description = COMPOUND_STRING(
             "This attack always\nresults "
-            "in a\ncritical hit.",
+            "in a\ncritical hit."),
         .effect = EFFECT_HIT,
         .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 40,
         .type = TYPE_ICE,
@@ -15286,6 +15359,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {COMBO_STARTER_STRING_SHOT},
         .battleAnimScript = gBattleAnimMove_Electroweb,
     },
+
 
     [MOVE_WILD_CHARGE] =
     {
@@ -15390,7 +15464,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\ndrains half the"
             "\ndamage it inflicted"
             "\nto restore HP."),
-        .effect = EFFECT_ABSORB,
+        .effect = MOVE_EFFECT_ABSORB,
         .power = 75,
         .type = TYPE_GRASS,
         .accuracy = 100,
@@ -15761,7 +15835,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .argument = { .holdEffect = HOLD_EFFECT_DRIVE },
-        .metronomeBanned = B_UPDATED_MOVE_FLAGS != GEN_CUSTOM,
+        .metronomeBanned = TRUE,
         .contestEffect = CONTEST_EFFECT_BETTER_WITH_GOOD_CONDITION,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
@@ -16404,7 +16478,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Damages adjacent\nPokémon "
             "and heals\nup by half of it."),
-        .effect = EFFECT_ABSORB,
+        .effect = MOVE_EFFECT_ABSORB,
         .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 65 : 50,
         .type = TYPE_ELECTRIC,
         .accuracy = 100,
@@ -16479,10 +16553,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Freeze-Dry"),
         #if B_UPDATED_MOVE_DATA < GEN_CHAMPIONS
         .description = COMPOUND_STRING(
-            "Super effective on\nWater- "
             #if B_USE_FROSTBITE == TRUE
+                "Super effective on\nWater- "
                 "types. May\ncause frostbite."),
             #else
+                "Super effective on\nWater- "
                 "types. May\ncause freezing."),
             #endif
         #else
@@ -17407,8 +17482,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .zMove = { .effect = Z_EFFECT_ALL_STATS_UP_1 },
         .ignoresProtect = TRUE,
         #if B_UPDATED_MOVE_FLAGS != GEN_CUSTOM
-            .metronomeBanned = TRUE,
-        #else
             .mirrorMoveBanned = TRUE,
             .metronomeBanned = TRUE,
             .mimicBanned = TRUE,
@@ -17445,8 +17518,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .ignoresProtect = TRUE,
         .ignoresSubstitute = TRUE,
         #if B_UPDATED_MOVE_FLAGS != GEN_CUSTOM
-            .metronomeBanned = TRUE,
-        #else
             .metronomeBanned = TRUE,
             .mimicBanned = TRUE,
             .copycatBanned = TRUE,
@@ -17517,7 +17588,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     [MOVE_HOLD_BACK] =
     {
         .name = COMPOUND_STRING("Hold Back"),
-        .description = sFalseSwipeDescription,
+        .description = COMPOUND_STRING(
+            "A restrained attack"
+            "\nthat always leaves"
+            "\nthe foe with at"
+            "\nleast 1 HP."),
         .effect = EFFECT_FALSE_SWIPE,
         .power = 40,
         .type = TYPE_NORMAL,
@@ -17595,7 +17670,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "A wave that\nabsorbs over "
             "half\nthe damage\ninflicted."),
-        .effect = EFFECT_ABSORB,
+        .effect = MOVE_EFFECT_ABSORB,
         .power = 80,
         .type = TYPE_FLYING,
         .accuracy = 100,
@@ -19014,8 +19089,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Sunsteel Strike"),
         .description = COMPOUND_STRING(
-            "A sun-fueled\nstrike that "
-            "\nignores abilities."),
+            "A sun-fueled strike that\n"
+            "ignores Abilities."),
         .effect = EFFECT_HIT,
         .power = 100,
         .type = TYPE_STEEL,
@@ -19242,8 +19317,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Zippy Zap"),
         .description = COMPOUND_STRING(
         #if B_UPDATED_MOVE_DATA >= GEN_8
-            "Electric bursts always go\n"
-            "first and raise evasion."),
+            "Electric bursts\nalways go "
+            "first\nand raise\nevasion."),
         #else
             "Electric bursts\nalways go "
             "first\nand land a\ncritical hit."),
@@ -21084,7 +21159,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Freezing Glare"),
         .description = COMPOUND_STRING(
             "Shoots psychic\npower from "
-        #if B_USE_FROSTBITE == TRUE
+        #if B_USE_FROSTBITE
             "the\neyes. May\nfrostbite."),
         #else
             "the\neyes. May freeze\nthe foe."),
@@ -21306,7 +21381,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .moveEffect = MOVE_EFFECT_POWER_TRICK,
         }),
         .battleAnimScript = gBattleAnimMove_PowerShift,
-},
+    },
 
     [MOVE_STONE_AXE] =
     {
@@ -22181,8 +22256,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_STATUS,
         .ignoresProtect = TRUE,
         #if B_UPDATED_MOVE_FLAGS != GEN_CUSTOM
-            .mirrorMoveBanned = TRUE,
-            .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .metronomeBanned = TRUE,
         #endif
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_OVERWRITE_ABILITY,
@@ -22422,8 +22497,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Shed Tail"),
         .description = COMPOUND_STRING(
-            "Creates a\nSubstitute for "
-            "\nitself before\nswitching out."),
+            "Creates a Substitute for\n"
+            "itself before switching out."),
         .effect = EFFECT_SHED_TAIL,
         .power = 0,
         .type = TYPE_NORMAL,
@@ -22449,13 +22524,12 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Chilly Reception"),
         .description = COMPOUND_STRING(
+        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
             "Bad\njoke summons\nhailstorm. "
-            "The\nuser also switches\nout."),
         #else
-        .description = COMPOUND_STRING(
             "Bad joke summons\nsnowstorm. "
-            "The\nuser also switches\nout."),
         #endif
+            "The\nuser also switches\nout."),
         .effect = EFFECT_WEATHER_AND_SWITCH,
         .power = 0,
         .type = TYPE_ICE,
@@ -22496,6 +22570,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .mirrorMoveBanned = TRUE,
             .metronomeBanned = TRUE,
         #endif
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .attack = 1,
+            .speed = 1,
+        }),
         .battleAnimScript = gBattleAnimMove_TidyUp,
     },
 
@@ -22503,10 +22582,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Snowscape"),
             .description = COMPOUND_STRING(
+        #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_HAIL
                 "Summons a\nhailstorm that "
                 "\nstrikes every turn."),
         #else
-            .description = COMPOUND_STRING(
                 "Summons a\nsnowstorm that "
                 "\nlasts for five\nturns."),
         #endif
@@ -22705,7 +22784,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "An attack that\nabsorbs "
             "half the\ndamage inflicted."),
-        .effect = EFFECT_ABSORB,
+        .effect = MOVE_EFFECT_ABSORB,
         .power = 90,
         .type = TYPE_FIRE,
         .accuracy = 100,
@@ -22785,10 +22864,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .reflectDamage.damageCategories = 1u << DAMAGE_CATEGORY_PHYSICAL | 1u << DAMAGE_CATEGORY_SPECIAL,
         },
         .makesContact = TRUE,
-        #if B_UPDATED_MOVE_FLAGS != GEN_CUSTOM
-            .meFirstBanned = TRUE,
-            .metronomeBanned = TRUE,
-        #endif
+        .meFirstBanned = TRUE,
+        .metronomeBanned = TRUE,
         .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
         .contestComboStarterId = 0,
         .contestComboMoves = {0},
