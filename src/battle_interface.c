@@ -2944,6 +2944,10 @@ static const struct SpriteTemplate sSpriteTemplate_MoveInfoWindow =
 
 #if B_BATTLE_INFO_BUTTON == R_BUTTON
 static const u8 sBattleStatusWindowGfx[] = INCBIN_U8("graphics/battle_interface/battle_status_window_r.4bpp");
+#elif B_BATTLE_INFO_BUTTON == START_BUTTON
+static const u8 sBattleStatusWindowGfx[] = INCBIN_U8("graphics/battle_interface/battle_status_window_start.4bpp");
+#elif B_BATTLE_INFO_BUTTON == SELECT_BUTTON
+static const u8 sBattleStatusWindowGfx[] = INCBIN_U8("graphics/battle_interface/battle_status_window_select.4bpp");
 #else
 static const u8 sBattleStatusWindowGfx[] = INCBIN_U8("graphics/battle_interface/battle_status_window_l.4bpp");
 #endif
@@ -2961,14 +2965,30 @@ static const struct SpriteTemplate sSpriteTemplate_BattleStatusHint =
     .callback = SpriteCB_BattleStatusHint
 };
 
-#if B_LAST_USED_BALL_BUTTON == R_BUTTON && B_LAST_USED_BALL_CYCLE == TRUE
-    static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_r_cycle.png", ".4bpp");
-#elif B_LAST_USED_BALL_CYCLE == TRUE
-    static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_l_cycle.png", ".4bpp");
-#elif B_LAST_USED_BALL_BUTTON == R_BUTTON
-    static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_r.png", ".4bpp");
+#if B_LAST_USED_BALL_BUTTON == R_BUTTON
+    #if B_LAST_USED_BALL_CYCLE == TRUE
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_r_cycle.png", ".4bpp");
+    #else
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_r.png", ".4bpp");
+    #endif
+#elif B_LAST_USED_BALL_BUTTON == START_BUTTON
+    #if B_LAST_USED_BALL_CYCLE == TRUE
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_start_cycle.png", ".4bpp");
+    #else
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_start.png", ".4bpp");
+    #endif
+#elif B_LAST_USED_BALL_BUTTON == SELECT_BUTTON
+    #if B_LAST_USED_BALL_CYCLE == TRUE
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_select_cycle.png", ".4bpp");
+    #else
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_select.png", ".4bpp");
+    #endif
 #else
-    static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_l.png", ".4bpp");
+    #if B_LAST_USED_BALL_CYCLE == TRUE
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_l_cycle.png", ".4bpp");
+    #else
+        static const u8 ALIGNED(4) sLastUsedBallWindowGfx[] = INCGFX_U8("graphics/battle_interface/last_used_ball_l.png", ".4bpp");
+    #endif
 #endif
 static const struct SpriteSheet sSpriteSheet_LastUsedBallWindow =
 {
@@ -2977,6 +2997,10 @@ static const struct SpriteSheet sSpriteSheet_LastUsedBallWindow =
 
 #if B_MOVE_DESCRIPTION_BUTTON == R_BUTTON
 static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_r.png", ".4bpp");
+#elif B_MOVE_DESCRIPTION_BUTTON == START_BUTTON
+static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_start.png", ".4bpp");
+#elif B_MOVE_DESCRIPTION_BUTTON == SELECT_BUTTON
+static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_select.png", ".4bpp");
 #else
 static const u8 sMoveInfoWindowGfx[] = INCGFX_U8("graphics/battle_interface/move_info_window_l.png", ".4bpp");
 #endif
