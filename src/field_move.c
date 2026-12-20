@@ -45,10 +45,10 @@ const struct FieldMoveUnlock gFieldMoveUnlocks[FIELD_MOVE_UNLOCK_COUNT] =
 
 #define FLAG_TO_BADGE(flag) flag - FLAG_BADGE01_GET
 
-static bool32 IsFieldMoveUnlocked_Headbutt(void)
-{
-    return TRUE;
-}
+//static bool32 IsFieldMoveUnlocked_Headbutt(void)
+//{
+//    return TRUE;
+//}
 
 const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
 {
@@ -206,6 +206,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
 
 void ClearFieldMoveFlags(void)
 {
+    FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_USE_CUT);
     FlagClear(FLAG_SYS_USE_SURF);
     FlagClear(FLAG_SYS_USE_ROCK_SMASH);
