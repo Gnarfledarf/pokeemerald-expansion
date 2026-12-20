@@ -6,6 +6,7 @@ Route24_EventScript_Rocket::
 	faceplayer
 	setspeaker SP_NAME_TEAM_ROCKET
 	goto_if_eq VAR_MAP_SCENE_ROUTE24, 1, Route24_EventScript_RocketPostBattle
+	setspeaker SP_NAME_MAN
 	msgbox Route24_Text_JustEarnedFabulousPrize
 	checkitemspace ITEM_NUGGET
 	goto_if_eq VAR_RESULT, FALSE, Route24_EventScript_NoRoomForNugget
@@ -37,6 +38,7 @@ Route24_EventScript_RocketTriggerRight::
 
 Route24_EventScript_RocketTrigger::
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_MAN
 	call_if_eq VAR_TEMP_1, 0, Route24_EventScript_RocketApproachPlayer
 	call_if_eq VAR_TEMP_1, 1, Route24_EventScript_RocketMotionToPlayer
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
@@ -49,13 +51,16 @@ Route24_EventScript_RocketTrigger::
 	end
 
 Route24_EventScript_BattleRocket::
+	setspeaker SP_NAME_NONE
 	giveitem_msg Route24_Text_ReceivedNuggetFromMysteryTrainer, ITEM_NUGGET
+	setspeaker SP_NAME_TEAM_ROCKET
 	message Route24_Text_JoinTeamRocket
 	waitmessage
 	playbgm MUS_RG_ENCOUNTER_ROCKET, 0
 	waitbuttonpress
 	setvar VAR_LAST_TALKED, LOCALID_ROUTE24_ROCKET
 	trainerbattle_no_intro TRAINER_TEAM_ROCKET_GRUNT_6, Route24_Text_RocketDefeat
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox Route24_Text_YoudBecomeTopRocketLeader
 	setvar VAR_MAP_SCENE_ROUTE24, 1
 	return
@@ -71,6 +76,7 @@ Route24_EventScript_RocketMotionToPlayer::
 	return
 
 Route24_EventScript_NoRoomForNuggetTrigger::
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox Route24_Text_YouDontHaveAnyRoom
 	closemessage
 	applymovement LOCALID_PLAYER, Route24_Movement_WalkDown

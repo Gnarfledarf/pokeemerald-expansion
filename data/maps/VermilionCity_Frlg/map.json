@@ -452,8 +452,8 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 36,
-      "y": 6,
+      "x": 25,
+      "y": 10,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "VermilionCity_EventScript_CitySign"

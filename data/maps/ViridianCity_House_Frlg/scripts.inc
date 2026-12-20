@@ -14,8 +14,10 @@ ViridianCity_House_EventScript_BaldingMan::
 	end
 
 ViridianCity_House_EventScript_BaldingMan_CaughtSpearow::
+	setspeaker SP_NAME_MAN
 	msgbox ViridianCity_House_Text_YouHaveCaughtSpearow, MSGBOX_NPC
 	textcolor NPC_TEXT_COLOR_NEUTRAL
+	setspeaker SP_NAME_NONE
 	checkitemspace ITEM_SHARP_BEAK
 	goto_if_eq VAR_RESULT, FALSE, EventScript_BagIsFull
 	bufferitemname STR_VAR_2, ITEM_SHARP_BEAK
@@ -26,6 +28,7 @@ ViridianCity_House_EventScript_BaldingMan_CaughtSpearow::
 	additem ITEM_SHARP_BEAK
 	msgbox ViridianCity_House_Text_SharpBeakAway
 	call EventScript_RestorePrevTextColor
+	setspeaker SP_NAME_MAN
 	setflag FLAG_GOT_SHARP_BEAK_IN_VIRIDIAN_CITY_HOUSE
 	msgbox ViridianCity_House_Text_ItMakesFlyingTypeATtacksMorePowerful, MSGBOX_NPC
 	release

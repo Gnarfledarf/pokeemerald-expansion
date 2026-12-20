@@ -115,7 +115,7 @@ PewterCity_Gym_Text_BrockDefeat::
     .string "As proof of your victory, I confer\n"
     .string "on you this…the official Pokémon\l"
     .string "League Boulder Badge.\p"
-    .string "{FONT_NORMAL}{PLAYER} received the Boulder Badge\n"
+    .string "{FONT_SHORT}{PLAYER} received the Boulder Badge\n"
     .string "from Brock!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\p"
     .string "{FONT_MALE}Just having the Boulder Badge makes\n"
     .string "your Pokémon more powerful.\p"
