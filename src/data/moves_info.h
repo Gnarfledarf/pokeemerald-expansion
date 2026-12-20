@@ -238,7 +238,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "\nwith an icy fist."
             "\nIt may leave the"
         #if B_USE_FROSTBITE
-        #if B_USE_FROSTBITE
             "\nfoe frostbitten."),
         #else
             "\nfoe frozen."),
