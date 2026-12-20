@@ -11,6 +11,7 @@ CeruleanCity_Gym_EventScript_Misty::
 	end
 
 CeruleanCity_Gym_EventScript_MistyDefeated::
+	setspeaker SP_NAME_MISTY
 	famechecker FAMECHECKER_MISTY, 1
 	setflag FLAG_DEFEATED_MISTY
 	setflag FLAG_BADGE02_GET
@@ -167,4 +168,3 @@ CeruleanCity_Gym_Text_GymStatuePlayerWon::
 	.string "Leader: Misty\p"
 	.string "Winning Trainers:\n"
 	.string "{RIVAL}, {PLAYER}$"
-

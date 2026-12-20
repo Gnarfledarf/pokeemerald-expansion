@@ -195,9 +195,6 @@ CeruleanCity_EventScript_GruntDefeated::
 	removeobject LOCALID_CERULEAN_GROWLITHE_1
 	removeobject LOCALID_CERULEAN_POLICEMAN_BARRICADE_1
 	removeobject LOCALID_CERULEAN_GROWLITHE_2
-	removeobject LOCALID_CERULEAN_POLICEMAN_BARRICADE_2
-	removeobject LOCALID_CERULEAN_GROWLITHE_3
-	removeobject LOCALID_CERULEAN_POLICEMAN_BARRICADE_3
 	fadescreenswapbuffers FADE_FROM_BLACK
 	setflag FLAG_GOT_TM28_FROM_ROCKET
 	release
@@ -232,6 +229,7 @@ CeruleanCity_EventScript_GruntTriggerBottom::
 
 CeruleanCity_EventScript_GruntTrigger::
 	textcolor NPC_TEXT_COLOR_MALE
+	setspeaker SP_NAME_TEAM_ROCKET
 	msgbox CeruleanCity_Text_GruntIntro
 	setvar VAR_LAST_TALKED, LOCALID_CERULEAN_GRUNT
 	trainerbattle_no_intro TRAINER_TEAM_ROCKET_GRUNT_5, CeruleanCity_Text_GruntDefeat
@@ -391,28 +389,6 @@ CeruleanCity_EventScript_PolicemanBarricade1::
 	release
 	end
 
-CeruleanCity_EventScript_PolicemanBarricade2::
-	lock
-	faceplayer
-	setspeaker SP_NAME_POLICEMAN
-	msgbox CeruleanCity_Text_SorryNoOneCanLeaveTHisWay
-	closemessage
-	applymovement LOCALID_CERULEAN_POLICEMAN_BARRICADE_2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
-CeruleanCity_EventScript_PolicemanBarricade3::
-	lock
-	faceplayer
-	setspeaker SP_NAME_POLICEMAN
-	msgbox CeruleanCity_Text_SorryNoOneCanLeaveTHisWay
-	closemessage
-	applymovement LOCALID_CERULEAN_POLICEMAN_BARRICADE_3, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
 CeruleanCity_EventScript_Growlithe1::
 	lock
 	faceplayer
@@ -432,18 +408,6 @@ CeruleanCity_EventScript_Growlithe2::
 	msgbox CeruleanCity_Text_Growlithe
 	waitmoncry
 	applymovement LOCALID_CERULEAN_GROWLITHE_2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	closemessage
-	end
-
-CeruleanCity_EventScript_Growlithe3::
-	lock
-	faceplayer
-	playmoncry SPECIES_GROWLITHE, CRY_MODE_NORMAL
-	msgbox CeruleanCity_Text_Growlithe
-	waitmoncry
-	applymovement LOCALID_CERULEAN_GROWLITHE_3, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
 	closemessage
@@ -507,7 +471,7 @@ CeruleanCity_Text_GruntIntro::
 	.string "Don't you believe me?{PLAY_BGM}{MUS_RG_ENCOUNTER_ROCKET}$"
 
 CeruleanCity_Text_GruntDefeat::
-    .string "Grunt: Stop! I give up!\n"
+    .string "Stop! I give up!\n"
     .string "I'll leave quietly!$"
 
 CeruleanCity_Text_OkayIllReturnStolenTM::
@@ -636,4 +600,4 @@ CeruleanCity_Text_SorryNoOneCanLeaveTHisWay::
     .string "until the perpetrator is caught!$"
 
 CeruleanCity_Text_Growlithe::
-    .string "Rrrrawr!$"
+    .string "Growlithe: Rrrrawr!$"

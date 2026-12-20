@@ -97,11 +97,11 @@
     {
       "local_id": "LOCALID_CERULEAN_SLOWBRO",
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SLOWBRO",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SLOWBRO)",
       "x": 32,
       "y": 29,
       "elevation": 5,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
       "movement_range_x": 1,
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -221,36 +221,6 @@
       "flag": "FLAG_HIDE_CERULEAN_ROCKET"
     },
     {
-      "local_id": "LOCALID_CERULEAN_POLICEMAN_BARRICADE_2",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
-      "x": 34,
-      "y": 15,
-      "elevation": 5,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "CeruleanCity_EventScript_PolicemanBarricade2",
-      "flag": "FLAG_HIDE_CERULEAN_ROCKET"
-    },
-    {
-      "local_id": "LOCALID_CERULEAN_GROWLITHE_3",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(GROWLITHE)",
-      "x": 34,
-      "y": 16,
-      "elevation": 5,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "CeruleanCity_EventScript_Growlithe3",
-      "flag": "FLAG_HIDE_CERULEAN_ROCKET"
-    },
-    {
       "local_id": "LOCALID_CERULEAN_GROWLITHE_2",
       "type": "object",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(GROWLITHE)",
@@ -278,21 +248,6 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CeruleanCity_EventScript_Growlithe1",
-      "flag": "FLAG_HIDE_CERULEAN_ROCKET"
-    },
-    {
-      "local_id": "LOCALID_CERULEAN_POLICEMAN_BARRICADE_3",
-      "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
-      "x": 34,
-      "y": 17,
-      "elevation": 5,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "CeruleanCity_EventScript_PolicemanBarricade3",
       "flag": "FLAG_HIDE_CERULEAN_ROCKET"
     }
   ],
@@ -428,7 +383,7 @@
       "type": "trigger",
       "x": 33,
       "y": 5,
-      "elevation": 3,
+      "elevation": 5,
       "var": "VAR_MAP_SCENE_CERULEAN_CITY_ROCKET",
       "var_value": "0",
       "script": "CeruleanCity_EventScript_GruntTriggerTop"
@@ -437,7 +392,7 @@
       "type": "trigger",
       "x": 33,
       "y": 7,
-      "elevation": 3,
+      "elevation": 5,
       "var": "VAR_MAP_SCENE_CERULEAN_CITY_ROCKET",
       "var_value": "0",
       "script": "CeruleanCity_EventScript_GruntTriggerBottom"
