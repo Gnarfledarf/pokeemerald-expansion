@@ -1791,8 +1791,8 @@ static void MoveSelectionDisplayMoveType(enum BattlerId battler)
 
 static void MoveSelectionDisplayCategoryIcon(enum BattlerId battler)
 {
-	static const u16 sCategoryIcons_Pal[] = INCBIN_U16("graphics/interface/category_icons_battle.gbapal");
-	static const u8 sCategoryIcons_Gfx[] = INCBIN_U8("graphics/interface/category_icons_battle.4bpp");
+	static const u16 sCategoryIcons_Pal[] = INCBIN_U16("graphics/interface/category_icons_battle_2.gbapal");
+	static const u8 sCategoryIcons_Gfx[] = INCBIN_U8("graphics/interface/category_icons_battle_2.4bpp");
 	struct ChooseMoveStruct *moveInfo;
 	int icon;
 
