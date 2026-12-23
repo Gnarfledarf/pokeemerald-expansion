@@ -6236,9 +6236,9 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GBAKid = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Snorlax = {
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NpcSnorlax = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_BLUE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_SNORLAX,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 512,
     .width = 32,

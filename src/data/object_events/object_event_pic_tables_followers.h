@@ -1316,6 +1316,7 @@ static const struct SpriteFrameImage sPicTable_Munchlax[] = {
 static const struct SpriteFrameImage sPicTable_Snorlax[] = {
     overworld_ascending_frames(gObjectEventPic_Snorlax, 4, 4),
 };
+
 #if P_GIGANTAMAX_FORMS
 /*static const struct SpriteFrameImage sPicTable_SnorlaxGmax[] = {
     overworld_ascending_frames(gObjectEventPic_SnorlaxGmax, 4, 4),

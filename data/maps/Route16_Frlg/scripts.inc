@@ -6,10 +6,12 @@ Route16_Frlg_MapScripts::
 
 Route16_OnResume::
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route16_EventScript_RemoveSnorlax
+	hideobjectat LOCAL_ID_ROUTE16_SNORLAX, MAP_ROUTE16
 	end
 
 Route16_EventScript_RemoveSnorlax::
 	removeobject VAR_LAST_TALKED
+	removeobject LOCAL_ID_ROUTE16_SNORLAX
 	return
 
 Route16_OnTransition::
@@ -30,11 +32,10 @@ Route16_OnWarpCyclingRoad::
 
 Route16_EventScript_Snorlax::
 	lock
-	faceplayer
 	goto_if_unset FLAG_GOT_POKE_FLUTE, Route16_EventScript_SnorlaxNoPokeFlute
 	msgbox Text_WantToUsePokeFlute, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route16_EventScript_DontUsePokeFlute
-	call EventScript_AwakenSnorlax
+	call Route16_EventScript_AwakenSnorlax
 	setwildbattle SPECIES_SNORLAX, 30
 	waitse
 	playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
@@ -50,6 +51,18 @@ Route16_EventScript_Snorlax::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Route16_EventScript_FoughtSnorlax
 	release
 	end
+
+Route16_EventScript_AwakenSnorlax::
+	waitmessage
+	playfanfare MUS_RG_POKE_FLUTE
+	waitfanfare
+	removeobject VAR_LAST_TALKED
+	showobjectat LOCAL_ID_ROUTE16_SNORLAX, MAP_ROUTE16
+	applymovement LOCAL_ID_ROUTE16_SNORLAX, Common_Movement_ExclamationMark
+	delay 32
+	applymovement LOCAL_ID_ROUTE16_SNORLAX, Common_Movement_FacePlayer
+	msgbox Text_SnorlaxWokeUp
+	return
 
 Route16_EventScript_DontUsePokeFlute::
 	release

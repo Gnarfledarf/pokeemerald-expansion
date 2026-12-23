@@ -345,7 +345,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Clipboard;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Meteorite;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LaprasDoll;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Seagallop;
-extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Snorlax;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NpcSnorlax;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Spearow;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cubone;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Poliwrath;
@@ -750,7 +750,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_METEORITE]                = &gObjectEventGraphicsInfo_Meteorite,
     [OBJ_EVENT_GFX_LAPRAS_DOLL]              = &gObjectEventGraphicsInfo_LaprasDoll,
     [OBJ_EVENT_GFX_SEAGALLOP]                = &gObjectEventGraphicsInfo_Seagallop,
-    [OBJ_EVENT_GFX_SNORLAX]                  = &gObjectEventGraphicsInfo_Snorlax,
+    [OBJ_EVENT_GFX_SNORLAX]                  = &gObjectEventGraphicsInfo_NpcSnorlax,
     [OBJ_EVENT_GFX_SPEAROW]                  = &gObjectEventGraphicsInfo_Spearow,
     [OBJ_EVENT_GFX_CUBONE]                   = &gObjectEventGraphicsInfo_Cubone,
     [OBJ_EVENT_GFX_POLIWRATH]                = &gObjectEventGraphicsInfo_Poliwrath,

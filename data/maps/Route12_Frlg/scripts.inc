@@ -5,6 +5,7 @@ Route12_Frlg_MapScripts::
 
 Route12_OnResume::
 	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, Route12_EventScript_TryRemoveSnorlax
+	hideobjectat LOCAL_ID_ROUTE12_SNORLAX, MAP_ROUTE12
 	end
 
 Route12_OnLoad::
@@ -20,15 +21,15 @@ Route12_OnLoad::
 
 Route12_EventScript_TryRemoveSnorlax::
 	removeobject VAR_LAST_TALKED
+	removeobject LOCAL_ID_ROUTE12_SNORLAX
 	return
 
 Route12_EventScript_Snorlax::
 	lock
-	faceplayer
 	goto_if_unset FLAG_GOT_POKE_FLUTE, Route12_EventScript_SnorlaxNoPokeFlute
 	msgbox Text_WantToUsePokeFlute, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route12_EventScript_DontUsePokeFlute
-	call EventScript_AwakenSnorlax
+	call Route12_EventScript_AwakenSnorlax
 	setwildbattle SPECIES_SNORLAX, 30
 	waitse
 	playmoncry SPECIES_SNORLAX, CRY_MODE_ENCOUNTER
@@ -45,6 +46,18 @@ Route12_EventScript_Snorlax::
 	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Route12_EventScript_FoughtSnorlax
 	release
 	end
+
+Route12_EventScript_AwakenSnorlax::
+	waitmessage
+	playfanfare MUS_RG_POKE_FLUTE
+	waitfanfare
+	removeobject VAR_LAST_TALKED
+	showobjectat LOCAL_ID_ROUTE12_SNORLAX, MAP_ROUTE12
+	applymovement LOCAL_ID_ROUTE12_SNORLAX, Common_Movement_ExclamationMark
+	delay 32
+	applymovement LOCAL_ID_ROUTE12_SNORLAX, Common_Movement_FacePlayer
+	msgbox Text_SnorlaxWokeUp
+	return
 
 Route12_EventScript_DontUsePokeFlute::
 	release
