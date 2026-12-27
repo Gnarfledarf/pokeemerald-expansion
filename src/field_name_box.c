@@ -65,7 +65,7 @@ void PrepareNamebox(u32 tileNum)
     struct WindowTemplate template =
     {
         .bg = 0,
-        .tilemapLeft = 2,
+        .tilemapLeft = 3,
         .tilemapTop = 13,
         .width = winWidth,
         .height = OW_NAME_BOX_DEFAULT_HEIGHT,
