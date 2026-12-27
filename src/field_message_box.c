@@ -61,7 +61,7 @@ static void Task_DrawFieldMessage(u8 taskId)
 
 static void CreateTask_DrawFieldMessage(void)
 {
-    CreateTask(Task_DrawFieldMessage, 0x50);
+    CreateTask(Task_DrawFieldMessage, 0x80);
 }
 
 static void DestroyTask_DrawFieldMessage(void)

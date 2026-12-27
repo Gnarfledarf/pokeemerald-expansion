@@ -53,7 +53,7 @@ static const u16 sTextWindowFrame20_Pal[] = INCGFX_U16("graphics/text_window/20.
 
 static const u16 sTextWindowPalettes[][16] =
 {
-    INCGFX_U16("graphics/text_window/message_box.png", ".gbapal"),
+    INCGFX_U16("graphics/text_window/menu_message.png", ".gbapal"),
     INCGFX_U16("graphics/text_window/text_pal1.pal", ".gbapal"),
     INCGFX_U16("graphics/text_window/text_pal2.pal", ".gbapal"),
     INCGFX_U16("graphics/text_window/text_pal3.pal", ".gbapal"),
@@ -98,7 +98,7 @@ const struct TilesPal *GetWindowFrameTilesPal(u8 id)
 
 void LoadMessageBoxGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
-    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gMessageBox_Gfx, 0x1C0, destOffset);
+    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gMessageBox_Gfx, 0x280, destOffset);
     LoadPalette(GetOverworldTextboxPalettePtr(), palOffset, PLTT_SIZE_4BPP);
 }
 
@@ -110,7 +110,7 @@ void LoadStdWindowGfx(u8 windowId, u16 destOffset, u8 palOffset)
 
 void LoadSignBoxGfx(u8 windowId, u16 destOffset, u8 palOffset)
 {
-    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gSignpostWindow_Gfx, 0x1C0, destOffset);
+    LoadBgTiles(GetWindowAttribute(windowId, WINDOW_BG), gSignpostWindow_Gfx, 0x260, destOffset);
     LoadPalette(GetTextWindowPalette(1), palOffset, PLTT_SIZE_4BPP);
 }
 

@@ -58,6 +58,7 @@ static void WindowFunc_DrawDialogueFrame(u8, u8, u8, u8, u8, u8);
 static void WindowFunc_ClearStdWindowAndFrame(u8, u8, u8, u8, u8, u8);
 static void WindowFunc_ClearDialogWindowAndFrame(u8, u8, u8, u8, u8, u8);
 static void WindowFunc_ClearDialogWindowAndFrameNullPalette(u8, u8, u8, u8, u8, u8);
+static void WindowFunc_DrawStdFrameWithCustomTileAndPalette(u8 bg, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 paletteNum);
 static void WindowFunc_ClearStdWindowAndFrameToTransparent(u8, u8, u8, u8, u8, u8);
 static void task_free_buf_after_copying_tile_data_to_vram(u8 taskId);
 static void FillMenuTilemapBufferRect(u32 bg, u16 tileNum, u8 x, u8 y, u8 width, u8 height);
@@ -83,7 +84,7 @@ static const struct WindowTemplate sStandardTextBox_WindowTemplates[] =
         .bg = 0,
         .tilemapLeft = 2,
         .tilemapTop = 15,
-        .width = 27,
+        .width = 26,
         .height = 4,
         .paletteNum = 15,
         .baseBlock = 0x194
@@ -96,7 +97,7 @@ static const struct WindowTemplate sYesNo_WindowTemplates =
     .bg = 0,
     .tilemapLeft = 21,
     .tilemapTop = 9,
-    .width = 5,
+    .width = 6,
     .height = 4,
     .paletteNum = 15,
     .baseBlock = 0x125
@@ -303,31 +304,49 @@ void ClearStdWindowAndFrame(u8 windowId, bool8 copyToVram)
 
 static void WindowFunc_DrawStandardFrame(u8 bg, u8 left, u8 top, u8 width, u8 height, u8 paletteNum)
 {
-    FillMenuTilemapBufferRect(bg, 0, left - 1,     top - 1,      1,          1);
-    FillMenuTilemapBufferRect(bg, 1, left,         top - 1,      width,      1);
-    FillMenuTilemapBufferRect(bg, 2, left + width, top - 1,      1,          1);
-    FillMenuTilemapBufferRect(bg, 3, left - 1,     top,          1,     height);
-    FillMenuTilemapBufferRect(bg, 5, left + width, top,          1,     height);
-    FillMenuTilemapBufferRect(bg, 6, left - 1,     top + height, 1,          1);
-    FillMenuTilemapBufferRect(bg, 7, left,         top + height, width,      1);
-    FillMenuTilemapBufferRect(bg, 8, left + width, top + height, 1,          1);
+    int i;
+
+    FillMenuTilemapBufferRect(bg, 0,  left - 1,       top - 1,    1,      1);
+    FillMenuTilemapBufferRect(bg, 1,  left,           top - 1,    width,  1);
+    FillMenuTilemapBufferRect(bg, 2,  left + width,   top - 1,    1,      1);
+    for (i = top; i < top + height; i++)
+    {
+        FillMenuTilemapBufferRect(bg, 3,  left - 1,       i,  1,  1);
+        FillMenuTilemapBufferRect(bg, 5,  left + width,   i,  1,  1);
+    }
+    FillMenuTilemapBufferRect(bg, 6,  left - 1,       top + height,   1,      1);
+    FillMenuTilemapBufferRect(bg, 7,  left,           top + height,   width,  1);
+    FillMenuTilemapBufferRect(bg, 8,  left + width,   top + height,   1,      1);
 }
 
 static void WindowFunc_DrawDialogueFrame(u8 bg, u8 left, u8 top, u8 width, u8 height, u8 paletteNum)
 {
-    FillMenuTilemapBufferRect(bg,  1, left - 2,         top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  3, left - 1,         top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  4, left,             top - 1, width - 1, 1);
-    FillMenuTilemapBufferRect(bg,  5, left + width - 1, top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  6, left + width,     top - 1,         1, 1);
-    FillMenuTilemapBufferRect(bg,  7, left - 2,         top,             1, 5);
-    FillMenuTilemapBufferRect(bg,  9, left - 1,         top,     width + 1, 5);
-    FillMenuTilemapBufferRect(bg, 10, left + width,     top,             1, 5);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(1), left - 2,         top + height,         1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(3), left - 1,         top + height,         1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(4), left,             top + height, width - 1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(5), left + width - 1, top + height,         1, 1);
-    FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(6), left + width,     top + height,         1, 1);
+        FillMenuTilemapBufferRect(bg,  0,                   left - 2,           top - 1,    1,      1);
+        FillMenuTilemapBufferRect(bg,  1,                   left - 1,           top - 1,    1,      1);
+        FillMenuTilemapBufferRect(bg,  2,                   left,               top - 1,    width,  1);
+        FillMenuTilemapBufferRect(bg,  3,                   left + width,       top - 1,    1,      1);
+        FillMenuTilemapBufferRect(bg,  4,                   left + width + 1,   top - 1,    1,      1);
+        FillMenuTilemapBufferRect(bg,  5,                   left - 2,           top,        1,      1);
+        FillMenuTilemapBufferRect(bg,  6,                   left - 1,           top,        1,      1);
+        FillMenuTilemapBufferRect(bg,  8,                   left + width,       top,        1,      1);
+        FillMenuTilemapBufferRect(bg,  9,                   left + width + 1,   top,        1,      1);
+        FillMenuTilemapBufferRect(bg, 10,                   left - 2,           top + 1,    1,      1);
+        FillMenuTilemapBufferRect(bg, 11,                   left - 1,           top + 1,    1,      1);
+        FillMenuTilemapBufferRect(bg, 12,                   left + width,       top + 1,    1,      1);
+        FillMenuTilemapBufferRect(bg, 13,                   left + width + 1,   top + 1,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(5),   left - 2,           top + 3,    1,      1); // 10: left vertical line
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(6),   left - 1,           top + 3,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(8),   left + width,       top + 3,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(9),   left + width + 1,   top + 3,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(10),    left - 2,           top + 2,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(11),    left - 1,           top + 2,    1,      1); // 11: left block with bottom blue highlight
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(12),    left + width,       top + 2,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(13),    left + width + 1,   top + 2,    1,      1); // right vertical line
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(0),    left - 2,           top + 4,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(1),    left - 1,           top + 4,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(2),    left,               top + 4,    width,  1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(3),    left + width,       top + 4,    1,      1);
+        FillMenuTilemapBufferRect(bg, BG_TILE_V_FLIP(4),    left + width + 1,   top + 4,    1,      1);
 }
 
 static void WindowFunc_ClearStdWindowAndFrame(u8 bg, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 paletteNum)
@@ -337,7 +356,7 @@ static void WindowFunc_ClearStdWindowAndFrame(u8 bg, u8 tilemapLeft, u8 tilemapT
 
 static void WindowFunc_ClearDialogWindowAndFrame(u8 bg, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 paletteNum)
 {
-    FillBgTilemapBufferRect(bg, 0, tilemapLeft - 3, tilemapTop - 1, width + 6, height + 2, STD_WINDOW_PALETTE_NUM);
+    FillBgTilemapBufferRect(bg, 0, tilemapLeft - 2, tilemapTop - 1, width + 4, height + 2, STD_WINDOW_PALETTE_NUM);
 }
 
 void SetStandardWindowBorderStyle(u8 windowId, bool8 copyToVram)
@@ -445,7 +464,7 @@ void AddTextPrinterWithCallbackForMessage(bool8 canSpeedUp, TextPrinterCallback 
 
 void EraseFieldMessageBox(bool8 copyToVram)
 {
-    FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 17);
+    FillBgTilemapBufferRect(0, 0, 0, 0, 0x20, 0x20, 17);
     if (copyToVram == TRUE)
         CopyBgTilemapBufferToVram(0);
 }
@@ -484,18 +503,31 @@ void ClearDialogWindowAndFrameToTransparent(u8 windowId, bool8 copyToVram)
 
 static void WindowFunc_ClearDialogWindowAndFrameNullPalette(u8 bg, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 paletteNum)
 {
-    FillBgTilemapBufferRect(bg, 0, tilemapLeft - 3, tilemapTop - 1, width + 6, height + 2, 0);
+    FillBgTilemapBufferRect(bg, 0, tilemapLeft - 2, tilemapTop - 1, width + 4, height + 2, 0);
 }
 
 void DrawStdFrameWithCustomTileAndPalette(u8 windowId, bool8 copyToVram, u16 baseTileNum, u8 paletteNum)
 {
     sTileNum = baseTileNum;
     sPaletteNum = paletteNum;
-    CallWindowFunction(windowId, WindowFunc_DrawStandardFrame);
+    CallWindowFunction(windowId, WindowFunc_DrawStdFrameWithCustomTileAndPalette);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
     PutWindowTilemap(windowId);
     if (copyToVram == TRUE)
         CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
+
+static void WindowFunc_DrawStdFrameWithCustomTileAndPalette(u8 bg, u8 left, u8 top, u8 width, u8 height, u8 paletteNum)
+{
+    FillBgTilemapBufferRect(bg, sTileNum,     left - 1,     top - 1,      1,     1,      sPaletteNum);
+    FillBgTilemapBufferRect(bg, sTileNum + 1, left,         top - 1,      width, 1,      sPaletteNum);
+    FillBgTilemapBufferRect(bg, sTileNum + 2, left + width, top - 1,      1,     1,      sPaletteNum);
+    FillBgTilemapBufferRect(bg, sTileNum + 3, left - 1,     top,          1,     height, sPaletteNum);
+    FillBgTilemapBufferRect(bg, sTileNum + 5, left + width, top,          1,     height, sPaletteNum);
+    FillBgTilemapBufferRect(bg, sTileNum + 6, left - 1,     top + height, 1,     1,      sPaletteNum);
+    FillBgTilemapBufferRect(bg, sTileNum + 7, left,         top + height, width, 1,      sPaletteNum);
+    FillBgTilemapBufferRect(bg, sTileNum + 8, left + width, top + height, 1,     1,      sPaletteNum);
 }
 
 void ClearStdWindowAndFrameToTransparent(u8 windowId, bool8 copyToVram)
