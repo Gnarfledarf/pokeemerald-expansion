@@ -237,15 +237,36 @@ Route25_SeaCottage_EventScript_OpenBillsMonList::
 Route25_SeaCottage_EventScript_BillsMonList::
 	message Route25_SeaCottage_Text_SeeWhichMon
 	waitmessage
-	multichoice 0, 0, MULTI_EEVEELUTIONS, FALSE
+	dynmultipush Route25_SeaCottage_Text_ViewEevee, 0
+	dynmultipush Route25_SeaCottage_Text_ViewFlareon, 1
+	dynmultipush Route25_SeaCottage_Text_ViewJolteon, 2
+	dynmultipush Route25_SeaCottage_Text_ViewVaporeon, 3
+	goto_if_set FLAG_SYS_NATIONAL_DEX, Route25_SeaCottage_EventScript_AdditionalEeveelutions
+	dynmultipush Route25_SeaCottage_Text_QuitLooking, 9
+Route25_SeaCottage_EventScript_BillsMonListContinue::
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, Route25_SeaCottage_EventScript_ViewEevee
 	case 1, Route25_SeaCottage_EventScript_ViewFlareon
 	case 2, Route25_SeaCottage_EventScript_ViewJolteon
 	case 3, Route25_SeaCottage_EventScript_ViewVaporeon
-	case 4, Route25_SeaCottage_EventScript_ExitBillsMonList
+	case 4, Route25_SeaCottage_EventScript_ViewEspeon
+	case 5, Route25_SeaCottage_EventScript_ViewUmbreon
+	case 6, Route25_SeaCottage_EventScript_ViewLeafeon
+	case 7, Route25_SeaCottage_EventScript_ViewGlaceon
+	case 8, Route25_SeaCottage_EventScript_ViewSylveon
+	case 9, Route25_SeaCottage_EventScript_ExitBillsMonList
 	case 127, Route25_SeaCottage_EventScript_ExitBillsMonList
 	end
+
+Route25_SeaCottage_EventScript_AdditionalEeveelutions::
+	dynmultipush Route25_SeaCottage_Text_ViewEspeon, 4
+	dynmultipush Route25_SeaCottage_Text_ViewUmbreon, 5
+	dynmultipush Route25_SeaCottage_Text_ViewLeafeon, 6
+	dynmultipush Route25_SeaCottage_Text_ViewGlaceon, 7
+	dynmultipush Route25_SeaCottage_Text_ViewSylveon, 8
+	dynmultipush Route25_SeaCottage_Text_QuitLooking, 9
+	goto Route25_SeaCottage_EventScript_BillsMonListContinue
 
 Route25_SeaCottage_EventScript_ViewEevee::
 	showmonpic SPECIES_EEVEE, 10, 3
@@ -279,6 +300,51 @@ Route25_SeaCottage_EventScript_ViewVaporeon::
 	waitbuttonpress
 	hidemonpic
 	setvar VAR_0x8004, SPECIES_VAPOREON
+	special SetSeenMon
+	goto Route25_SeaCottage_EventScript_BillsMonList
+	end
+
+Route25_SeaCottage_EventScript_ViewEspeon::
+	showmonpic SPECIES_ESPEON, 10, 3
+	waitbuttonpress
+	hidemonpic
+	setvar VAR_0x8004, SPECIES_ESPEON
+	special SetSeenMon
+	goto Route25_SeaCottage_EventScript_BillsMonList
+	end
+
+Route25_SeaCottage_EventScript_ViewUmbreon::
+	showmonpic SPECIES_UMBREON, 10, 3
+	waitbuttonpress
+	hidemonpic
+	setvar VAR_0x8004, SPECIES_UMBREON
+	special SetSeenMon
+	goto Route25_SeaCottage_EventScript_BillsMonList
+	end
+
+Route25_SeaCottage_EventScript_ViewLeafeon::
+	showmonpic SPECIES_LEAFEON, 10, 3
+	waitbuttonpress
+	hidemonpic
+	setvar VAR_0x8004, SPECIES_LEAFEON
+	special SetSeenMon
+	goto Route25_SeaCottage_EventScript_BillsMonList
+	end
+
+Route25_SeaCottage_EventScript_ViewGlaceon::
+	showmonpic SPECIES_GLACEON, 10, 3
+	waitbuttonpress
+	hidemonpic
+	setvar VAR_0x8004, SPECIES_GLACEON
+	special SetSeenMon
+	goto Route25_SeaCottage_EventScript_BillsMonList
+	end
+
+Route25_SeaCottage_EventScript_ViewSylveon::
+	showmonpic SPECIES_SYLVEON, 10, 3
+	waitbuttonpress
+	hidemonpic
+	setvar VAR_0x8004, SPECIES_SYLVEON
 	special SetSeenMon
 	goto Route25_SeaCottage_EventScript_BillsMonList
 	end
@@ -408,3 +474,32 @@ Route25_SeaCottage_Text_BillsFavoriteMonList::
 Route25_SeaCottage_Text_SeeWhichMon::
 	.string "Which Pokémon do you want to see?$"
 
+Route25_SeaCottage_Text_ViewEevee::
+	.string "Eevee$"
+
+Route25_SeaCottage_Text_ViewFlareon::
+	.string "Flareon$"
+
+Route25_SeaCottage_Text_ViewJolteon::
+	.string "Jolteon$"
+
+Route25_SeaCottage_Text_ViewVaporeon::
+	.string "Vaporeon$"
+
+Route25_SeaCottage_Text_ViewEspeon::
+	.string "Espeon$"
+
+Route25_SeaCottage_Text_ViewUmbreon::
+	.string "Umbreon$"
+
+Route25_SeaCottage_Text_ViewLeafeon::
+	.string "Leafeon$"
+
+Route25_SeaCottage_Text_ViewGlaceon::
+	.string "Glaceon$"
+
+Route25_SeaCottage_Text_ViewSylveon::
+	.string "Sylveon$"
+
+Route25_SeaCottage_Text_QuitLooking::
+	.string "Quit looking.$"
