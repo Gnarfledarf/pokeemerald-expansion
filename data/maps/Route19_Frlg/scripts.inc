@@ -82,7 +82,7 @@ Route19_Text_AnyaDefeat::
 Route19_Text_AnyaPostBattle::
 	.string "It's still a long way to go to\n"
 	.string "Seafoam Islands…\p"
-	.string "I want to go back to FUCHSIA…$"
+	.string "I want to go back to Fuchsia…$"
 
 Route19_Text_AliceIntro::
 	.string "Swimming's great!\n"

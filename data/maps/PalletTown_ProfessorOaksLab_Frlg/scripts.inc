@@ -74,12 +74,15 @@ PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
 	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterSouth
 	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterEastWest
 	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterEastWest
+	setspeaker SP_NAME_RIVAL
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalJustLetMeHandleEverything
 	fadedefaultbgm
+	setspeaker SP_NAME_OAK
 	msgbox PalletTown_ProfessorOaksLab_Text_OakNeedYourHelpTooNeedToSeePokedexes
 	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_PlayerFaceOakNorth
 	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_PlayerFaceOakWest
 	textcolor NPC_TEXT_COLOR_NEUTRAL
+	setspeaker SP_NAME_NONE
 	msgbox PalletTown_ProfessorOaksLab_Text_OakTookBothPokedexUnits
 	closemessage
 	call EventScript_RestorePrevTextColor
@@ -90,6 +93,7 @@ PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
 	addobject LOCALID_POKEDEX_1
 	addobject LOCALID_POKEDEX_2
 	delay 30
+	setspeaker SP_NAME_OAK
 	msgbox PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData
 	closemessage
 	removeobject LOCALID_POKEDEX_1
@@ -106,7 +110,9 @@ PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
 	waitfanfare
 	call EventScript_RestorePrevTextColor
 	special EnableNationalPokedex
+	setspeaker SP_NAME_OAK
 	msgbox PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex
+	setspeaker SP_NAME_RIVAL
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex
 	closemessage
 	playbgm MUS_RG_RIVAL_EXIT, 0
@@ -1639,7 +1645,7 @@ PalletTown_ProfessorOaksLab_Text_OakSightingsOfRareMons::
 	.string "Recently, there have been sightings\n"
 	.string "of many rare Pokémon species.\p"
 	.string "I'm talking about Pokémon that\n"
-	.string "have never been seen in KANTO.\p"
+	.string "have never been seen in Kanto.\p"
 	.string "I would love to go see things for\n"
 	.string "myself, but I'm much too old.\p"
 	.string "Since I can't do it, {PLAYER}, I'd\n"

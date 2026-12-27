@@ -51,6 +51,7 @@ PalletTown_RivalsHouse_EventScript_GroomMon::
 	goto_if_ge VAR_0x8004, PARTY_SIZE, PalletTown_RivalsHouse_EventScript_DeclineGrooming
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 	goto_if_eq VAR_RESULT, SPECIES_EGG, PalletTown_RivalsHouse_EventScript_CantGroomEgg
+	setspeaker SP_NAME_DAISY
 	msgbox PalletTown_RivalsHouse_Text_LookingNiceInNoTime
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -64,16 +65,19 @@ PalletTown_RivalsHouse_EventScript_GroomMon::
 	end
 
 PalletTown_RivalsHouse_EventScript_CantGroomEgg::
+	setspeaker SP_NAME_DAISY
 	msgbox PalletTown_RivalsHouse_Text_CantGroomAnEgg
 	release
 	end
 
 PalletTown_RivalsHouse_EventScript_DeclineGrooming::
+	setspeaker SP_NAME_DAISY
 	msgbox PalletTown_RivalsHouse_Text_DontNeedAnyGrooming
 	release
 	end
 
 PalletTown_RivalsHouse_EventScript_RateMonFriendship::
+	setspeaker SP_NAME_DAISY
 	msgbox PalletTown_RivalsHouse_Text_MayISeeFirstMon
 	specialvar VAR_RESULT, GetLeadMonFriendship
 	switch VAR_RESULT

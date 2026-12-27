@@ -34,12 +34,16 @@ CeladonCity_DepartmentStore_Roof_EventScript_SetHasLemonade::
 
 CeladonCity_DepartmentStore_Roof_EventScript_AskGiveDrink::
 	setspeaker SP_NAME_GIRL
-	msgbox CeladonCity_DepartmentStore_Roof_Text_ImThirstyGiveHerDrink, MSGBOX_YESNO
+	msgbox CeladonCity_DepartmentStore_Roof_Text_ImThirsty
+	setspeaker SP_NAME_NONE
+	msgbox CeladonCity_DepartmentStore_Roof_Text_GiveHerADrink, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CeladonCity_DepartmentStore_Roof_EventScript_DontGiveDrink
 	textcolor NPC_TEXT_COLOR_NEUTRAL
+	setspeaker SP_NAME_NONE
 	message CeladonCity_DepartmentStore_Roof_Text_GiveWhichDrink
 	waitmessage
 	textcolor NPC_TEXT_COLOR_FEMALE
+	setspeaker SP_NAME_GIRL
 	switch VAR_TEMP_1
 	case 1, CeladonCity_DepartmentStore_Roof_EventScript_AskGiveFreshWater
 	case 2, CeladonCity_DepartmentStore_Roof_EventScript_AskGiveSodaPop
@@ -285,10 +289,12 @@ CeladonCity_DepartmentStore_Roof_EventScript_ExitVendingMachine::
 	releaseall
 	end
 
-CeladonCity_DepartmentStore_Roof_Text_ImThirstyGiveHerDrink::
+CeladonCity_DepartmentStore_Roof_Text_ImThirsty::
 	.string "I'm thirsty!\n"
-	.string "I want something to drink!\p"
-	.string "{FONT_NORMAL}Give her a drink?$"
+	.string "I want something to drink!$"
+
+CeladonCity_DepartmentStore_Roof_Text_GiveHerADrink::
+	.string "Give her a drink?$"
 
 CeladonCity_DepartmentStore_Roof_Text_GiveWhichDrink::
 	.string "Give her which drink?$"

@@ -191,7 +191,7 @@ CeladonCity_Text_GameCornerSign::
 CeladonCity_Text_ScaldedTongueOnTea::
 	.string "Aaaagh, ow…\n"
 	.string "I scalded my tongue!\p"
-	.string "This nice old lady in the MANSION\n"
+	.string "This nice old lady in the Mansion\n"
 	.string "gave me some Tea.\p"
 	.string "But it was boiling hot!\n"
 	.string "Gotta cool it to drink it.$"
