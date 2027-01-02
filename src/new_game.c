@@ -4,6 +4,7 @@
 #include "random.h"
 #include "clock.h"
 #include "pokemon.h"
+#include "renewable_hidden_items.h"
 #include "roamer.h"
 #include "pokemon_size_record.h"
 #include "script.h"
@@ -218,6 +219,7 @@ void NewGameInitData(void)
         RunScriptImmediately(EventScript_ResetAllMapFlags);
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
+        SetAllRenewableItemFlags();
 #endif
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
